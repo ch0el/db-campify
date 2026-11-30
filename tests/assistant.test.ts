@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { answerQuestion, AssistantError, cacheKey, DEFAULT_MODEL, generateHighlights, modelConfig, parseRequest, ZAI_BASE_URL, type Fetch, type ModelConfig } from '../supabase/functions/campify-assistant/assistant';
+import { answerQuestion, AssistantError, cacheKey, DEFAULT_MODEL, generateHighlights, modelConfig, OPENROUTER_BASE_URL, OPENROUTER_MODEL, parseRequest, ZAI_BASE_URL, type Fetch, type ModelConfig } from '../supabase/functions/campify-assistant/assistant';
 
 const base = { program_id: '33333333-3333-4333-8333-333333333333', season: 2026, date: '2026-04-22', granularity: 'week', today: '2026-04-22' };
 const metrics = { season: 2026, enrollment: { filled: 70 } };
@@ -20,6 +20,10 @@ describe('model configuration', () => {
   it('defaults to GLM-4.7-Flash on Z.ai and needs a key there', () => {
     expect(modelConfig(env({}))).toBeNull();
     expect(modelConfig(env({ GLM_API_KEY: 'k' }))).toEqual({ provider: 'zai', baseUrl: ZAI_BASE_URL, apiKey: 'k', model: 'glm-4.7-flash' });
+  });
+  it('supports OpenRouter with its GLM-4.7-Flash model id', () => {
+    expect(modelConfig(env({ GLM_PROVIDER: 'openrouter' }))).toBeNull();
+    expect(modelConfig(env({ GLM_PROVIDER: 'openrouter', GLM_API_KEY: 'k' }))).toEqual({ provider: 'openrouter', baseUrl: 'https://openrouter.ai/api/v1', apiKey: 'k', model: 'z-ai/glm-4.7-flash' });
   });
   it('supports a self-hosted vLLM or SGLang server without a key', () => {
     expect(modelConfig(env({ GLM_PROVIDER: 'self-hosted' }))).toBeNull();
@@ -121,6 +125,29 @@ describe('Z.ai error codes', () => {
     expect(error).toMatchObject({ status }); expect(error.message).toContain(text);
     expect(error.message).not.toContain('provider message');
     expect(f.count()).toBe(1);
+  });
+});
+
+describe('OpenRouter', () => {
+  const openrouter: ModelConfig = { provider: 'openrouter', baseUrl: OPENROUTER_BASE_URL, apiKey: 'or-key', model: OPENROUTER_MODEL, retryDelayMs: 0 };
+  const ask = (f: Fetch) => answerQuestion(openrouter, f, metrics, [{ role: 'user', content: 'q' }]);
+  it('turns reasoning off with the unified reasoning setting and requests JSON highlights', async () => {
+    const { fetchImpl, calls } = fakeFetch(JSON.stringify({ highlights: [{ lead: '2 new players', detail: 'Down 1 from last week.' }], questions: [] }));
+    await generateHighlights(openrouter, fetchImpl, metrics);
+    expect(calls[0].url).toBe('https://openrouter.ai/api/v1/chat/completions');
+    expect((calls[0].init.headers as Record<string, string>).Authorization).toBe('Bearer or-key');
+    expect(calls[0].body).toMatchObject({ model: 'z-ai/glm-4.7-flash', reasoning: { enabled: false }, response_format: { type: 'json_object' } });
+    expect(calls[0].body).not.toHaveProperty('thinking');
+    expect(calls[0].body).not.toHaveProperty('chat_template_kwargs');
+  });
+  it('retries a rate limit once, and reports missing credits', async () => {
+    const limited = sequenceFetch([429, { error: { code: 429, message: 'Rate limit exceeded' } }], ok('Answer'));
+    expect(await ask(limited.fetchImpl)).toBe('Answer');
+    expect(limited.count()).toBe(2);
+    await expect(ask(sequenceFetch([402, { error: { code: 402, message: 'Insufficient credits' } }]).fetchImpl)).rejects.toMatchObject({ status: 503, message: expect.stringContaining('credits') });
+  });
+  it('treats an error reported inside a 200 response as a failure', async () => {
+    await expect(ask(sequenceFetch([200, { error: { code: 502, message: 'Upstream error' } }]).fetchImpl)).rejects.toMatchObject({ status: 502 });
   });
 });
 

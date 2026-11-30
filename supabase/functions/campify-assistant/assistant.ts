@@ -3,27 +3,33 @@
 //
 // Model: GLM-4.7-Flash (https://huggingface.co/zai-org/GLM-4.7-Flash, MIT license, 30B-A3B MoE).
 // No Hugging Face Inference Provider serves it, so the assistant calls an OpenAI-compatible
-// chat completions endpoint: Z.ai's API (default; GLM-4.7-Flash is listed as free) or your own
-// vLLM / SGLang server started from the model card (`--served-model-name glm-4.7-flash`).
+// chat completions endpoint, chosen with GLM_PROVIDER:
+//   openrouter   OpenRouter (`z-ai/glm-4.7-flash`, paid per token, recommended for reliability)
+//   zai          Z.ai's API (default; GLM-4.7-Flash is free but often overloaded)
+//   self-hosted  your own vLLM / SGLang server (`--served-model-name glm-4.7-flash`)
 
 export const MAX_TURNS = 12;
 export const MAX_MESSAGE_CHARS = 1000;
 
-export type Provider = 'zai' | 'self-hosted';
+export type Provider = 'zai' | 'openrouter' | 'self-hosted';
 export interface ModelConfig { provider: Provider; baseUrl: string; apiKey: string; model: string; retryDelayMs?: number; timeoutMs?: number }
 /** Time allowed for one answer, retry included. Supabase stops a function after 150 s, so this leaves headroom. */
 export const DEFAULT_TIMEOUT_MS = 110_000;
 export const ZAI_BASE_URL = 'https://api.z.ai/api/paas/v4';
+export const OPENROUTER_BASE_URL = 'https://openrouter.ai/api/v1';
 export const DEFAULT_MODEL = 'glm-4.7-flash';
+export const OPENROUTER_MODEL = 'z-ai/glm-4.7-flash';
 
-/** Reads GLM_* settings. GLM_PROVIDER=self-hosted plus GLM_BASE_URL points at a vLLM/SGLang server (API key optional). */
+/** Reads GLM_* settings. Hosted providers need GLM_API_KEY; self-hosted needs GLM_BASE_URL (key optional). */
 export function modelConfig(env: (name: string) => string | undefined): ModelConfig | null {
-  const provider: Provider = env('GLM_PROVIDER') === 'self-hosted' ? 'self-hosted' : 'zai';
-  const baseUrl = (env('GLM_BASE_URL') || (provider === 'zai' ? ZAI_BASE_URL : '')).replace(/\/+$/, '');
+  const name = env('GLM_PROVIDER');
+  const provider: Provider = name === 'self-hosted' || name === 'openrouter' ? name : 'zai';
+  const defaults = { zai: ZAI_BASE_URL, openrouter: OPENROUTER_BASE_URL, 'self-hosted': '' };
+  const baseUrl = (env('GLM_BASE_URL') || defaults[provider]).replace(/\/+$/, '');
   const apiKey = env('GLM_API_KEY') ?? '';
-  if (!baseUrl || (provider === 'zai' && !apiKey)) return null;
+  if (!baseUrl || (provider !== 'self-hosted' && !apiKey)) return null;
   const timeout = Number(env('GLM_TIMEOUT_MS'));
-  return { provider, baseUrl, apiKey, model: env('GLM_MODEL') || DEFAULT_MODEL, ...(timeout >= 5_000 && timeout <= 140_000 ? { timeoutMs: timeout } : {}) };
+  return { provider, baseUrl, apiKey, model: env('GLM_MODEL') || (provider === 'openrouter' ? OPENROUTER_MODEL : DEFAULT_MODEL), ...(timeout >= 5_000 && timeout <= 140_000 ? { timeoutMs: timeout } : {}) };
 }
 
 export type ChatTurn = { role: 'user' | 'assistant'; content: string };
@@ -88,7 +94,7 @@ Reply with only a JSON object in this shape, with no other text:
 {"highlights": [{"lead": "...", "detail": "..."}], "questions": ["...", "...", "..."]}`;
 
 type ChatMessage = { role: 'system' | 'user' | 'assistant'; content: string };
-type Completion = { choices?: { message?: { content?: string | null; reasoning_content?: string | null }; finish_reason?: string }[]; usage?: Record<string, unknown> };
+type Completion = { choices?: { message?: { content?: string | null; reasoning_content?: string | null; reasoning?: string | null }; finish_reason?: string }[]; usage?: Record<string, unknown>; error?: { code?: unknown; message?: unknown } };
 export type Fetch = (url: string, init: RequestInit) => Promise<Response>;
 
 /** One OpenAI-compatible chat completion with thinking turned off (short factual answers don't need it). */
@@ -99,8 +105,10 @@ async function complete(config: ModelConfig, fetchImpl: Fetch, messages: ChatMes
   const deadline = started + (config.timeoutMs ?? DEFAULT_TIMEOUT_MS);
   const remaining = () => deadline - Date.now();
   if (json) body.response_format = { type: 'json_object' };
-  // Z.ai switches reasoning per request; vLLM/SGLang take it through the GLM chat template.
+  // Each host switches GLM's reasoning off differently: Z.ai per request, OpenRouter through its
+  // unified reasoning setting (optional for this model), vLLM/SGLang through the chat template.
   if (config.provider === 'zai') body.thinking = { type: 'disabled' };
+  else if (config.provider === 'openrouter') body.reasoning = { enabled: false };
   else body.chat_template_kwargs = { enable_thinking: false };
   const send = () => fetchImpl(`${config.baseUrl}/chat/completions`, {
     method: 'POST',
@@ -111,10 +119,11 @@ async function complete(config: ModelConfig, fetchImpl: Fetch, messages: ChatMes
   let response: Response;
   try {
     response = await send();
-    // Z.ai's free tier rate-limits bursts (code 1302) and sheds load (1305); one delayed retry usually succeeds.
+    // Rate limits (Z.ai 1302, OpenRouter 429) and overload (Z.ai 1305) are worth one delayed retry;
+    // quota and balance errors are not.
     if (response.status === 429) {
       const failure = await providerError(response);
-      if (failure.code && !['1302', '1305'].includes(failure.code)) throw rejected(429, failure);
+      if (failure.code && !['1302', '1305', '429'].includes(failure.code)) throw rejected(429, failure);
       const wait = Math.min(10_000, Number(response.headers.get('retry-after')) * 1000 || (config.retryDelayMs ?? 3000));
       if (remaining() - wait < 20_000) throw rejected(429, failure);
       await new Promise(resolve => setTimeout(resolve, wait));
@@ -129,11 +138,14 @@ async function complete(config: ModelConfig, fetchImpl: Fetch, messages: ChatMes
   }
   if (!response.ok) throw rejected(response.status, await providerError(response));
   const data = await response.json().catch(() => null) as Completion | null;
+  // OpenRouter can report an upstream failure inside a 200 response.
+  if (data?.error) throw rejected(Number(data.error.code) || 502, { code: data.error.code == null ? undefined : String(data.error.code), message: typeof data.error.message === 'string' ? data.error.message.slice(0, 300) : undefined });
   const choice = data?.choices?.[0];
   // Timing and token use show whether slowness comes from the provider queue or from the model still reasoning.
-  console.log('campify-assistant provider ok', `${Date.now() - started}ms`, choice?.finish_reason ?? '-', JSON.stringify(data?.usage ?? {}), `reasoning_chars=${choice?.message?.reasoning_content?.length ?? 0}`);
+  console.log('campify-assistant provider ok', `${Date.now() - started}ms`, choice?.finish_reason ?? '-', JSON.stringify(data?.usage ?? {}), `reasoning_chars=${(choice?.message?.reasoning_content ?? choice?.message?.reasoning ?? '').length}`);
   if (choice?.finish_reason === 'length') throw new AssistantError('The assistant’s answer was too long. Try a narrower question.', 502);
-  if (choice?.finish_reason === 'sensitive') throw new AssistantError('The assistant could not answer that. Try rephrasing your question about camp enrollment.', 422);
+  if (choice?.finish_reason === 'error') throw new AssistantError('The assistant is temporarily unavailable.', 502);
+  if (choice?.finish_reason === 'sensitive' || choice?.finish_reason === 'content_filter') throw new AssistantError('The assistant could not answer that. Try rephrasing your question about camp enrollment.', 422);
   // Drop any reasoning a server returns inline, in case thinking could not be disabled.
   const text = (choice?.message?.content ?? '').replace(/<think>[\s\S]*?<\/think>/g, '').trim();
   if (!text) throw new AssistantError('The assistant returned an empty answer.', 502);
@@ -151,6 +163,7 @@ function rejected(status: number, failure: ProviderFailure): AssistantError {
   console.error('campify-assistant provider error', status, failure.code ?? '-', failure.message ?? '');
   const code = failure.code ?? '';
   if (code === '1113') return new AssistantError('The assistant’s Z.ai account has no balance or resource package. Ask your administrator to top it up.', 503);
+  if (status === 402) return new AssistantError('The assistant’s model account is out of credits. Ask your administrator to add credits.', 503);
   if (code === '1211') return new AssistantError('The assistant’s model name was not recognized. Ask your administrator to check GLM_MODEL.', 503);
   if (['1308', '1310'].includes(code) || /^13(1[6-9]|2[01])$/.test(code)) return new AssistantError('The assistant has reached its usage limit. Try again later.', 429);
   if (code === '1261') return new AssistantError('That conversation is too long. Start a new question.', 400);

@@ -1,6 +1,6 @@
 // Campify assistant: weekly highlights and questions about the dashboard, answered by GLM-4.7-Flash.
-// Secrets (set with `supabase secrets set`): GLM_API_KEY for Z.ai, or GLM_PROVIDER=self-hosted and
-// GLM_BASE_URL for your own vLLM/SGLang server; optional GLM_MODEL. Supabase provides SUPABASE_URL,
+// Secrets (set with `supabase secrets set`): GLM_PROVIDER (openrouter | zai | self-hosted), GLM_API_KEY,
+// and for self-hosted GLM_BASE_URL; optional GLM_MODEL and GLM_TIMEOUT_MS. Supabase provides SUPABASE_URL,
 // SUPABASE_ANON_KEY and SUPABASE_SERVICE_ROLE_KEY to Edge Functions automatically.
 import { createClient } from '@supabase/supabase-js';
 import { answerQuestion, AssistantError, cacheKey, generateHighlights, modelConfig, parseRequest, type Highlights } from './assistant.ts';

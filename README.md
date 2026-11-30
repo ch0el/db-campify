@@ -42,12 +42,14 @@ To enable it on a Supabase project:
 2. Set seats and the enrollment goal on **Goals** for each camp year. The donut shows seats filled out of capacity, with the goal as a share of capacity.
 3. Deploy the assistant and connect it to [GLM-4.7-Flash](https://huggingface.co/zai-org/GLM-4.7-Flash) (MIT-licensed, 30B-A3B mixture of experts). Hugging Face has no hosted inference for this model, so pick one option. Keys stay in Supabase and are never sent to the browser.
 
-   **Z.ai API (default).** GLM-4.7-Flash is listed as free. Create a key on the Z.ai API platform, then:
+   **OpenRouter (recommended).** OpenRouter serves the model as `z-ai/glm-4.7-flash` (run by Cloudflare) for about $0.06 per million input tokens and $0.40 per million output tokens, so a summary or answer costs roughly a hundredth of a cent. Create an account and key at https://openrouter.ai/settings/keys and add a few dollars of credit. Then:
 
 ```sh
-supabase secrets set GLM_API_KEY=your-zai-key
+supabase secrets set GLM_PROVIDER=openrouter GLM_API_KEY=your-openrouter-key
 supabase functions deploy campify-assistant
 ```
+
+   **Z.ai API.** GLM-4.7-Flash is free there, but often overloaded: replies fail with "busy" (Z.ai code 1305) or time out. Leave `GLM_PROVIDER` unset or set it to `zai`, then set `GLM_API_KEY` to a Standard API key from https://z.ai/manage-apikey/apikey-list.
 
    **Your own GPU server.** Serve the Hugging Face weights with vLLM or SGLang as described on the model card, keeping `--served-model-name glm-4.7-flash`. Then point the function at it; it must be reachable from Supabase over HTTPS. Set `GLM_API_KEY` only if your server requires one (for example, vLLM's `--api-key`).
 
@@ -56,9 +58,9 @@ supabase secrets set GLM_PROVIDER=self-hosted GLM_BASE_URL=https://your-server.e
 supabase functions deploy campify-assistant
 ```
 
-   `GLM_MODEL` overrides the model name (default `glm-4.7-flash`).
+   `GLM_MODEL` overrides the model name (default `z-ai/glm-4.7-flash` on OpenRouter, `glm-4.7-flash` elsewhere). `GLM_TIMEOUT_MS` sets how long to wait for an answer (default 110000).
 
-The assistant uses the OpenAI-compatible chat completions API with thinking turned off, for short, fast answers. It receives only aggregated dashboard numbers (counts, schools, referral sources), never player names or IDs. Weekly highlights are cached per program, model and exact metrics, so a summary is generated at most once per change in the data. Questions are limited to 12 turns of 1,000 characters. Without a deployed function or key, the panel shows calculated highlights and explains why the assistant is unavailable. In the demo, questions are not sent anywhere.
+The assistant uses the OpenAI-compatible chat completions API with the model's reasoning turned off, for short, fast answers. It receives only aggregated dashboard numbers (counts, schools, referral sources), never player names or IDs. Weekly highlights are cached per program, model and exact metrics, so a summary is generated at most once per change in the data. Questions are limited to 12 turns of 1,000 characters. Without a deployed function or key, the panel shows calculated highlights and explains why the assistant is unavailable. In the demo, questions are not sent anywhere.
 
 Optional: set `VITE_TEAMWORKS_SURVEY_URL` to show the **Edit in Teamworks** link beside the survey question.
 
