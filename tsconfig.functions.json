@@ -1,0 +1,7 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "lib": ["ES2022", "DOM"], "module": "ESNext", "moduleResolution": "bundler",
+    "strict": true, "skipLibCheck": true, "allowImportingTsExtensions": true, "noEmit": true, "types": []
+  },
+  "include": ["supabase/functions/deno-env.d.ts", "supabase/functions/campify-assistant"]
+}

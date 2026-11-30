@@ -18,3 +18,153 @@
 .signin-story p,.signin-story>span{color:#121212}
 /* Readability and stacking adjustments retain the supplied Figma palette and artwork. */
 .app{font-variant-numeric:tabular-nums}.change-chip,.enrollment-widget small,.donut-center>.mono,.dial-unit,.calendar-caption,.today-label{font-size:11px}.goal-fixed>h2,.goal-fixed>h3,.goal-fixed>p,.dial-value,.dial-unit,.dial-controls,.goal-link{z-index:2}.segments button{color:#433d35}.greeting{overflow-wrap:anywhere}
+
+/* Dashboard V4 (Figma Campify UI · Main Mockup / V4, node 149:54) */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.v4-layout{display:grid;grid-template-columns:minmax(0,732fr) minmax(0,423fr);gap:24px;align-items:stretch}
+.v4-left,.v4-right{min-width:0;display:flex;flex-direction:column;gap:23px}
+.v4-left .greeting{min-height:0;margin-top:-10px}
+.v4-right>.v4-highlights{flex:1}
+.v4-row{display:grid;gap:23px}
+.v4-row-top{grid-template-columns:minmax(200px,232fr) minmax(0,476fr)}
+.v4-row-bottom{grid-template-columns:minmax(0,476fr) minmax(200px,232fr)}
+.v4-row>.panel:only-child{grid-column:1/-1}
+.v4-notice{font-size:13px;color:var(--muted);background:#dfd9cf;border-radius:14px;padding:10px 14px}
+.v4-red{background:var(--red);color:#fff}
+.v4-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:30px}
+.v4-heading h2,.v4-schools-head h2{font:500 14px 'Geist Mono',monospace;text-transform:uppercase;letter-spacing:.2px;display:flex;align-items:center;gap:8px}
+.v4-chip-dark{background:var(--ink);color:#fff;border-radius:999px;padding:5px 10px;font:500 11px 'Geist Mono',monospace;text-transform:uppercase;white-space:nowrap}
+.v4-arrow{width:24px;height:36px;flex-shrink:0}
+.v4-arrow.small{width:9px;height:14px}
+/* Enrollment */
+.v4-enrollment{padding:22px 24px 18px;display:flex;flex-direction:column;min-height:279px}
+.v4-enrollment .v4-heading h2{font-size:13px}
+.v4-enrollment .v4-chip-dark{font-family:Geist,Arial,sans-serif;text-transform:none;font-size:12px}
+.v4-big{display:flex;align-items:center;gap:4px;margin-top:12px}
+.v4-big strong{font-size:46px;font-weight:500;letter-spacing:-2px;line-height:1}
+.v4-sub{font-size:14px;margin-top:6px;opacity:.95}
+.v4-fill-chart{position:relative;height:82px;margin-top:auto}
+.v4-fill-chart svg{width:100%;height:100%;display:block;overflow:visible}
+.v4-fill-dot{position:absolute;right:-6px;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#fff}
+.v4-fill-label{position:absolute;right:16px;font:500 10px 'Geist Mono',monospace;text-transform:uppercase}
+.v4-axis{display:flex;justify-content:space-between;font:10px 'Geist Mono',monospace;text-transform:uppercase;margin-top:6px;opacity:.9}
+.v4-legend-line{display:flex;gap:14px;font:10px 'Geist Mono',monospace;text-transform:uppercase;margin-top:9px}
+.v4-legend-line span{display:flex;align-items:center;gap:6px}
+.v4-legend-line i{width:14px;height:0;border-top:2.5px solid #fff}
+.v4-legend-line i.dashed{border-top:1.5px dashed #fff}
+/* Segmented toggles */
+.v4-segments{display:flex;gap:2px;background:#c3bcb1;padding:3px;border-radius:999px;flex-shrink:0}
+.v4-segments button{font-size:13px;padding:4px 12px;background:none;color:var(--muted)}
+.v4-segments button.active{background:var(--ink);color:#fff}
+/* New players */
+.v4-players{position:relative;padding:20px 31px 14px;min-height:284px;display:flex;flex-direction:column}
+.v4-readout{display:flex;align-items:center;gap:12px;margin-top:2px}
+.v4-readout strong{font-size:46px;font-weight:500;letter-spacing:-2px;line-height:1.1}
+.v4-readout span{font-size:16px;display:block}
+.v4-readout small{font:11px 'Geist Mono',monospace;text-transform:uppercase;color:var(--muted)}
+.v4-timeline{position:relative;margin-top:auto}
+.v4-timeline svg{width:100%;height:auto;display:block;overflow:visible}
+.v4-bar{cursor:pointer;transition:opacity .15s}
+.v4-bar.past{fill:#cb8a83}
+.v4-bar.chosen{fill:#c94a46}
+.v4-bar.later{fill:#b5ada1}
+.v4-bar:hover{opacity:.8}
+.v4-tick{font:10px 'Geist Mono',monospace;fill:var(--muted)}
+.v4-tick.selected{fill:#fff;font-weight:500}
+.v4-slider{position:absolute;left:0;right:0;width:100%;top:66%;height:24px;margin:0;opacity:0;cursor:pointer;padding:0}
+.v4-slider:focus-visible{opacity:.35}
+/* Calendar */
+.v4-calendar{padding:22px 20px 20px;display:flex;flex-direction:column;gap:14px}
+.v4-calendar .v4-heading{padding:0 8px}
+.v4-range{display:flex;align-items:center;gap:2px;font:12px 'Geist Mono',monospace;text-transform:uppercase;white-space:nowrap}
+.v4-range button{background:none;color:#fff;padding:2px 8px;font-size:16px;line-height:1}
+.v4-range button:hover{background:rgba(255,255,255,.18)}
+.v4-range button:disabled{opacity:.35}
+.v4-calendar .v4-segments{background:rgba(255,255,255,.22);padding:5px}
+.v4-calendar .v4-segments button{flex:1;font-size:20px;padding:6px 0;color:#fff}
+.v4-calendar .v4-segments button.active{background:var(--ink)}
+.v4-weekdays,.v4-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));justify-items:center}
+.v4-weekdays{font:13px 'Geist Mono',monospace;text-transform:uppercase}
+.v4-week{border:2px solid transparent;border-radius:999px;padding:3px 4px}
+.v4-week.banded{border-color:#fff}
+.v4-day{position:relative;width:42px;height:42px;padding:0;border-radius:50%;background:#fff;color:var(--red);font-size:16px;display:grid;place-items:center}
+.v4-day:hover{background:#f3e6e4}
+.v4-day.future{background:rgba(255,255,255,.25);color:#fff;opacity:1}
+.v4-day.chosen{outline:2px solid #fff;outline-offset:3px}
+.v4-day.today{background:#fff}
+.v4-day img{width:40px;height:38px}
+.v4-today-badge{position:absolute;right:-6px;top:-5px;background:var(--ink);color:#fff;border-radius:999px;font-size:9px;padding:2px 5px}
+/* Distribution */
+.v4-distribution{padding:20px 31px 22px;min-height:356px;display:flex;flex-direction:column}
+.v4-season select{width:auto;border:0;background-color:#c3bcb1;border-radius:999px;font-size:13px;padding:6px 30px 6px 13px;background-position:right 10px center}
+.v4-survey{display:flex;align-items:center;gap:10px;background:#c3bcb1;border-radius:999px;padding:6px;margin-top:10px;min-width:0}
+.v4-tag{background:#f5f2ec;border-radius:999px;padding:5px 10px;font:10px 'Geist Mono',monospace;text-transform:uppercase;flex-shrink:0}
+.v4-question{font-size:14px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v4-teamworks{background:var(--ink);color:#fff;border-radius:999px;padding:5px 10px;font-size:12px;white-space:nowrap}
+.v4-donut-layout{display:grid;grid-template-columns:minmax(0,229px) minmax(140px,1fr);gap:36px;align-items:center;margin-top:10px;flex:1}
+.v4-donut{position:relative;width:100%;max-width:229px;aspect-ratio:1}
+.v4-donut svg{width:100%;height:100%;display:block;overflow:visible}
+.v4-donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.v4-donut-center>span{font:10px 'Geist Mono',monospace;text-transform:uppercase;color:var(--muted)}
+.v4-donut-center strong{font-size:50px;font-weight:500;letter-spacing:-2px;line-height:1.1}
+.v4-donut-center em{font-style:normal;font-size:22px;color:var(--muted)}
+.v4-donut-center small{font-size:13px;color:var(--muted)}
+.v4-legend{display:flex;flex-direction:column;gap:12px;font-size:13px}
+.v4-legend-row{display:flex;align-items:center;gap:8px}
+.v4-legend-row i{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.v4-legend-row.goal i{background:var(--ink)}
+.v4-legend-row span{flex:1}
+.v4-legend-row b{font:400 13px 'Geist Mono',monospace;color:var(--muted)}
+.v4-legend-row.goal b{color:var(--ink);font-weight:600}
+.v4-legend hr{border:0;height:1px;background:#b8b0a4;margin:2px 0;width:100%}
+.v4-legend small{font-size:12px;color:var(--muted)}
+.v4-link{background:none;padding:0;text-align:left;text-decoration:underline;text-underline-offset:3px;font-size:12px}
+.v4-empty{font-size:13px;opacity:.8}
+/* Feeder schools */
+.v4-schools{padding:24px;min-height:356px;display:flex;flex-direction:column}
+.v4-schools-head p{font-size:12px;margin-top:4px;opacity:.9}
+.v4-heading-link{background:none;color:inherit;padding:0;font:inherit;text-transform:inherit}
+.v4-heading-link:hover{background:none;text-decoration:underline;text-underline-offset:3px}
+.v4-schools ol{list-style:none;margin:14px 0 0;padding:0}
+.v4-schools li{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid rgba(255,255,255,.35)}
+.v4-schools li:first-child{border-top:0}
+.v4-share{display:flex;align-items:center;gap:5px;font-size:15px;width:52px;flex-shrink:0}
+.v4-flat{width:9px;text-align:center}
+.v4-school{display:flex;flex-direction:column;min-width:0}
+.v4-school b{font-weight:500;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v4-school small{font:9px 'Geist Mono',monospace;text-transform:uppercase;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v4-schools-foot{margin-top:auto;font:10px 'Geist Mono',monospace;text-transform:uppercase;opacity:.9}
+/* Highlights + assistant */
+.v4-highlights{padding:24px 24px 20px 28px;display:flex;flex-direction:column;min-height:518px;max-height:640px}
+.v4-highlights .v4-heading h2{font-size:14px}
+.v4-sparkle{color:var(--red);font-size:14px}
+.v4-caption{font-size:12px;color:var(--muted);margin-top:12px}
+.v4-thread{flex:1;min-height:0;overflow-y:auto;margin-top:14px;padding-right:4px;display:flex;flex-direction:column;gap:12px}
+.v4-bullets{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;transition:opacity .2s}
+.v4-bullets.loading{opacity:.5}
+.v4-bullets li{position:relative;padding-left:17px;font-size:14px;line-height:1.4}
+.v4-bullets li::before{content:'';position:absolute;left:0;top:7px;width:7px;height:7px;border-radius:50%;background:var(--red)}
+.v4-bullets b{font-weight:600}
+.v4-turn{font-size:14px;line-height:1.45;padding:9px 13px;border-radius:16px;max-width:90%;white-space:pre-wrap}
+.v4-turn.user{align-self:flex-end;background:var(--ink);color:#fff;border-bottom-right-radius:6px}
+.v4-turn.assistant{align-self:flex-start;background:#e6e1d8;border-bottom-left-radius:6px}
+.v4-turn.error{background:#f2d6d1;color:#721a1a}
+.v4-turn.pending{color:var(--muted)}
+.v4-suggestions{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.v4-suggestions button{background:none;border:1px solid #9d968a;font-size:12px;padding:5px 11px}
+.v4-suggestions button:hover{background:#c3bcb1}
+.v4-ask{position:relative;margin-top:14px}
+.v4-ask input{border:0;border-radius:999px;background:#f5f2ec;padding:12px 52px 12px 18px;font-size:15px}
+.v4-ask button{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;padding:0;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center}
+.v4-ask button .v4-arrow{width:10px;height:15px}
+.v4-ask button:disabled{opacity:.35}
+@media(max-width:1150px){.v4-layout{grid-template-columns:1fr}
+.v4-right{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.v4-highlights{min-height:420px}}
+@media(max-width:760px){.v4-row-top,.v4-row-bottom,.v4-right{grid-template-columns:1fr}
+.v4-donut-layout{grid-template-columns:1fr;justify-items:center}
+.v4-donut{max-width:220px}
+.v4-legend{width:100%}
+.v4-calendar .v4-segments button{font-size:16px}
+.v4-day{width:36px;height:36px;font-size:14px}
+.v4-day img{width:34px;height:32px}}
