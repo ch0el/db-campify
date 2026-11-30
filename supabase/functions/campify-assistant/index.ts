@@ -1,13 +1,13 @@
-// Campify assistant: weekly highlights and questions about the dashboard, answered by Claude Haiku 5.5.
-// Secrets (set with `supabase secrets set`): ANTHROPIC_API_KEY. Supabase provides SUPABASE_URL,
+// Campify assistant: weekly highlights and questions about the dashboard, answered by GLM-4.7-Flash.
+// Secrets (set with `supabase secrets set`): GLM_API_KEY for Z.ai, or GLM_PROVIDER=self-hosted and
+// GLM_BASE_URL for your own vLLM/SGLang server; optional GLM_MODEL. Supabase provides SUPABASE_URL,
 // SUPABASE_ANON_KEY and SUPABASE_SERVICE_ROLE_KEY to Edge Functions automatically.
-import Anthropic from '@anthropic-ai/sdk';
 import { createClient } from '@supabase/supabase-js';
-import { answerQuestion, AssistantError, cacheKey, generateHighlights, modelErrorStatus, parseRequest, type Highlights } from './assistant.ts';
+import { answerQuestion, AssistantError, cacheKey, generateHighlights, modelConfig, parseRequest, type Highlights } from './assistant.ts';
 
 const origin = Deno.env.get('CAMPIFY_SITE_URL') || 'https://db-campify.vercel.app';
 const allowedOrigins = new Set([origin, 'https://db-campify.vercel.app', 'https://db-campify-joelihm1-5830.vercel.app', 'http://127.0.0.1:5173', 'http://localhost:5173']);
-const anthropic = Deno.env.get('ANTHROPIC_API_KEY') ? new Anthropic({ apiKey: Deno.env.get('ANTHROPIC_API_KEY'), maxRetries: 1 }) : null;
+const model = modelConfig(name => Deno.env.get(name));
 
 Deno.serve(async req => {
   const requestOrigin = req.headers.get('Origin');
@@ -17,7 +17,7 @@ Deno.serve(async req => {
   if (req.method !== 'POST') return respond({ error: 'Method not allowed' }, 405);
   const authorization = req.headers.get('Authorization');
   if (!authorization?.startsWith('Bearer ')) return respond({ error: 'Sign in required' }, 401);
-  if (!anthropic) return respond({ error: 'The assistant is not configured. Ask your administrator to set its API key.' }, 503);
+  if (!model) return respond({ error: 'The assistant is not configured. Ask your administrator to set its API key.' }, 503);
 
   try {
     const request = parseRequest(await req.json().catch(() => null));
@@ -31,18 +31,18 @@ Deno.serve(async req => {
       return respond({ error: 'Dashboard data is unavailable' }, 400);
     }
 
-    if (request.mode === 'chat') return respond({ reply: await answerQuestion(anthropic, metrics, request.messages) });
+    if (request.mode === 'chat') return respond({ reply: await answerQuestion(model, fetch, metrics, request.messages) });
 
     // Highlights are cached per program and exact metrics; the cache is written only with the service role.
     const service = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false, autoRefreshToken: false } });
-    const key = await cacheKey(request, metrics);
+    const key = await cacheKey(model, request, metrics);
     const { data: cached } = await service.from('assistant_highlights').select('content').eq('program_id', request.program_id).eq('cache_key', key).maybeSingle();
     if (cached) return respond({ ...(cached.content as Highlights), cached: true });
-    const highlights = await generateHighlights(anthropic, metrics);
+    const highlights = await generateHighlights(model, fetch, metrics);
     await service.from('assistant_highlights').upsert({ program_id: request.program_id, cache_key: key, content: highlights });
     return respond({ ...highlights, cached: false });
   } catch (e) {
-    const failure = e instanceof AssistantError ? e : modelErrorStatus(e);
+    const failure = e instanceof AssistantError ? e : new AssistantError('The assistant is temporarily unavailable.', 502);
     if (!(e instanceof AssistantError)) console.error('campify-assistant', e instanceof Error ? e.message : e);
     return respond({ error: failure.message }, failure.status);
   }

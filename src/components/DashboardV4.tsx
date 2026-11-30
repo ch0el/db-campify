@@ -247,7 +247,7 @@ function Highlights({ m, demo, request }: { m: DashboardMetrics; demo: boolean; 
   async function ask(question: string) {
     const q = question.trim(); if (!q || asking) return;
     const next: Turn[] = [...turns, { role: 'user', content: q }]; setTurns(next); setDraft('');
-    if (demo) { setTurns([...next, { role: 'assistant', content: 'The demo has no assistant connection. Sign in to a connected Campify workspace to ask Claude about your camps.', error: true }]); return; }
+    if (demo) { setTurns([...next, { role: 'assistant', content: 'The demo has no assistant connection. Sign in to a connected Campify workspace to ask the assistant about your camps.', error: true }]); return; }
     setAsking(true);
     try {
       const history = next.filter(t => !t.error).slice(-12);

@@ -1,11 +1,27 @@
 // Runtime-neutral core of the Campify assistant: request validation, prompts, and model calls.
-// index.ts wires it to Deno + Supabase; tests/assistant.test.ts exercises it with a fake client.
-import Anthropic from '@anthropic-ai/sdk';
+// index.ts wires it to Deno + Supabase; tests/assistant.test.ts exercises it with a fake fetch.
+//
+// Model: GLM-4.7-Flash (https://huggingface.co/zai-org/GLM-4.7-Flash, MIT license, 30B-A3B MoE).
+// No Hugging Face Inference Provider serves it, so the assistant calls an OpenAI-compatible
+// chat completions endpoint: Z.ai's API (default; GLM-4.7-Flash is listed as free) or your own
+// vLLM / SGLang server started from the model card (`--served-model-name glm-4.7-flash`).
 
-// Cheapest current Claude text model ($0.10 / $0.50 per million input / output tokens).
-export const MODEL = 'claude-haiku-5-5';
 export const MAX_TURNS = 12;
 export const MAX_MESSAGE_CHARS = 1000;
+
+export type Provider = 'zai' | 'self-hosted';
+export interface ModelConfig { provider: Provider; baseUrl: string; apiKey: string; model: string }
+export const ZAI_BASE_URL = 'https://api.z.ai/api/paas/v4';
+export const DEFAULT_MODEL = 'glm-4.7-flash';
+
+/** Reads GLM_* settings. GLM_PROVIDER=self-hosted plus GLM_BASE_URL points at a vLLM/SGLang server (API key optional). */
+export function modelConfig(env: (name: string) => string | undefined): ModelConfig | null {
+  const provider: Provider = env('GLM_PROVIDER') === 'self-hosted' ? 'self-hosted' : 'zai';
+  const baseUrl = (env('GLM_BASE_URL') || (provider === 'zai' ? ZAI_BASE_URL : '')).replace(/\/+$/, '');
+  const apiKey = env('GLM_API_KEY') ?? '';
+  if (!baseUrl || (provider === 'zai' && !apiKey)) return null;
+  return { provider, baseUrl, apiKey, model: env('GLM_MODEL') || DEFAULT_MODEL };
+}
 
 export type ChatTurn = { role: 'user' | 'assistant'; content: string };
 export interface AssistantRequest {
@@ -63,71 +79,70 @@ ${JSON.stringify(metrics)}
 </dashboard_data>`;
 }
 
-const HIGHLIGHTS_SCHEMA = {
-  type: 'object',
-  additionalProperties: false,
-  required: ['highlights', 'questions'],
-  properties: {
-    highlights: {
-      type: 'array',
-      items: { type: 'object', additionalProperties: false, required: ['lead', 'detail'], properties: { lead: { type: 'string' }, detail: { type: 'string' } } },
-    },
-    questions: { type: 'array', items: { type: 'string' } },
-  },
-};
+const HIGHLIGHTS_TASK = `Summarize what changed in the selected period for the camp director. Return 3 to 5 highlights, most important first. Each "lead" is 2 to 6 words naming the key fact or number (for example "14 new players" or "32% of seats filled"); each "detail" is one sentence of at most 22 words that completes it with context, such as change from the previous period or from this time last year. Cover new players, seat fill versus last year, feeder schools, referral sources, and progress to the goal when the data supports them. Then give exactly 3 short follow-up questions (at most 40 characters each) that the director might ask and that this data can answer.
 
-const HIGHLIGHTS_TASK = `Summarize what changed in the selected period for the camp director. Return 3 to 5 highlights, most important first. Each "lead" is 2 to 6 words naming the key fact or number (for example "14 new players" or "32% of seats filled"); each "detail" is one sentence of at most 22 words that completes it with context, such as change from the previous period or from this time last year. Cover new players, seat fill versus last year, feeder schools, referral sources, and progress to the goal when the data supports them. Then return exactly 3 short follow-up questions (at most 40 characters each) that the director might ask and that this data can answer.`;
+Reply with only a JSON object in this shape, with no other text:
+{"highlights": [{"lead": "...", "detail": "..."}], "questions": ["...", "...", "..."]}`;
 
-const text = (message: Anthropic.Message) => message.content.flatMap(b => b.type === 'text' ? [b.text] : []).join('').trim();
+type ChatMessage = { role: 'system' | 'user' | 'assistant'; content: string };
+type Completion = { choices?: { message?: { content?: string | null }; finish_reason?: string }[] };
+export type Fetch = (url: string, init: RequestInit) => Promise<Response>;
 
-function checkStop(message: Anthropic.Message) {
-  if (message.stop_reason === 'refusal') throw new AssistantError('The assistant could not answer that. Try rephrasing your question about camp enrollment.', 422);
-  if (message.stop_reason === 'max_tokens') throw new AssistantError('The assistant’s answer was too long. Try a narrower question.', 502);
+/** One OpenAI-compatible chat completion with thinking turned off (short factual answers don't need it). */
+async function complete(config: ModelConfig, fetchImpl: Fetch, messages: ChatMessage[], json: boolean): Promise<string> {
+  const body: Record<string, unknown> = { model: config.model, messages, max_tokens: 2000, temperature: 0.3, top_p: 0.95, stream: false };
+  if (json) body.response_format = { type: 'json_object' };
+  // Z.ai switches reasoning per request; vLLM/SGLang take it through the GLM chat template.
+  if (config.provider === 'zai') body.thinking = { type: 'disabled' };
+  else body.chat_template_kwargs = { enable_thinking: false };
+  let response: Response;
+  try {
+    response = await fetchImpl(`${config.baseUrl}/chat/completions`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...(config.apiKey ? { Authorization: `Bearer ${config.apiKey}` } : {}) },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(45_000),
+    });
+  } catch { throw new AssistantError('The assistant is temporarily unavailable.', 502); }
+  if (!response.ok) {
+    await response.body?.cancel().catch(() => undefined);
+    if (response.status === 429) throw new AssistantError('The assistant is busy. Please try again in a minute.', 429);
+    if (response.status === 401 || response.status === 403) throw new AssistantError('The assistant is not configured. Ask your administrator to check its API key.', 503);
+    throw new AssistantError('The assistant is temporarily unavailable.', 502);
+  }
+  const data = await response.json().catch(() => null) as Completion | null;
+  const choice = data?.choices?.[0];
+  if (choice?.finish_reason === 'length') throw new AssistantError('The assistant’s answer was too long. Try a narrower question.', 502);
+  if (choice?.finish_reason === 'sensitive') throw new AssistantError('The assistant could not answer that. Try rephrasing your question about camp enrollment.', 422);
+  // Drop any reasoning a server returns inline, in case thinking could not be disabled.
+  const text = (choice?.message?.content ?? '').replace(/<think>[\s\S]*?<\/think>/g, '').trim();
+  if (!text) throw new AssistantError('The assistant returned an empty answer.', 502);
+  return text;
 }
 
-export async function generateHighlights(client: Pick<Anthropic, 'messages'>, metrics: unknown): Promise<Highlights> {
-  const message = await client.messages.create({
-    model: MODEL,
-    max_tokens: 4000,
-    output_config: { effort: 'low', format: { type: 'json_schema', schema: HIGHLIGHTS_SCHEMA } },
-    system: systemPrompt(metrics),
-    messages: [{ role: 'user', content: HIGHLIGHTS_TASK }],
-  });
-  checkStop(message);
-  let parsed: Highlights;
-  try { parsed = JSON.parse(text(message)) as Highlights; } catch { throw new AssistantError('The assistant returned an unreadable summary.', 502); }
-  return {
-    highlights: parsed.highlights.filter(h => h.lead?.trim() && h.detail?.trim()).slice(0, 5).map(h => ({ lead: h.lead.trim().slice(0, 80), detail: h.detail.trim().slice(0, 240) })),
-    questions: parsed.questions.filter(q => q?.trim()).slice(0, 3).map(q => q.trim().slice(0, 80)),
-  };
+function parseJsonObject(text: string): unknown {
+  const start = text.indexOf('{'); const end = text.lastIndexOf('}');
+  if (start < 0 || end <= start) throw new AssistantError('The assistant returned an unreadable summary.', 502);
+  try { return JSON.parse(text.slice(start, end + 1)); } catch { throw new AssistantError('The assistant returned an unreadable summary.', 502); }
 }
 
-export async function answerQuestion(client: Pick<Anthropic, 'messages'>, metrics: unknown, messages: ChatTurn[]): Promise<string> {
-  const message = await client.messages.create({
-    model: MODEL,
-    max_tokens: 4000,
-    output_config: { effort: 'low' },
-    system: systemPrompt(metrics),
-    messages,
-  });
-  checkStop(message);
-  const reply = text(message);
-  if (!reply) throw new AssistantError('The assistant returned an empty answer.', 502);
-  return reply;
+export async function generateHighlights(config: ModelConfig, fetchImpl: Fetch, metrics: unknown): Promise<Highlights> {
+  const parsed = parseJsonObject(await complete(config, fetchImpl, [{ role: 'system', content: systemPrompt(metrics) }, { role: 'user', content: HIGHLIGHTS_TASK }], true)) as Partial<Highlights>;
+  const highlights = (Array.isArray(parsed.highlights) ? parsed.highlights : [])
+    .filter(h => typeof h?.lead === 'string' && typeof h?.detail === 'string' && h.lead.trim() && h.detail.trim())
+    .slice(0, 5).map(h => ({ lead: h.lead.trim().slice(0, 80), detail: h.detail.trim().slice(0, 240) }));
+  if (!highlights.length) throw new AssistantError('The assistant returned an unreadable summary.', 502);
+  const questions = (Array.isArray(parsed.questions) ? parsed.questions : []).filter((q): q is string => typeof q === 'string' && !!q.trim()).slice(0, 3).map(q => q.trim().slice(0, 80));
+  return { highlights, questions };
 }
 
-/** Maps SDK errors to responses staff can act on, without leaking provider details. */
-export function modelErrorStatus(error: unknown): AssistantError {
-  if (error instanceof AssistantError) return error;
-  if (error instanceof Anthropic.RateLimitError) return new AssistantError('The assistant is busy. Please try again in a minute.', 429);
-  if (error instanceof Anthropic.AuthenticationError || error instanceof Anthropic.PermissionDeniedError) return new AssistantError('The assistant is not configured. Ask your administrator to set its API key.', 503);
-  if (error instanceof Anthropic.APIError) return new AssistantError('The assistant is temporarily unavailable.', 502);
-  return new AssistantError('The assistant is temporarily unavailable.', 502);
+export function answerQuestion(config: ModelConfig, fetchImpl: Fetch, metrics: unknown, messages: ChatTurn[]): Promise<string> {
+  return complete(config, fetchImpl, [{ role: 'system', content: systemPrompt(metrics) }, ...messages], false);
 }
 
-/** Stable cache key: same program, period, and metrics → same highlights, so unchanged data is never re-billed. */
-export async function cacheKey(request: AssistantRequest, metrics: unknown) {
+/** Stable cache key: same model, period and metrics → same highlights, so unchanged data is never regenerated. */
+export async function cacheKey(config: ModelConfig, request: AssistantRequest, metrics: unknown) {
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(metrics)));
   const hash = [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, '0')).join('');
-  return `${MODEL}:${request.season}:${request.granularity}:${hash}`;
+  return `${config.model.slice(0, 60)}:${request.season}:${request.granularity}:${hash}`;
 }

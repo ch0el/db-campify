@@ -1,15 +1,31 @@
-import Anthropic from '@anthropic-ai/sdk';
 import { describe, expect, it } from 'vitest';
-import { answerQuestion, AssistantError, cacheKey, generateHighlights, MODEL, modelErrorStatus, parseRequest } from '../supabase/functions/campify-assistant/assistant';
+import { answerQuestion, AssistantError, cacheKey, DEFAULT_MODEL, generateHighlights, modelConfig, parseRequest, ZAI_BASE_URL, type Fetch, type ModelConfig } from '../supabase/functions/campify-assistant/assistant';
 
 const base = { program_id: '33333333-3333-4333-8333-333333333333', season: 2026, date: '2026-04-22', granularity: 'week', today: '2026-04-22' };
 const metrics = { season: 2026, enrollment: { filled: 70 } };
+const zai: ModelConfig = { provider: 'zai', baseUrl: ZAI_BASE_URL, apiKey: 'test-key', model: DEFAULT_MODEL };
+const selfHosted: ModelConfig = { provider: 'self-hosted', baseUrl: 'http://gpu.internal:8000/v1', apiKey: '', model: DEFAULT_MODEL };
 
-function fakeClient(reply: Partial<Anthropic.Message> & { text?: string }) {
-  const calls: Anthropic.MessageCreateParamsNonStreaming[] = [];
-  const client = { messages: { create: async (params: Anthropic.MessageCreateParamsNonStreaming) => { calls.push(params); return { stop_reason: 'end_turn', content: reply.text === undefined ? [] : [{ type: 'text', text: reply.text }], ...reply }; } } };
-  return { client: client as unknown as Pick<Anthropic, 'messages'>, calls };
+function fakeFetch(content: string | null, init: { status?: number; finish_reason?: string } = {}) {
+  const calls: { url: string; init: RequestInit; body: Record<string, any> }[] = [];
+  const fetchImpl: Fetch = async (url, req) => {
+    calls.push({ url, init: req, body: JSON.parse(String(req.body)) });
+    return new Response(JSON.stringify({ choices: [{ message: { content }, finish_reason: init.finish_reason ?? 'stop' }] }), { status: init.status ?? 200 });
+  };
+  return { fetchImpl, calls };
 }
+
+describe('model configuration', () => {
+  const env = (vars: Record<string, string>) => (name: string) => vars[name];
+  it('defaults to GLM-4.7-Flash on Z.ai and needs a key there', () => {
+    expect(modelConfig(env({}))).toBeNull();
+    expect(modelConfig(env({ GLM_API_KEY: 'k' }))).toEqual({ provider: 'zai', baseUrl: ZAI_BASE_URL, apiKey: 'k', model: 'glm-4.7-flash' });
+  });
+  it('supports a self-hosted vLLM or SGLang server without a key', () => {
+    expect(modelConfig(env({ GLM_PROVIDER: 'self-hosted' }))).toBeNull();
+    expect(modelConfig(env({ GLM_PROVIDER: 'self-hosted', GLM_BASE_URL: 'http://gpu:8000/v1/' }))).toEqual({ provider: 'self-hosted', baseUrl: 'http://gpu:8000/v1', apiKey: '', model: 'glm-4.7-flash' });
+  });
+});
 
 describe('assistant request validation', () => {
   it('accepts highlights and chat requests', () => {
@@ -30,38 +46,50 @@ describe('assistant request validation', () => {
 });
 
 describe('model calls', () => {
-  it('requests structured highlights from the cheapest model at low effort', async () => {
-    const { client, calls } = fakeClient({ text: JSON.stringify({ highlights: [{ lead: '14 new players', detail: 'Best week of the season.' }, { lead: ' ', detail: 'dropped' }], questions: ['Why did DSA drop?', 'Which schools should we visit?', 'Compare to last summer', 'extra'] }) });
-    const result = await generateHighlights(client, metrics);
+  it('requests JSON highlights from GLM-4.7-Flash on Z.ai with thinking off', async () => {
+    const reply = '```json\n' + JSON.stringify({ highlights: [{ lead: '14 new players', detail: 'Best week of the season.' }, { lead: ' ', detail: 'dropped' }], questions: ['Why did DSA drop?', 'Which schools should we visit?', 'Compare to last summer', 'extra'] }) + '\n```';
+    const { fetchImpl, calls } = fakeFetch(reply);
+    const result = await generateHighlights(zai, fetchImpl, metrics);
     expect(result.highlights).toEqual([{ lead: '14 new players', detail: 'Best week of the season.' }]);
     expect(result.questions).toHaveLength(3);
-    expect(calls[0].model).toBe(MODEL);
-    expect(MODEL).toBe('claude-haiku-5-5');
-    expect(calls[0].output_config).toMatchObject({ effort: 'low', format: { type: 'json_schema' } });
-    expect(calls[0].system).toContain('"filled":70');
+    expect(calls[0].url).toBe('https://api.z.ai/api/paas/v4/chat/completions');
+    expect((calls[0].init.headers as Record<string, string>).Authorization).toBe('Bearer test-key');
+    expect(calls[0].body).toMatchObject({ model: 'glm-4.7-flash', response_format: { type: 'json_object' }, thinking: { type: 'disabled' }, stream: false });
+    expect(calls[0].body.messages[0]).toMatchObject({ role: 'system' });
+    expect(calls[0].body.messages[0].content).toContain('"filled":70');
   });
-  it('answers questions with the dashboard data in the system prompt', async () => {
-    const { client, calls } = fakeClient({ text: 'Durham Arts fell from 15% to 12%.' });
-    expect(await answerQuestion(client, metrics, [{ role: 'user', content: 'Why did DSA drop?' }])).toBe('Durham Arts fell from 15% to 12%.');
-    expect(calls[0].messages).toEqual([{ role: 'user', content: 'Why did DSA drop?' }]);
+  it('uses the GLM chat template switch on self-hosted servers and strips inline reasoning', async () => {
+    const { fetchImpl, calls } = fakeFetch('<think>counting…</think>Durham Arts fell from 15% to 12%.');
+    expect(await answerQuestion(selfHosted, fetchImpl, metrics, [{ role: 'user', content: 'Why did DSA drop?' }])).toBe('Durham Arts fell from 15% to 12%.');
+    expect(calls[0].url).toBe('http://gpu.internal:8000/v1/chat/completions');
+    expect(calls[0].init.headers).not.toHaveProperty('Authorization');
+    expect(calls[0].body).toMatchObject({ chat_template_kwargs: { enable_thinking: false } });
+    expect(calls[0].body).not.toHaveProperty('thinking');
+    expect(calls[0].body.messages.slice(1)).toEqual([{ role: 'user', content: 'Why did DSA drop?' }]);
   });
-  it('turns refusals, truncation and empty replies into errors', async () => {
-    await expect(answerQuestion(fakeClient({ stop_reason: 'refusal', text: '' }).client, metrics, [{ role: 'user', content: 'q' }])).rejects.toMatchObject({ status: 422 });
-    await expect(answerQuestion(fakeClient({ stop_reason: 'max_tokens', text: 'cut' }).client, metrics, [{ role: 'user', content: 'q' }])).rejects.toMatchObject({ status: 502 });
-    await expect(answerQuestion(fakeClient({ text: '' }).client, metrics, [{ role: 'user', content: 'q' }])).rejects.toMatchObject({ status: 502 });
-    await expect(generateHighlights(fakeClient({ text: 'not json' }).client, metrics)).rejects.toMatchObject({ status: 502 });
+  it.each([
+    [{ status: 429 }, 'x', 429],
+    [{ status: 401 }, 'x', 503],
+    [{ status: 500 }, 'x', 502],
+    [{ finish_reason: 'length' }, 'cut', 502],
+    [{ finish_reason: 'sensitive' }, 'x', 422],
+    [{}, '', 502],
+    [{}, null, 502],
+  ])('maps provider failures to safe errors %#', async (init, content, status) => {
+    await expect(answerQuestion(zai, fakeFetch(content, init).fetchImpl, metrics, [{ role: 'user', content: 'q' }])).rejects.toMatchObject({ status });
   });
-  it('maps provider errors without exposing details', () => {
-    expect(modelErrorStatus(new Anthropic.RateLimitError(429, undefined, 'slow down', new Headers())).status).toBe(429);
-    expect(modelErrorStatus(new Anthropic.AuthenticationError(401, undefined, 'bad key', new Headers())).message).not.toContain('bad key');
-    expect(modelErrorStatus(new Error('boom')).status).toBe(502);
+  it('rejects unreadable or empty summaries and network failures', async () => {
+    await expect(generateHighlights(zai, fakeFetch('not json').fetchImpl, metrics)).rejects.toMatchObject({ status: 502 });
+    await expect(generateHighlights(zai, fakeFetch('{"highlights": [], "questions": []}').fetchImpl, metrics)).rejects.toMatchObject({ status: 502 });
+    await expect(answerQuestion(zai, async () => { throw new TypeError('network'); }, metrics, [{ role: 'user', content: 'q' }])).rejects.toMatchObject({ status: 502 });
   });
 });
 
 describe('highlight cache key', () => {
-  it('changes only when the metrics or period change', async () => {
+  it('changes only when the model, metrics or period change', async () => {
     const request = parseRequest({ ...base, mode: 'highlights' });
-    expect(await cacheKey(request, metrics)).toBe(await cacheKey(request, { ...metrics }));
-    expect(await cacheKey(request, metrics)).not.toBe(await cacheKey(request, { ...metrics, enrollment: { filled: 71 } }));
+    expect(await cacheKey(zai, request, metrics)).toBe(await cacheKey(zai, request, { ...metrics }));
+    expect(await cacheKey(zai, request, metrics)).not.toBe(await cacheKey(zai, request, { ...metrics, enrollment: { filled: 71 } }));
+    expect(await cacheKey(zai, request, metrics)).not.toBe(await cacheKey({ ...zai, model: 'glm-4.7' }, request, metrics));
   });
 });

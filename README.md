@@ -40,14 +40,25 @@ To enable it on a Supabase project:
 
 1. In **SQL Editor**, execute `supabase/migrations/202611300001_dashboard_v4.sql` once. It adds optional seat capacity to goals, the metrics function, and a server-only cache for AI highlights. Until it is applied, the dashboard shows the same numbers calculated in the browser and says so.
 2. Set seats and the enrollment goal on **Goals** for each camp year. The donut shows seats filled out of capacity, with the goal as a share of capacity.
-3. Deploy the assistant and give it an Anthropic API key (the key stays in Supabase; it is never sent to the browser):
+3. Deploy the assistant and connect it to [GLM-4.7-Flash](https://huggingface.co/zai-org/GLM-4.7-Flash) (MIT-licensed, 30B-A3B mixture of experts). Hugging Face has no hosted inference for this model, so pick one option. Keys stay in Supabase and are never sent to the browser.
+
+   **Z.ai API (default).** GLM-4.7-Flash is listed as free. Create a key on the Z.ai API platform, then:
 
 ```sh
-supabase secrets set ANTHROPIC_API_KEY=your-key
+supabase secrets set GLM_API_KEY=your-zai-key
 supabase functions deploy campify-assistant
 ```
 
-The assistant uses **Claude Haiku 5.5** (`claude-haiku-5-5`), the lowest-cost current Claude model, at low effort. It receives only aggregated dashboard numbers (counts, schools, referral sources), never player names or IDs. Weekly highlights are cached per program and exact metrics, so a summary is generated at most once per change in the data. Questions are limited to 12 turns of 1,000 characters. Without a deployed function or key, the panel shows calculated highlights and explains why the assistant is unavailable; in the demo, questions are not sent anywhere.
+   **Your own GPU server.** Serve the Hugging Face weights with vLLM or SGLang as described on the model card, keeping `--served-model-name glm-4.7-flash`. Then point the function at it; it must be reachable from Supabase over HTTPS. Set `GLM_API_KEY` only if your server requires one (for example, vLLM's `--api-key`).
+
+```sh
+supabase secrets set GLM_PROVIDER=self-hosted GLM_BASE_URL=https://your-server.example.com/v1
+supabase functions deploy campify-assistant
+```
+
+   `GLM_MODEL` overrides the model name (default `glm-4.7-flash`).
+
+The assistant uses the OpenAI-compatible chat completions API with thinking turned off, for short, fast answers. It receives only aggregated dashboard numbers (counts, schools, referral sources), never player names or IDs. Weekly highlights are cached per program, model and exact metrics, so a summary is generated at most once per change in the data. Questions are limited to 12 turns of 1,000 characters. Without a deployed function or key, the panel shows calculated highlights and explains why the assistant is unavailable. In the demo, questions are not sent anywhere.
 
 Optional: set `VITE_TEAMWORKS_SURVEY_URL` to show the **Edit in Teamworks** link beside the survey question.
 
