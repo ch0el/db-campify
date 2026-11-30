@@ -62,7 +62,7 @@ export function DashboardV4({ data, profile, season, seasons, onSeason, today, p
     </div>
     <div className="v4-right">
       {has('calendar') && <StatsCalendar m={m} today={today} onGranularity={setGranularity} onDate={setDate} />}
-      <Highlights m={m} demo={demo} request={request} />
+      <Highlights m={m} demo={demo} ready={demo || server?.key === key} request={request} />
     </div>
   </div>;
 }
@@ -216,7 +216,7 @@ function FeederSchools({ m, onOpen }: { m: DashboardMetrics; onOpen: (page: stri
 }
 
 type Turn = { role: 'user' | 'assistant'; content: string; error?: boolean };
-function Highlights({ m, demo, request }: { m: DashboardMetrics; demo: boolean; request: AssistantRequest }) {
+function Highlights({ m, demo, ready, request }: { m: DashboardMetrics; demo: boolean; ready: boolean; request: AssistantRequest }) {
   const fallback = useMemo(() => ruleHighlights(m), [m]);
   const [ai, setAi] = useState<{ highlights: { lead: string; detail: string }[]; questions: string[] } | null>(null);
   const [status, setStatus] = useState<'idle' | 'loading' | 'error'>('idle');
@@ -224,19 +224,26 @@ function Highlights({ m, demo, request }: { m: DashboardMetrics; demo: boolean; 
   const [turns, setTurns] = useState<Turn[]>([]);
   const [draft, setDraft] = useState(''); const [asking, setAsking] = useState(false);
   const scroller = useRef<HTMLDivElement>(null);
+  // One model call at a time: a question waits for an in-flight summary, so the free tier is not hit with a burst.
+  const inflight = useRef<Promise<unknown>>(Promise.resolve());
   const context = JSON.stringify(request);
   const metricsKey = JSON.stringify(m);
 
   useEffect(() => { setTurns([]); }, [context]);
   useEffect(() => {
     if (demo || !request.program_id) { setAi(null); return; }
+    // Wait for the server's metrics so a summary is requested once per period, not again when they replace the browser estimate.
+    if (!ready) return;
     let active = true; setStatus('loading');
     // Wait briefly so dragging the slider does not request a summary for every period passed.
-    const timer = window.setTimeout(() => loadHighlights(request)
-      .then(r => { if (active) { setAi(r); setStatus('idle'); } })
-      .catch(e => { if (active) { setAi(null); setAiError(e instanceof Error ? e.message : ''); setStatus('error'); } }), 450);
+    const timer = window.setTimeout(() => {
+      const call = inflight.current.then(() => loadHighlights(request));
+      inflight.current = call.catch(() => undefined);
+      call.then(r => { if (active) { setAi(r); setStatus('idle'); } })
+        .catch(e => { if (active) { setAi(null); setAiError(e instanceof Error ? e.message : ''); setStatus('error'); } });
+    }, 450);
     return () => { active = false; window.clearTimeout(timer); };
-  }, [context, metricsKey, demo]);
+  }, [context, metricsKey, demo, ready]);
   useEffect(() => { scroller.current?.scrollTo({ top: scroller.current.scrollHeight, behavior: 'smooth' }); }, [turns, asking]);
 
   const items = ai?.highlights.length ? ai.highlights : fallback;
@@ -252,7 +259,9 @@ function Highlights({ m, demo, request }: { m: DashboardMetrics; demo: boolean; 
     try {
       const history = next.filter(t => !t.error).slice(-12);
       while (history[0]?.role === 'assistant') history.shift();
-      const reply = await askAssistant(request, history.map(({ role, content }) => ({ role, content })));
+      const call = inflight.current.then(() => askAssistant(request, history.map(({ role, content }) => ({ role, content }))));
+      inflight.current = call.catch(() => undefined);
+      const reply = await call;
       setTurns([...next, { role: 'assistant', content: reply }]);
     } catch (e) { setTurns([...next, { role: 'assistant', content: e instanceof Error ? e.message : 'The assistant is unavailable right now.', error: true }]); }
     finally { setAsking(false); }

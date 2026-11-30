@@ -10,7 +10,7 @@ export const MAX_TURNS = 12;
 export const MAX_MESSAGE_CHARS = 1000;
 
 export type Provider = 'zai' | 'self-hosted';
-export interface ModelConfig { provider: Provider; baseUrl: string; apiKey: string; model: string }
+export interface ModelConfig { provider: Provider; baseUrl: string; apiKey: string; model: string; retryDelayMs?: number }
 export const ZAI_BASE_URL = 'https://api.z.ai/api/paas/v4';
 export const DEFAULT_MODEL = 'glm-4.7-flash';
 
@@ -95,21 +95,28 @@ async function complete(config: ModelConfig, fetchImpl: Fetch, messages: ChatMes
   // Z.ai switches reasoning per request; vLLM/SGLang take it through the GLM chat template.
   if (config.provider === 'zai') body.thinking = { type: 'disabled' };
   else body.chat_template_kwargs = { enable_thinking: false };
+  const send = () => fetchImpl(`${config.baseUrl}/chat/completions`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...(config.apiKey ? { Authorization: `Bearer ${config.apiKey}` } : {}) },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(45_000),
+  });
   let response: Response;
   try {
-    response = await fetchImpl(`${config.baseUrl}/chat/completions`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', ...(config.apiKey ? { Authorization: `Bearer ${config.apiKey}` } : {}) },
-      body: JSON.stringify(body),
-      signal: AbortSignal.timeout(45_000),
-    });
-  } catch { throw new AssistantError('The assistant is temporarily unavailable.', 502); }
-  if (!response.ok) {
-    await response.body?.cancel().catch(() => undefined);
-    if (response.status === 429) throw new AssistantError('The assistant is busy. Please try again in a minute.', 429);
-    if (response.status === 401 || response.status === 403) throw new AssistantError('The assistant is not configured. Ask your administrator to check its API key.', 503);
+    response = await send();
+    // Z.ai's free tier rate-limits bursts (code 1302) and sheds load (1305); one delayed retry usually succeeds.
+    if (response.status === 429) {
+      const failure = await providerError(response);
+      if (failure.code && !['1302', '1305'].includes(failure.code)) throw rejected(429, failure);
+      const wait = Math.min(10_000, Number(response.headers.get('retry-after')) * 1000 || (config.retryDelayMs ?? 3000));
+      await new Promise(resolve => setTimeout(resolve, wait));
+      response = await send();
+    }
+  } catch (e) {
+    if (e instanceof AssistantError) throw e;
     throw new AssistantError('The assistant is temporarily unavailable.', 502);
   }
+  if (!response.ok) throw rejected(response.status, await providerError(response));
   const data = await response.json().catch(() => null) as Completion | null;
   const choice = data?.choices?.[0];
   if (choice?.finish_reason === 'length') throw new AssistantError('The assistant’s answer was too long. Try a narrower question.', 502);
@@ -118,6 +125,26 @@ async function complete(config: ModelConfig, fetchImpl: Fetch, messages: ChatMes
   const text = (choice?.message?.content ?? '').replace(/<think>[\s\S]*?<\/think>/g, '').trim();
   if (!text) throw new AssistantError('The assistant returned an empty answer.', 502);
   return text;
+}
+
+type ProviderFailure = { code?: string; message?: string };
+/** Reads the provider's error body: Z.ai returns {"error": {"code": "1302", "message": "..."}}. */
+async function providerError(response: Response): Promise<ProviderFailure> {
+  const body = await response.json().catch(() => null) as { error?: { code?: unknown; message?: unknown } } | null;
+  return { code: body?.error?.code == null ? undefined : String(body.error.code), message: typeof body?.error?.message === 'string' ? body.error.message.slice(0, 300) : undefined };
+}
+/** Turns a provider rejection into a message staff can act on; the provider's own text goes to the function log only. */
+function rejected(status: number, failure: ProviderFailure): AssistantError {
+  console.error('campify-assistant provider error', status, failure.code ?? '-', failure.message ?? '');
+  const code = failure.code ?? '';
+  if (code === '1113') return new AssistantError('The assistant’s Z.ai account has no balance or resource package. Ask your administrator to top it up.', 503);
+  if (code === '1211') return new AssistantError('The assistant’s model name was not recognized. Ask your administrator to check GLM_MODEL.', 503);
+  if (['1308', '1310'].includes(code) || /^13(1[6-9]|2[01])$/.test(code)) return new AssistantError('The assistant has reached its usage limit. Try again later.', 429);
+  if (code === '1261') return new AssistantError('That conversation is too long. Start a new question.', 400);
+  if (code === '1301') return new AssistantError('The assistant could not answer that. Try rephrasing your question about camp enrollment.', 422);
+  if (status === 429) return new AssistantError('The assistant is busy. Please try again in a minute.', 429);
+  if (status === 401 || status === 403) return new AssistantError('The assistant is not configured. Ask your administrator to check its API key.', 503);
+  return new AssistantError('The assistant is temporarily unavailable.', 502);
 }
 
 function parseJsonObject(text: string): unknown {

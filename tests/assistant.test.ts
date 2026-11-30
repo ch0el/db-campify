@@ -3,7 +3,7 @@ import { answerQuestion, AssistantError, cacheKey, DEFAULT_MODEL, generateHighli
 
 const base = { program_id: '33333333-3333-4333-8333-333333333333', season: 2026, date: '2026-04-22', granularity: 'week', today: '2026-04-22' };
 const metrics = { season: 2026, enrollment: { filled: 70 } };
-const zai: ModelConfig = { provider: 'zai', baseUrl: ZAI_BASE_URL, apiKey: 'test-key', model: DEFAULT_MODEL };
+const zai: ModelConfig = { provider: 'zai', baseUrl: ZAI_BASE_URL, apiKey: 'test-key', model: DEFAULT_MODEL, retryDelayMs: 0 };
 const selfHosted: ModelConfig = { provider: 'self-hosted', baseUrl: 'http://gpu.internal:8000/v1', apiKey: '', model: DEFAULT_MODEL };
 
 function fakeFetch(content: string | null, init: { status?: number; finish_reason?: string } = {}) {
@@ -82,6 +82,45 @@ describe('model calls', () => {
     await expect(generateHighlights(zai, fakeFetch('not json').fetchImpl, metrics)).rejects.toMatchObject({ status: 502 });
     await expect(generateHighlights(zai, fakeFetch('{"highlights": [], "questions": []}').fetchImpl, metrics)).rejects.toMatchObject({ status: 502 });
     await expect(answerQuestion(zai, async () => { throw new TypeError('network'); }, metrics, [{ role: 'user', content: 'q' }])).rejects.toMatchObject({ status: 502 });
+  });
+});
+
+/** Replies with each response in turn (the last one repeats). */
+function sequenceFetch(...responses: [number, unknown][]) {
+  let i = 0;
+  const fetchImpl: Fetch = async () => { const [status, body] = responses[Math.min(i++, responses.length - 1)]; return new Response(JSON.stringify(body), { status }); };
+  return { fetchImpl, count: () => i };
+}
+const ok = (content: string): [number, unknown] => [200, { choices: [{ message: { content }, finish_reason: 'stop' }] }];
+const zaiError = (status: number, code: string): [number, unknown] => [status, { error: { code, message: `provider message ${code}` } }];
+
+describe('Z.ai error codes', () => {
+  const ask = (f: Fetch) => answerQuestion(zai, f, metrics, [{ role: 'user', content: 'q' }]);
+  it('retries once after a burst rate limit (1302) or overload (1305)', async () => {
+    for (const code of ['1302', '1305']) {
+      const f = sequenceFetch(zaiError(429, code), ok('Answer'));
+      expect(await ask(f.fetchImpl)).toBe('Answer');
+      expect(f.count()).toBe(2);
+    }
+  });
+  it('reports busy when the retry is also rate limited', async () => {
+    const f = sequenceFetch(zaiError(429, '1302'));
+    await expect(ask(f.fetchImpl)).rejects.toMatchObject({ status: 429, message: expect.stringContaining('busy') });
+    expect(f.count()).toBe(2);
+  });
+  it.each([
+    ['1113', 429, 503, 'no balance'],
+    ['1308', 429, 429, 'usage limit'],
+    ['1316', 429, 429, 'usage limit'],
+    ['1211', 400, 503, 'GLM_MODEL'],
+    ['1261', 400, 400, 'too long'],
+    ['1001', 401, 503, 'API key'],
+  ])('maps code %s (HTTP %i) without retrying', async (code, http, status, text) => {
+    const f = sequenceFetch(zaiError(http, code), ok('never'));
+    const error = await ask(f.fetchImpl).catch(e => e);
+    expect(error).toMatchObject({ status }); expect(error.message).toContain(text);
+    expect(error.message).not.toContain('provider message');
+    expect(f.count()).toBe(1);
   });
 });
 
