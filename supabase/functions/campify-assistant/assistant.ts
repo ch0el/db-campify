@@ -10,7 +10,9 @@ export const MAX_TURNS = 12;
 export const MAX_MESSAGE_CHARS = 1000;
 
 export type Provider = 'zai' | 'self-hosted';
-export interface ModelConfig { provider: Provider; baseUrl: string; apiKey: string; model: string; retryDelayMs?: number }
+export interface ModelConfig { provider: Provider; baseUrl: string; apiKey: string; model: string; retryDelayMs?: number; timeoutMs?: number }
+/** Time allowed for one answer, retry included. Supabase stops a function after 150 s, so this leaves headroom. */
+export const DEFAULT_TIMEOUT_MS = 110_000;
 export const ZAI_BASE_URL = 'https://api.z.ai/api/paas/v4';
 export const DEFAULT_MODEL = 'glm-4.7-flash';
 
@@ -20,7 +22,8 @@ export function modelConfig(env: (name: string) => string | undefined): ModelCon
   const baseUrl = (env('GLM_BASE_URL') || (provider === 'zai' ? ZAI_BASE_URL : '')).replace(/\/+$/, '');
   const apiKey = env('GLM_API_KEY') ?? '';
   if (!baseUrl || (provider === 'zai' && !apiKey)) return null;
-  return { provider, baseUrl, apiKey, model: env('GLM_MODEL') || DEFAULT_MODEL };
+  const timeout = Number(env('GLM_TIMEOUT_MS'));
+  return { provider, baseUrl, apiKey, model: env('GLM_MODEL') || DEFAULT_MODEL, ...(timeout >= 5_000 && timeout <= 140_000 ? { timeoutMs: timeout } : {}) };
 }
 
 export type ChatTurn = { role: 'user' | 'assistant'; content: string };
@@ -85,12 +88,16 @@ Reply with only a JSON object in this shape, with no other text:
 {"highlights": [{"lead": "...", "detail": "..."}], "questions": ["...", "...", "..."]}`;
 
 type ChatMessage = { role: 'system' | 'user' | 'assistant'; content: string };
-type Completion = { choices?: { message?: { content?: string | null }; finish_reason?: string }[] };
+type Completion = { choices?: { message?: { content?: string | null; reasoning_content?: string | null }; finish_reason?: string }[]; usage?: Record<string, unknown> };
 export type Fetch = (url: string, init: RequestInit) => Promise<Response>;
 
 /** One OpenAI-compatible chat completion with thinking turned off (short factual answers don't need it). */
 async function complete(config: ModelConfig, fetchImpl: Fetch, messages: ChatMessage[], json: boolean): Promise<string> {
-  const body: Record<string, unknown> = { model: config.model, messages, max_tokens: 2000, temperature: 0.3, top_p: 0.95, stream: false };
+  // Replies are short (highlights JSON, or under 120 words); a tight cap keeps slow free-tier generations bounded.
+  const body: Record<string, unknown> = { model: config.model, messages, max_tokens: json ? 1200 : 800, temperature: 0.3, top_p: 0.95, stream: false };
+  const started = Date.now();
+  const deadline = started + (config.timeoutMs ?? DEFAULT_TIMEOUT_MS);
+  const remaining = () => deadline - Date.now();
   if (json) body.response_format = { type: 'json_object' };
   // Z.ai switches reasoning per request; vLLM/SGLang take it through the GLM chat template.
   if (config.provider === 'zai') body.thinking = { type: 'disabled' };
@@ -99,7 +106,7 @@ async function complete(config: ModelConfig, fetchImpl: Fetch, messages: ChatMes
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...(config.apiKey ? { Authorization: `Bearer ${config.apiKey}` } : {}) },
     body: JSON.stringify(body),
-    signal: AbortSignal.timeout(45_000),
+    signal: AbortSignal.timeout(Math.max(1, remaining())),
   });
   let response: Response;
   try {
@@ -109,16 +116,22 @@ async function complete(config: ModelConfig, fetchImpl: Fetch, messages: ChatMes
       const failure = await providerError(response);
       if (failure.code && !['1302', '1305'].includes(failure.code)) throw rejected(429, failure);
       const wait = Math.min(10_000, Number(response.headers.get('retry-after')) * 1000 || (config.retryDelayMs ?? 3000));
+      if (remaining() - wait < 20_000) throw rejected(429, failure);
       await new Promise(resolve => setTimeout(resolve, wait));
       response = await send();
     }
   } catch (e) {
     if (e instanceof AssistantError) throw e;
+    const timedOut = e instanceof Error && (e.name === 'TimeoutError' || e.name === 'AbortError');
+    console.error('campify-assistant provider', timedOut ? 'timeout' : 'network error', `${Date.now() - started}ms`, e instanceof Error ? e.message : String(e));
+    if (timedOut) throw new AssistantError('The assistant took too long to answer. The model service may be busy; try again shortly.', 504);
     throw new AssistantError('The assistant is temporarily unavailable.', 502);
   }
   if (!response.ok) throw rejected(response.status, await providerError(response));
   const data = await response.json().catch(() => null) as Completion | null;
   const choice = data?.choices?.[0];
+  // Timing and token use show whether slowness comes from the provider queue or from the model still reasoning.
+  console.log('campify-assistant provider ok', `${Date.now() - started}ms`, choice?.finish_reason ?? '-', JSON.stringify(data?.usage ?? {}), `reasoning_chars=${choice?.message?.reasoning_content?.length ?? 0}`);
   if (choice?.finish_reason === 'length') throw new AssistantError('The assistant’s answer was too long. Try a narrower question.', 502);
   if (choice?.finish_reason === 'sensitive') throw new AssistantError('The assistant could not answer that. Try rephrasing your question about camp enrollment.', 422);
   // Drop any reasoning a server returns inline, in case thinking could not be disabled.

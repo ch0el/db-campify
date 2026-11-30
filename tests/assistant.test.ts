@@ -124,6 +124,30 @@ describe('Z.ai error codes', () => {
   });
 });
 
+describe('slow providers', () => {
+  const ask = (config: ModelConfig, f: Fetch) => answerQuestion(config, f, metrics, [{ role: 'user', content: 'q' }]);
+  it('reports a timeout clearly instead of a generic failure', async () => {
+    const timeout: Fetch = async () => { throw new DOMException('The operation timed out.', 'TimeoutError'); };
+    await expect(ask(zai, timeout)).rejects.toMatchObject({ status: 504, message: expect.stringContaining('too long') });
+  });
+  it('aborts a request that runs past the time budget', async () => {
+    const hang: Fetch = (_url, init) => new Promise((_resolve, reject) => init.signal!.addEventListener('abort', () => reject(init.signal!.reason)));
+    await expect(ask({ ...zai, timeoutMs: 30 }, hang)).rejects.toMatchObject({ status: 504 });
+  });
+  it('skips the rate-limit retry when too little time is left', async () => {
+    const f = sequenceFetch(zaiError(429, '1302'), ok('late'));
+    await expect(ask({ ...zai, timeoutMs: 10_000 }, f.fetchImpl)).rejects.toMatchObject({ status: 429 });
+    expect(f.count()).toBe(1);
+  });
+  it('caps reply length and reads GLM_TIMEOUT_MS', async () => {
+    const { fetchImpl, calls } = fakeFetch('short');
+    await ask(zai, fetchImpl);
+    expect(calls[0].body.max_tokens).toBe(800);
+    expect(modelConfig(name => ({ GLM_API_KEY: 'k', GLM_TIMEOUT_MS: '60000' } as Record<string, string>)[name])?.timeoutMs).toBe(60000);
+    expect(modelConfig(name => ({ GLM_API_KEY: 'k', GLM_TIMEOUT_MS: '999999' } as Record<string, string>)[name])?.timeoutMs).toBeUndefined();
+  });
+});
+
 describe('highlight cache key', () => {
   it('changes only when the model, metrics or period change', async () => {
     const request = parseRequest({ ...base, mode: 'highlights' });
