@@ -2,6 +2,8 @@
 
 ## Design reference
 
+Current overview: Campify UI, Main Mockup / V4, frame 149:54 (see README, Dashboard V4). The V3 notes below describe the earlier overview and the detail pages, which are unchanged.
+
 Source: Campify UI, Main Mockup / V3, Figma file cG08pwZCrDj1QonxWtX2bx, frame 1:20.
 Read through the connected Duke account. The whole-frame design-context request timed out; individual widgets returned full code and screenshots: 31:2, 32:109, 32:69, 35:2, 42:227, 38:2, and 26:3.
 

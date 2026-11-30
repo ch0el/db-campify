@@ -1,4 +1,7 @@
 import type { Dataset, Enrollment } from './types';
+/** Demo clock: the in-memory demo shows the dashboard as of this date in the 2026 registration season. */
+export const DEMO_TODAY = '2026-04-22';
+const registrationDate = (year: number, offset: number) => new Date(Date.UTC(year, 0, 4 + offset)).toISOString().slice(0, 10);
 // Entirely synthetic. Stable participant IDs intentionally repeat across years.
 export function demoDataset(): Dataset {
   const enrollments: Enrollment[] = [];
@@ -10,7 +13,7 @@ export function demoDataset(): Dataset {
     const year = 2022 + yi;
     for (let i = 0; i < counts[yi]; i++) {
       const camp = i % 3;
-      const person = (i + yi * 23) % 210;
+      const person = (i + yi * 70) % 400;
       const starts = [`${year}-06-15`, `${year}-07-12`, `${year}-11-21`][camp];
       enrollments.push({
         registration_id: `DEMO-${year}-${i + 1}`, participant_id: `DEMO-P${person}`,
@@ -18,7 +21,8 @@ export function demoDataset(): Dataset {
         camp_id: `DEMO-C${year}-${camp}`, camp_name: ['Summer Skills Camp', 'Youth Development Camp', 'Fall Prospect Camp'][camp],
         camp_type: ['Skills', 'Youth', 'Prospect'][camp], starts_on: starts,
         ends_on: [`${year}-06-18`, `${year}-07-15`, `${year}-11-22`][camp],
-        registered_on: `${year}-04-${String(i % 27 + 1).padStart(2, '0')}`,
+        // Registrations open Jan 4 and accelerate toward the June camps (37 is coprime with every count).
+        registered_on: registrationDate(year, Math.floor(158 * Math.sqrt((i * 37) % counts[yi] / counts[yi]))),
         school: schools[person % schools.length], district: districts[person % schools.length],
         referral_source: i % 10 < 6 ? 'Duke outreach' : ['Word of mouth', 'Play’n Sports', 'Unknown'][i % 3],
         status: i % 23 === 0 ? 'cancelled' : i % 29 === 0 ? 'waitlisted' : 'confirmed',
@@ -26,7 +30,7 @@ export function demoDataset(): Dataset {
       });
     }
   }
-  return { enrollments, imports: [], goals: Array.from({ length: 5 }, (_, i) => ({ year: 2022 + i, target: [90, 110, 120, 140, 160][i] })) };
+  return { enrollments, imports: [], goals: Array.from({ length: 5 }, (_, i) => ({ year: 2022 + i, target: [90, 110, 120, 140, 160][i], capacity: [130, 160, 170, 200, 230][i] })) };
 }
 
 // Reserved IDs used only by the bundled synthetic sample CSV.

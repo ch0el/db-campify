@@ -1,3 +1,8 @@
 [functions.invite-staff]
 # The handler verifies the access token with Supabase Auth, then checks program_admins.
 verify_jwt = false
+
+[functions.campify-assistant]
+# Like invite-staff, the handler checks the session itself: it forwards the caller's access token to
+# dashboard_metrics, and no model call happens unless that database call succeeds for a program member.
+verify_jwt = false

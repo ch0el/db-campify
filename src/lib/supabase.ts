@@ -1,4 +1,5 @@
-import { createClient } from '@supabase/supabase-js';
+import { createClient, FunctionsHttpError } from '@supabase/supabase-js';
+import type { DashboardMetrics, Granularity } from './dashboard';
 import type { Dataset, Enrollment, Goal, ImportRecord, Profile } from './types';
 const url = import.meta.env.VITE_SUPABASE_URL;
 const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
@@ -23,11 +24,13 @@ export async function loadDataset(programId: string): Promise<Dataset> {
   }
   const [imports, goals] = await Promise.all([
     supabase.from('imports').select('id,file_name,imported_at,row_count,file_hash').eq('program_id', programId).order('imported_at', { ascending: false }).limit(50),
-    supabase.from('goals').select('year,target').eq('program_id', programId),
+    supabase.from('goals').select('year,target,capacity').eq('program_id', programId),
   ]);
   if (imports.error) throw imports.error;
-  if (goals.error) throw goals.error;
-  return { enrollments, imports: imports.data as ImportRecord[], goals: goals.data as Goal[] };
+  // Before the dashboard V4 migration, goals have no capacity column.
+  const goalRows = goals.error?.code === '42703' ? await supabase.from('goals').select('year,target').eq('program_id', programId) : goals;
+  if (goalRows.error) throw goalRows.error;
+  return { enrollments, imports: imports.data as ImportRecord[], goals: goalRows.data as Goal[] };
 }
 export async function loadProfile(userId: string): Promise<Profile | null> {
   const { data, error } = await supabase!.from('profiles').select('display_name,features').eq('user_id', userId).maybeSingle();
@@ -45,8 +48,31 @@ export async function importRows(programId: string, fileName: string, hash: stri
 }
 export async function saveGoal(programId: string, goal: Goal) {
   const { error } = await supabase!.from('goals').upsert({ program_id: programId, ...goal });
+  if (error?.code === 'PGRST204') throw new Error('Seat capacity is not installed yet. Ask your administrator to apply the dashboard V4 migration.');
   if (error) throw error;
 }
+/** Server-side dashboard numbers (public.dashboard_metrics). Returns null when the migration is not applied yet. */
+export async function loadDashboardMetrics(programId: string, season: number, date: string, granularity: Granularity, today: string): Promise<DashboardMetrics | null> {
+  const { data, error } = await supabase!.rpc('dashboard_metrics', { p_program_id: programId, p_season: season, p_date: date, p_granularity: granularity, p_today: today });
+  if (error?.code === 'PGRST202') return null;
+  if (error) throw error;
+  return data as DashboardMetrics;
+}
+export type AssistantRequest = { program_id: string; season: number; date: string; granularity: Granularity; today: string };
+export type AssistantHighlights = { highlights: { lead: string; detail: string }[]; questions: string[] };
+async function callAssistant<T>(body: Record<string, unknown>): Promise<T> {
+  const { data, error } = await supabase!.functions.invoke('campify-assistant', { body });
+  if (error) {
+    let detail = 'The assistant is unavailable right now.';
+    if (error instanceof FunctionsHttpError) { const payload = await error.context.json().catch(() => null); if (typeof payload?.error === 'string') detail = payload.error; }
+    throw new Error(detail);
+  }
+  if (data?.error) throw new Error(data.error);
+  return data as T;
+}
+export const loadHighlights = (request: AssistantRequest) => callAssistant<AssistantHighlights>({ ...request, mode: 'highlights' });
+export const askAssistant = (request: AssistantRequest, messages: { role: 'user' | 'assistant'; content: string }[]) =>
+  callAssistant<{ reply: string }>({ ...request, mode: 'chat', messages }).then(r => r.reply);
 export async function reportIssue(programId: string, description: string, page: string) {
   const { error } = await supabase!.from('issues').insert({ program_id: programId, description, page });
   if (error) throw error;

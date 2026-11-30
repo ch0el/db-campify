@@ -32,6 +32,25 @@ SQL tests execute the migration inside in-memory PostgreSQL (PGlite), including 
 
 The hosted production build is configured for the supplied Supabase project through `.env.production`. This tracked file contains only the public project URL and publishable browser key. Supabase Auth responds successfully, and anonymous access to programs and enrollment details is denied. Staff sign-in, program membership, and authenticated imports still need verification with a staff account. Demo mode remains available. Local development uses your ignored `.env` file; production builds use `.env.production`.
 
+## Dashboard V4 and the Campify assistant
+
+The overview follows the Figma **Main Mockup / V4** frame (node 149:54). Every number on it comes from the Postgres function `public.dashboard_metrics`, which counts confirmed enrollments as of the selected day or week and compares them with the previous camp year at the same date. The in-memory demo uses an identical browser copy (`src/lib/dashboard.ts`); `tests/dashboard.test.ts` checks that both produce the same results. The demo shows the dashboard as of Apr 22, 2026.
+
+To enable it on a Supabase project:
+
+1. In **SQL Editor**, execute `supabase/migrations/202611300001_dashboard_v4.sql` once. It adds optional seat capacity to goals, the metrics function, and a server-only cache for AI highlights. Until it is applied, the dashboard shows the same numbers calculated in the browser and says so.
+2. Set seats and the enrollment goal on **Goals** for each camp year. The donut shows seats filled out of capacity, with the goal as a share of capacity.
+3. Deploy the assistant and give it an Anthropic API key (the key stays in Supabase; it is never sent to the browser):
+
+```sh
+supabase secrets set ANTHROPIC_API_KEY=your-key
+supabase functions deploy campify-assistant
+```
+
+The assistant uses **Claude Haiku 5.5** (`claude-haiku-5-5`), the lowest-cost current Claude model, at low effort. It receives only aggregated dashboard numbers (counts, schools, referral sources), never player names or IDs. Weekly highlights are cached per program and exact metrics, so a summary is generated at most once per change in the data. Questions are limited to 12 turns of 1,000 characters. Without a deployed function or key, the panel shows calculated highlights and explains why the assistant is unavailable; in the demo, questions are not sent anywhere.
+
+Optional: set `VITE_TEAMWORKS_SURVEY_URL` to show the **Edit in Teamworks** link beside the survey question.
+
 ## CSV contract (placeholder Teamworks mapping)
 
 No actual Teamworks Camps export was supplied. These headers are a starter format, not a claim about Teamworks' exact export schema. The upload screen lets staff map differently named columns before importing.
@@ -59,7 +78,7 @@ Imports validate column mapping, required values, dates, amounts, statuses, dupl
 
 ## Metrics and features
 
-- **Overview:** enrollment change, first-seen players, goal progress, referral distribution, school/district coverage, calendar.
+- **Overview (V4):** enrollment vs. this time last year with seat fill by week, new players by day or week with a timeline slider, daily/weekly period picker, referral-source donut against seats and goal, top feeder schools with share changes, and AI weekly highlights with a question box.
 - **Goals:** selectable 1–5-year window, annual enrollment line, average line, above/below-average point colors, editable yearly target.
 - **New players:** distinct participant IDs first seen in confirmed records, using all imported years; returning cohorts and yearly totals.
 - **Demographics:** school and district snapshots by camp year, multi-year counts, search.

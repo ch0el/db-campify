@@ -18,6 +18,6 @@ export interface Enrollment {
 export const featureKeys = ['goals', 'players', 'demographics', 'calendar', 'enrollment'] as const;
 export type Feature = typeof featureKeys[number];
 export interface Profile { display_name: string; features: Feature[] }
-export interface Goal { year: number; target: number }
+export interface Goal { year: number; target: number; capacity?: number | null }
 export interface ImportRecord { id: string; file_name: string; imported_at: string; row_count: number; file_hash: string }
 export interface Dataset { enrollments: Enrollment[]; imports: ImportRecord[]; goals: Goal[] }
