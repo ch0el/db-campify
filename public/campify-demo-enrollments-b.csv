@@ -1,0 +1,697 @@
+Registration ID,Participant ID,Participant Name,Camp ID,Camp Name,Camp Type,Start Date,End Date,Registration Date,School,District,Referral Source,Status,Amount Paid
+SMP-R00038,SMP-P0038,Rowan Lowery,SMP-C2023-WHC,Winter Hitting Clinic,Clinic,2023-01-17,2023-01-18,2022-09-18,Rogers-Herr Middle School,Durham,Duke outreach,confirmed,150.00
+SMP-R00129,SMP-P0129,Aiden Pruitt,SMP-C2023-WHC,Winter Hitting Clinic,Clinic,2023-01-17,2023-01-18,2022-09-24,East Chapel Hill High School,Chapel Hill–Carrboro,Duke outreach,confirmed,150.00
+SMP-R00043,SMP-P0043,Uriel Keller,SMP-C2023-YDC,Youth Development Camp,Youth,2023-07-13,2023-07-16,2022-10-07,Lowes Grove Middle School,Durham,Duke outreach,cancelled,0.00
+SMP-R00032,SMP-P0032,Caleb Whitaker,SMP-C2023-WHC,Winter Hitting Clinic,Clinic,2023-01-17,2023-01-18,2022-10-08,Lowes Grove Middle School,Durham,Play’n Sports,confirmed,150.00
+SMP-R00011,SMP-P0011,Xavier Lowery,SMP-C2023-WHC,Winter Hitting Clinic,Clinic,2023-01-17,2023-01-18,2022-10-16,Orange High School,Orange,Duke outreach,confirmed,150.00
+SMP-R00074,SMP-P0074,Aiden Keller,SMP-C2023-SSC,Summer Skills Camp,Skills,2023-06-15,2023-06-18,2022-10-19,Orange High School,Orange,Word of mouth,confirmed,245.00
+SMP-R00022,SMP-P0022,Isaac Nash,SMP-C2023-YDC,Youth Development Camp,Youth,2023-07-13,2023-07-16,2022-10-24,Orange High School,Orange,Play’n Sports,confirmed,195.00
+SMP-R00068,SMP-P0068,Gabe Castillo,SMP-C2023-YDC,Youth Development Camp,Youth,2023-07-13,2023-07-16,2022-10-29,Smith Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,0.00
+SMP-R00123,SMP-P0123,Kai Abbott,SMP-C2023-WHC,Winter Hitting Clinic,Clinic,2023-01-17,2023-01-18,2022-10-29,Culbreth Middle School,Chapel Hill–Carrboro,School coach,confirmed,150.00
+SMP-R00001,SMP-P0001,Caleb Underwood,SMP-C2023-YDC,Youth Development Camp,Youth,2023-07-13,2023-07-16,2022-11-03,Culbreth Middle School,Chapel Hill–Carrboro,Play’n Sports,confirmed,170.00
+SMP-R00104,SMP-P0104,Yusuf Pruitt,SMP-C2023-WHC,Winter Hitting Clinic,Clinic,2023-01-17,2023-01-18,2022-11-03,Unknown,Unknown,Duke outreach,confirmed,150.00
+SMP-R00044,SMP-P0044,Owen Okafor,SMP-C2023-YDC,Youth Development Camp,Youth,2023-07-13,2023-07-16,2022-11-04,Rogers-Herr Middle School,Durham,Word of mouth,confirmed,195.00
+SMP-R00019,SMP-P0019,Rowan Quintero,SMP-C2023-WHC,Winter Hitting Clinic,Clinic,2023-01-17,2023-01-18,2022-11-11,Unknown,Unknown,Unknown,confirmed,150.00
+SMP-R00029,SMP-P0029,Gabe Castillo,SMP-C2023-WHC,Winter Hitting Clinic,Clinic,2023-01-17,2023-01-18,2022-11-11,Cary High School,Wake,Word of mouth,confirmed,125.00
+SMP-R00093,SMP-P0093,Nolan Vasquez,SMP-C2023-SSC,Summer Skills Camp,Skills,2023-06-15,2023-06-18,2022-11-11,Martin Middle School,Wake,Unknown,confirmed,245.00
+SMP-R00010,SMP-P0010,Yusuf Garrison,SMP-C2023-WHC,Winter Hitting Clinic,Clinic,2023-01-17,2023-01-18,2022-11-14,Durham School of the Arts,Durham,Word of mouth,cancelled,0.00
+SMP-R00090,SMP-P0090,Jalen Ingram,SMP-C2023-WHC,Winter Hitting Clinic,Clinic,2023-01-17,2023-01-18,2022-11-14,Githens Middle School,Durham,Social media,confirmed,150.00
+SMP-R00009,SMP-P0009,Xavier Pruitt,SMP-C2023-WHC,Winter Hitting Clinic,Clinic,2023-01-17,2023-01-18,2022-11-15,Martin Middle School,Wake,Duke outreach,confirmed,150.00
+SMP-R00095,SMP-P0095,Theo Okafor,SMP-C2023-PCC,Pitching & Catching Camp,Pitching,2023-07-27,2023-07-29,2022-11-17,Orange High School,Orange,Duke outreach,confirmed,275.00
+SMP-R00024,SMP-P0024,Hudson Tate,SMP-C2023-SSC,Summer Skills Camp,Skills,2023-06-15,2023-06-18,2022-11-21,Rogers-Herr Middle School,Durham,Word of mouth,confirmed,245.00
+SMP-R00033,SMP-P0033,Parker Sutton,SMP-C2023-WHC,Winter Hitting Clinic,Clinic,2023-01-17,2023-01-18,2022-11-22,Lowes Grove Middle School,Durham,Unknown,confirmed,150.00
+SMP-R00083,SMP-P0083,Finn Fletcher,SMP-C2023-SSC,Summer Skills Camp,Skills,2023-06-15,2023-06-18,2022-11-23,East Chapel Hill High School,Chapel Hill–Carrboro,Duke outreach,confirmed,245.00
+SMP-R00028,SMP-P0028,Dante Ingram,SMP-C2023-WHC,Winter Hitting Clinic,Clinic,2023-01-17,2023-01-18,2022-11-24,East Chapel Hill High School,Chapel Hill–Carrboro,Duke outreach,confirmed,150.00
+SMP-R00126,SMP-P0126,Jalen Okafor,SMP-C2023-FPC,Fall Prospect Camp,Prospect,2023-11-14,2023-11-15,2022-11-24,Lowes Grove Middle School,Durham,Duke outreach,confirmed,325.00
+SMP-R00016,SMP-P0016,Wes Tate,SMP-C2023-WHC,Winter Hitting Clinic,Clinic,2023-01-17,2023-01-18,2022-11-26,Durham School of the Arts,Durham,Duke outreach,cancelled,0.00
+SMP-R00098,SMP-P0098,Hudson Pruitt,SMP-C2023-WHC,Winter Hitting Clinic,Clinic,2023-01-17,2023-01-18,2022-11-28,Culbreth Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,150.00
+SMP-R00061,SMP-P0061,Mateo Underwood,SMP-C2023-WHC,Winter Hitting Clinic,Clinic,2023-01-17,2023-01-18,2022-11-29,Riverside High School,Durham,Social media,confirmed,125.00
+SMP-R00115,SMP-P0115,Jalen Pruitt,SMP-C2023-SSC,Summer Skills Camp,Skills,2023-06-15,2023-06-18,2022-12-02,Riverside High School,Durham,Duke outreach,confirmed,245.00
+SMP-R00079,SMP-P0079,Yusuf Lowery,SMP-C2023-WHC,Winter Hitting Clinic,Clinic,2023-01-17,2023-01-18,2022-12-06,Githens Middle School,Durham,Word of mouth,confirmed,150.00
+SMP-R00119,SMP-P0119,Quinn Okafor,SMP-C2023-WHC,Winter Hitting Clinic,Clinic,2023-01-17,2023-01-18,2022-12-06,Panther Creek High School,Wake,Duke outreach,confirmed,150.00
+SMP-R00049,SMP-P0049,Uriel Mercer,SMP-C2023-SSC,Summer Skills Camp,Skills,2023-06-15,2023-06-18,2022-12-08,Culbreth Middle School,Chapel Hill–Carrboro,Social media,confirmed,245.00
+SMP-R00111,SMP-P0111,Cruz Okafor,SMP-C2023-YDC,Youth Development Camp,Youth,2023-07-13,2023-07-16,2022-12-09,Rogers-Herr Middle School,Durham,Social media,confirmed,170.00
+SMP-R00110,SMP-P0110,Hudson Jennings,SMP-C2023-YDC,Youth Development Camp,Youth,2023-07-13,2023-07-16,2022-12-10,Githens Middle School,Durham,Play’n Sports,confirmed,195.00
+SMP-R00086,SMP-P0086,Wes Underwood,SMP-C2023-WHC,Winter Hitting Clinic,Clinic,2023-01-17,2023-01-18,2022-12-11,Culbreth Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,150.00
+SMP-R00004,SMP-P0004,Parker Abbott,SMP-C2023-YDC,Youth Development Camp,Youth,2023-07-13,2023-07-16,2022-12-12,Rogers-Herr Middle School,Durham,Social media,confirmed,195.00
+SMP-R00026,SMP-P0026,Kai Fletcher,SMP-C2023-SSC,Summer Skills Camp,Skills,2023-06-15,2023-06-18,2022-12-15,Culbreth Middle School,Chapel Hill–Carrboro,Unknown,confirmed,245.00
+SMP-R00070,SMP-P0070,Caleb Quintero,SMP-C2023-YDC,Youth Development Camp,Youth,2023-07-13,2023-07-16,2022-12-15,Rogers-Herr Middle School,Durham,Unknown,cancelled,0.00
+SMP-R00052,SMP-P0052,Aiden Garrison,SMP-C2023-PCC,Pitching & Catching Camp,Pitching,2023-07-27,2023-07-29,2022-12-18,Riverside High School,Durham,Play’n Sports,confirmed,275.00
+SMP-R00059,SMP-P0059,Xavier Fletcher,SMP-C2023-YDC,Youth Development Camp,Youth,2023-07-13,2023-07-16,2022-12-18,Culbreth Middle School,Chapel Hill–Carrboro,Play’n Sports,confirmed,195.00
+SMP-R00013,SMP-P0013,Desmond Mercer,SMP-C2023-WHC,Winter Hitting Clinic,Clinic,2023-01-17,2023-01-18,2022-12-25,East Chapel Hill High School,Chapel Hill–Carrboro,Duke outreach,confirmed,150.00
+SMP-R00003,SMP-P0003,Hudson Sutton,SMP-C2023-WHC,Winter Hitting Clinic,Clinic,2023-01-17,2023-01-18,2022-12-29,Panther Creek High School,Wake,Social media,confirmed,150.00
+SMP-R00114,SMP-P0114,Mateo Underwood,SMP-C2023-WHC,Winter Hitting Clinic,Clinic,2023-01-17,2023-01-18,2022-12-29,Martin Middle School,Wake,Social media,confirmed,150.00
+SMP-R00017,SMP-P0017,Desmond Tate,SMP-C2023-YDC,Youth Development Camp,Youth,2023-07-13,2023-07-16,2023-01-01,Durham School of the Arts,Durham,Word of mouth,confirmed,195.00
+SMP-R00060,SMP-P0060,Owen Dawson,SMP-C2023-WHC,Winter Hitting Clinic,Clinic,2023-01-17,2023-01-18,2023-01-01,Rogers-Herr Middle School,Durham,School coach,confirmed,150.00
+SMP-R00025,SMP-P0025,Aiden Pruitt,SMP-C2023-SSC,Summer Skills Camp,Skills,2023-06-15,2023-06-18,2023-01-03,Unknown,Unknown,Social media,confirmed,245.00
+SMP-R00094,SMP-P0094,Silas Castillo,SMP-C2023-YDC,Youth Development Camp,Youth,2023-07-13,2023-07-16,2023-01-03,Gravelly Hill Middle School,Orange,Play’n Sports,confirmed,195.00
+SMP-R00040,SMP-P0040,Gabe Garrison,SMP-C2023-WHC,Winter Hitting Clinic,Clinic,2023-01-17,2023-01-18,2023-01-09,Githens Middle School,Durham,Duke outreach,confirmed,150.00
+SMP-R00087,SMP-P0087,Dante Ingram,SMP-C2023-WHC,Winter Hitting Clinic,Clinic,2023-01-17,2023-01-18,2023-01-10,Lowes Grove Middle School,Durham,Unknown,confirmed,150.00
+SMP-R00071,SMP-P0071,Cruz Whitaker,SMP-C2023-YDC,Youth Development Camp,Youth,2023-07-13,2023-07-16,2023-01-16,Orange High School,Orange,Duke outreach,confirmed,195.00
+SMP-R00085,SMP-P0085,Aiden Quintero,SMP-C2023-SSC,Summer Skills Camp,Skills,2023-06-15,2023-06-18,2023-01-16,Culbreth Middle School,Chapel Hill–Carrboro,Play’n Sports,confirmed,220.00
+SMP-R00107,SMP-P0107,Mateo Yates,SMP-C2023-YDC,Youth Development Camp,Youth,2023-07-13,2023-07-16,2023-01-20,Orange High School,Orange,Duke outreach,cancelled,0.00
+SMP-R00039,SMP-P0039,Isaac Nash,SMP-C2023-YDC,Youth Development Camp,Youth,2023-07-13,2023-07-16,2023-02-11,Durham School of the Arts,Durham,Duke outreach,confirmed,195.00
+SMP-R00023,SMP-P0023,Zane Fletcher,SMP-C2023-PCC,Pitching & Catching Camp,Pitching,2023-07-27,2023-07-29,2023-02-14,Culbreth Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,0.00
+SMP-R00132,SMP-P0132,Theo Okafor,SMP-C2023-PCC,Pitching & Catching Camp,Pitching,2023-07-27,2023-07-29,2023-02-16,Durham School of the Arts,Durham,Duke outreach,confirmed,275.00
+SMP-R00048,SMP-P0048,Amari Castillo,SMP-C2023-SSC,Summer Skills Camp,Skills,2023-06-15,2023-06-18,2023-02-19,Rogers-Herr Middle School,Durham,Duke outreach,confirmed,220.00
+SMP-R00020,SMP-P0020,Amari Dawson,SMP-C2023-YDC,Youth Development Camp,Youth,2023-07-13,2023-07-16,2023-02-20,Culbreth Middle School,Chapel Hill–Carrboro,Social media,confirmed,170.00
+SMP-R00091,SMP-P0091,Uriel Garrison,SMP-C2023-YDC,Youth Development Camp,Youth,2023-07-13,2023-07-16,2023-02-20,Culbreth Middle School,Chapel Hill–Carrboro,Play’n Sports,confirmed,195.00
+SMP-R00073,SMP-P0073,Landon Tate,SMP-C2023-YDC,Youth Development Camp,Youth,2023-07-13,2023-07-16,2023-02-21,Riverside High School,Durham,Social media,confirmed,170.00
+SMP-R00027,SMP-P0027,Zane Garrison,SMP-C2023-PCC,Pitching & Catching Camp,Pitching,2023-07-27,2023-07-29,2023-02-22,Riverside High School,Durham,Word of mouth,confirmed,275.00
+SMP-R00047,SMP-P0047,Quinn Whitaker,SMP-C2023-SSC,Summer Skills Camp,Skills,2023-06-15,2023-06-18,2023-02-22,Lowes Grove Middle School,Durham,Duke outreach,confirmed,245.00
+SMP-R00045,SMP-P0045,Vince Pruitt,SMP-C2023-SSC,Summer Skills Camp,Skills,2023-06-15,2023-06-18,2023-02-24,Culbreth Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,245.00
+SMP-R00050,SMP-P0050,Bryce Ellis,SMP-C2023-SSC,Summer Skills Camp,Skills,2023-06-15,2023-06-18,2023-02-28,Culbreth Middle School,Chapel Hill–Carrboro,Word of mouth,confirmed,245.00
+SMP-R00128,SMP-P0128,Parker Vasquez,SMP-C2023-SSC,Summer Skills Camp,Skills,2023-06-15,2023-06-18,2023-03-01,Unknown,Unknown,Duke outreach,confirmed,245.00
+SMP-R00125,SMP-P0125,Caleb Underwood,SMP-C2023-SSC,Summer Skills Camp,Skills,2023-06-15,2023-06-18,2023-03-04,Rogers-Herr Middle School,Durham,Duke outreach,confirmed,0.00
+SMP-R00035,SMP-P0035,Desmond Jennings,SMP-C2023-YDC,Youth Development Camp,Youth,2023-07-13,2023-07-16,2023-03-06,Cary High School,Wake,Social media,confirmed,195.00
+SMP-R00092,SMP-P0092,Isaac Underwood,SMP-C2023-SSC,Summer Skills Camp,Skills,2023-06-15,2023-06-18,2023-03-12,Rogers-Herr Middle School,Durham,Duke outreach,confirmed,245.00
+SMP-R00056,SMP-P0056,Quinn Abbott,SMP-C2023-SSC,Summer Skills Camp,Skills,2023-06-15,2023-06-18,2023-03-14,Culbreth Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,245.00
+SMP-R00120,SMP-P0120,Wes Castillo,SMP-C2023-PCC,Pitching & Catching Camp,Pitching,2023-07-27,2023-07-29,2023-03-15,Cary High School,Wake,Duke outreach,cancelled,0.00
+SMP-R00021,SMP-P0021,Wes Fletcher,SMP-C2023-SSC,Summer Skills Camp,Skills,2023-06-15,2023-06-18,2023-03-18,Smith Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,220.00
+SMP-R00130,SMP-P0130,Finn Holloway,SMP-C2023-PCC,Pitching & Catching Camp,Pitching,2023-07-27,2023-07-29,2023-03-21,Durham School of the Arts,Durham,Word of mouth,confirmed,250.00
+SMP-R00112,SMP-P0112,Mateo Okafor,SMP-C2023-PCC,Pitching & Catching Camp,Pitching,2023-07-27,2023-07-29,2023-03-22,Culbreth Middle School,Chapel Hill–Carrboro,Unknown,confirmed,275.00
+SMP-R00102,SMP-P0102,Desmond Barnes,SMP-C2023-SSC,Summer Skills Camp,Skills,2023-06-15,2023-06-18,2023-03-23,Unknown,Unknown,Duke outreach,confirmed,245.00
+SMP-R00109,SMP-P0109,Uriel Dawson,SMP-C2023-PCC,Pitching & Catching Camp,Pitching,2023-07-27,2023-07-29,2023-04-03,East Chapel Hill High School,Chapel Hill–Carrboro,Duke outreach,confirmed,275.00
+SMP-R00062,SMP-P0062,Vince Lowery,SMP-C2023-SSC,Summer Skills Camp,Skills,2023-06-15,2023-06-18,2023-04-04,Smith Middle School,Chapel Hill–Carrboro,Play’n Sports,confirmed,245.00
+SMP-R00080,SMP-P0080,Zane Mercer,SMP-C2023-SSC,Summer Skills Camp,Skills,2023-06-15,2023-06-18,2023-04-07,East Chapel Hill High School,Chapel Hill–Carrboro,Word of mouth,confirmed,245.00
+SMP-R00113,SMP-P0113,Caleb Sutton,SMP-C2023-YDC,Youth Development Camp,Youth,2023-07-13,2023-07-16,2023-04-07,Rogers-Herr Middle School,Durham,Duke outreach,cancelled,0.00
+SMP-R00046,SMP-P0046,Aiden Garrison,SMP-C2023-SSC,Summer Skills Camp,Skills,2023-06-15,2023-06-18,2023-04-09,Githens Middle School,Durham,Duke outreach,confirmed,220.00
+SMP-R00063,SMP-P0063,Cruz Yates,SMP-C2023-SSC,Summer Skills Camp,Skills,2023-06-15,2023-06-18,2023-04-09,Culbreth Middle School,Chapel Hill–Carrboro,Social media,confirmed,220.00
+SMP-R00054,SMP-P0054,Wes Mercer,SMP-C2023-PCC,Pitching & Catching Camp,Pitching,2023-07-27,2023-07-29,2023-04-12,Orange High School,Orange,Play’n Sports,confirmed,250.00
+SMP-R00055,SMP-P0055,Owen Barnes,SMP-C2023-SSC,Summer Skills Camp,Skills,2023-06-15,2023-06-18,2023-04-12,Rogers-Herr Middle School,Durham,Word of mouth,confirmed,245.00
+SMP-R00064,SMP-P0064,Brooks Underwood,SMP-C2023-PCC,Pitching & Catching Camp,Pitching,2023-07-27,2023-07-29,2023-04-16,Durham School of the Arts,Durham,Duke outreach,confirmed,275.00
+SMP-R00034,SMP-P0034,Aiden Okafor,SMP-C2023-PCC,Pitching & Catching Camp,Pitching,2023-07-27,2023-07-29,2023-04-24,Martin Middle School,Wake,Word of mouth,confirmed,250.00
+SMP-R00100,SMP-P0100,Rowan Pruitt,SMP-C2023-SSC,Summer Skills Camp,Skills,2023-06-15,2023-06-18,2023-04-27,Culbreth Middle School,Chapel Hill–Carrboro,Unknown,confirmed,220.00
+SMP-R00127,SMP-P0127,Dante Okafor,SMP-C2023-YDC,Youth Development Camp,Youth,2023-07-13,2023-07-16,2023-04-27,Lowes Grove Middle School,Durham,Word of mouth,confirmed,170.00
+SMP-R00042,SMP-P0042,Hudson Holloway,SMP-C2023-YDC,Youth Development Camp,Youth,2023-07-13,2023-07-16,2023-04-28,Githens Middle School,Durham,School coach,confirmed,195.00
+SMP-R00097,SMP-P0097,Uriel Castillo,SMP-C2023-PCC,Pitching & Catching Camp,Pitching,2023-07-27,2023-07-29,2023-05-02,East Chapel Hill High School,Chapel Hill–Carrboro,School coach,confirmed,275.00
+SMP-R00069,SMP-P0069,Landon Lowery,SMP-C2023-YDC,Youth Development Camp,Youth,2023-07-13,2023-07-16,2023-05-03,Unknown,Unknown,Word of mouth,confirmed,170.00
+SMP-R00058,SMP-P0058,Vince Jennings,SMP-C2023-FPC,Fall Prospect Camp,Prospect,2023-11-14,2023-11-15,2023-05-05,Githens Middle School,Durham,Play’n Sports,confirmed,325.00
+SMP-R00037,SMP-P0037,Vince Whitaker,SMP-C2023-YDC,Youth Development Camp,Youth,2023-07-13,2023-07-16,2023-05-11,Smith Middle School,Chapel Hill–Carrboro,Social media,confirmed,195.00
+SMP-R00065,SMP-P0065,Nolan Quintero,SMP-C2023-SSC,Summer Skills Camp,Skills,2023-06-15,2023-06-18,2023-05-12,Durham School of the Arts,Durham,Duke outreach,confirmed,245.00
+SMP-R00005,SMP-P0005,Aiden Okafor,SMP-C2023-YDC,Youth Development Camp,Youth,2023-07-13,2023-07-16,2023-05-13,Lowes Grove Middle School,Durham,Word of mouth,confirmed,170.00
+SMP-R00007,SMP-P0007,Uriel Underwood,SMP-C2023-YDC,Youth Development Camp,Youth,2023-07-13,2023-07-16,2023-05-13,Githens Middle School,Durham,Unknown,confirmed,195.00
+SMP-R00081,SMP-P0081,Xavier Yates,SMP-C2023-SSC,Summer Skills Camp,Skills,2023-06-15,2023-06-18,2023-05-13,Unknown,Unknown,Duke outreach,confirmed,220.00
+SMP-R00118,SMP-P0118,Bryce Ellis,SMP-C2023-PCC,Pitching & Catching Camp,Pitching,2023-07-27,2023-07-29,2023-05-14,Smith Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,275.00
+SMP-R00108,SMP-P0108,Rowan Whitaker,SMP-C2023-YDC,Youth Development Camp,Youth,2023-07-13,2023-07-16,2023-05-15,Martin Middle School,Wake,Duke outreach,cancelled,0.00
+SMP-R00008,SMP-P0008,Zane Ellis,SMP-C2023-SSC,Summer Skills Camp,Skills,2023-06-15,2023-06-18,2023-05-17,Durham School of the Arts,Durham,Duke outreach,confirmed,220.00
+SMP-R00124,SMP-P0124,Mateo Castillo,SMP-C2023-YDC,Youth Development Camp,Youth,2023-07-13,2023-07-16,2023-05-19,Smith Middle School,Chapel Hill–Carrboro,Social media,confirmed,195.00
+SMP-R00015,SMP-P0015,Isaac Keller,SMP-C2023-FPC,Fall Prospect Camp,Prospect,2023-11-14,2023-11-15,2023-05-23,Githens Middle School,Durham,School coach,confirmed,325.00
+SMP-R00006,SMP-P0006,Uriel Vasquez,SMP-C2023-SSC,Summer Skills Camp,Skills,2023-06-15,2023-06-18,2023-05-25,Panther Creek High School,Wake,Duke outreach,confirmed,245.00
+SMP-R00077,SMP-P0077,Kai Ingram,SMP-C2023-SSC,Summer Skills Camp,Skills,2023-06-15,2023-06-18,2023-05-25,Culbreth Middle School,Chapel Hill–Carrboro,Social media,confirmed,245.00
+SMP-R00103,SMP-P0103,Owen Mercer,SMP-C2023-YDC,Youth Development Camp,Youth,2023-07-13,2023-07-16,2023-05-26,Rogers-Herr Middle School,Durham,School coach,confirmed,195.00
+SMP-R00041,SMP-P0041,Landon Barnes,SMP-C2023-SSC,Summer Skills Camp,Skills,2023-06-15,2023-06-18,2023-05-27,Phillips Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,245.00
+SMP-R00076,SMP-P0076,Zane Jennings,SMP-C2023-SSC,Summer Skills Camp,Skills,2023-06-15,2023-06-18,2023-05-30,East Chapel Hill High School,Chapel Hill–Carrboro,School coach,confirmed,245.00
+SMP-R00106,SMP-P0106,Brooks Ellis,SMP-C2023-SSC,Summer Skills Camp,Skills,2023-06-15,2023-06-18,2023-05-30,Orange High School,Orange,Play’n Sports,confirmed,245.00
+SMP-R00057,SMP-P0057,Zane Mercer,SMP-C2023-YDC,Youth Development Camp,Youth,2023-07-13,2023-07-16,2023-06-05,Githens Middle School,Durham,Duke outreach,confirmed,195.00
+SMP-R00122,SMP-P0122,Desmond Sutton,SMP-C2023-FPC,Fall Prospect Camp,Prospect,2023-11-14,2023-11-15,2023-06-05,Culbreth Middle School,Chapel Hill–Carrboro,Play’n Sports,confirmed,325.00
+SMP-R00031,SMP-P0031,Eli Dawson,SMP-C2023-SSC,Summer Skills Camp,Skills,2023-06-15,2023-06-18,2023-06-07,Durham School of the Arts,Durham,Word of mouth,confirmed,245.00
+SMP-R00072,SMP-P0072,Cruz Nash,SMP-C2023-SSC,Summer Skills Camp,Skills,2023-06-15,2023-06-18,2023-06-07,Rogers-Herr Middle School,Durham,Duke outreach,confirmed,245.00
+SMP-R00012,SMP-P0012,Uriel Whitaker,SMP-C2023-PCC,Pitching & Catching Camp,Pitching,2023-07-27,2023-07-29,2023-06-14,Githens Middle School,Durham,Social media,confirmed,275.00
+SMP-R00067,SMP-P0067,Yusuf Yates,SMP-C2023-YDC,Youth Development Camp,Youth,2023-07-13,2023-07-16,2023-06-17,Culbreth Middle School,Chapel Hill–Carrboro,Word of mouth,confirmed,195.00
+SMP-R00117,SMP-P0117,Xavier Jennings,SMP-C2023-YDC,Youth Development Camp,Youth,2023-07-13,2023-07-16,2023-06-20,Culbreth Middle School,Chapel Hill–Carrboro,School coach,confirmed,195.00
+SMP-R00088,SMP-P0088,Dante Garrison,SMP-C2023-FPC,Fall Prospect Camp,Prospect,2023-11-14,2023-11-15,2023-06-24,Martin Middle School,Wake,Word of mouth,confirmed,325.00
+SMP-R00084,SMP-P0084,Eli Keller,SMP-C2023-PCC,Pitching & Catching Camp,Pitching,2023-07-27,2023-07-29,2023-06-27,Durham School of the Arts,Durham,Word of mouth,confirmed,275.00
+SMP-R00096,SMP-P0096,Nolan Pruitt,SMP-C2023-PCC,Pitching & Catching Camp,Pitching,2023-07-27,2023-07-29,2023-06-29,Smith Middle School,Chapel Hill–Carrboro,Play’n Sports,confirmed,250.00
+SMP-R00101,SMP-P0101,Yusuf Ramsey,SMP-C2023-PCC,Pitching & Catching Camp,Pitching,2023-07-27,2023-07-29,2023-07-01,Gravelly Hill Middle School,Orange,Duke outreach,confirmed,0.00
+SMP-R00121,SMP-P0121,Jalen Garrison,SMP-C2023-PCC,Pitching & Catching Camp,Pitching,2023-07-27,2023-07-29,2023-07-05,Culbreth Middle School,Chapel Hill–Carrboro,Play’n Sports,cancelled,0.00
+SMP-R00030,SMP-P0030,Xavier Dawson,SMP-C2023-YDC,Youth Development Camp,Youth,2023-07-13,2023-07-16,2023-07-06,Cary High School,Wake,Unknown,cancelled,0.00
+SMP-R00089,SMP-P0089,Aiden Nash,SMP-C2023-PCC,Pitching & Catching Camp,Pitching,2023-07-27,2023-07-29,2023-07-10,Durham School of the Arts,Durham,Word of mouth,confirmed,275.00
+SMP-R00051,SMP-P0051,Amari Castillo,SMP-C2023-PCC,Pitching & Catching Camp,Pitching,2023-07-27,2023-07-29,2023-07-13,Rogers-Herr Middle School,Durham,Social media,confirmed,275.00
+SMP-R00099,SMP-P0099,Quinn Barnes,SMP-C2023-FPC,Fall Prospect Camp,Prospect,2023-11-14,2023-11-15,2023-07-13,Unknown,Unknown,Duke outreach,waitlisted,325.00
+SMP-R00078,SMP-P0078,Finn Tate,SMP-C2023-FPC,Fall Prospect Camp,Prospect,2023-11-14,2023-11-15,2023-07-17,Rogers-Herr Middle School,Durham,Social media,confirmed,325.00
+SMP-R00053,SMP-P0053,Cruz Lowery,SMP-C2023-FPC,Fall Prospect Camp,Prospect,2023-11-14,2023-11-15,2023-07-22,Durham School of the Arts,Durham,Word of mouth,confirmed,325.00
+SMP-R00075,SMP-P0075,Silas Sutton,SMP-C2023-FPC,Fall Prospect Camp,Prospect,2023-11-14,2023-11-15,2023-07-31,Rogers-Herr Middle School,Durham,Play’n Sports,confirmed,325.00
+SMP-R00018,SMP-P0018,Nolan Nash,SMP-C2023-FPC,Fall Prospect Camp,Prospect,2023-11-14,2023-11-15,2023-08-02,Culbreth Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,325.00
+SMP-R00082,SMP-P0082,Mateo Sutton,SMP-C2023-FPC,Fall Prospect Camp,Prospect,2023-11-14,2023-11-15,2023-09-02,Rogers-Herr Middle School,Durham,Word of mouth,confirmed,300.00
+SMP-R00131,SMP-P0131,Desmond Fletcher,SMP-C2023-FPC,Fall Prospect Camp,Prospect,2023-11-14,2023-11-15,2023-09-07,Martin Middle School,Wake,Duke outreach,confirmed,300.00
+SMP-R00184,SMP-P0031,Eli Dawson,SMP-C2024-PCC,Pitching & Catching Camp,Pitching,2024-07-27,2024-07-29,2023-09-09,Durham School of the Arts,Durham,Word of mouth,confirmed,275.00
+SMP-R00255,SMP-P0210,Bryce Vasquez,SMP-C2024-SSC,Summer Skills Camp,Skills,2024-06-15,2024-06-18,2023-09-09,Martin Middle School,Wake,Word of mouth,confirmed,245.00
+SMP-R00235,SMP-P0006,Uriel Vasquez,SMP-C2024-WHC,Winter Hitting Clinic,Clinic,2024-01-17,2024-01-18,2023-09-10,Panther Creek High School,Wake,Duke outreach,confirmed,150.00
+SMP-R00278,SMP-P0016,Wes Tate,SMP-C2024-WHC,Winter Hitting Clinic,Clinic,2024-01-17,2024-01-18,2023-09-11,Durham School of the Arts,Durham,Duke outreach,confirmed,150.00
+SMP-R00254,SMP-P0209,Quinn Underwood,SMP-C2024-WHC,Winter Hitting Clinic,Clinic,2024-01-17,2024-01-18,2023-09-20,Panther Creek High School,Wake,Duke outreach,confirmed,150.00
+SMP-R00258,SMP-P0213,Vince Pruitt,SMP-C2024-WHC,Winter Hitting Clinic,Clinic,2024-01-17,2024-01-18,2023-09-24,Phillips Middle School,Chapel Hill–Carrboro,Duke outreach,cancelled,0.00
+SMP-R00116,SMP-P0116,Eli Fletcher,SMP-C2023-FPC,Fall Prospect Camp,Prospect,2023-11-14,2023-11-15,2023-09-26,Culbreth Middle School,Chapel Hill–Carrboro,Unknown,confirmed,325.00
+SMP-R00283,SMP-P0230,Rowan Quintero,SMP-C2024-WHC,Winter Hitting Clinic,Clinic,2024-01-17,2024-01-18,2023-10-08,Durham School of the Arts,Durham,School coach,confirmed,150.00
+SMP-R00173,SMP-P0159,Rowan Tate,SMP-C2024-WHC,Winter Hitting Clinic,Clinic,2024-01-17,2024-01-18,2023-10-10,Rogers-Herr Middle School,Durham,Duke outreach,confirmed,150.00
+SMP-R00274,SMP-P0130,Finn Holloway,SMP-C2024-YDC,Youth Development Camp,Youth,2024-07-13,2024-07-16,2023-10-23,Durham School of the Arts,Durham,Word of mouth,confirmed,0.00
+SMP-R00139,SMP-P0137,Theo Ellis,SMP-C2024-WHC,Winter Hitting Clinic,Clinic,2024-01-17,2024-01-18,2023-10-26,Phillips Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,150.00
+SMP-R00246,SMP-P0002,Eli Dawson,SMP-C2024-WHC,Winter Hitting Clinic,Clinic,2024-01-17,2024-01-18,2023-10-27,Culbreth Middle School,Chapel Hill–Carrboro,Word of mouth,confirmed,150.00
+SMP-R00066,SMP-P0066,Xavier Fletcher,SMP-C2023-FPC,Fall Prospect Camp,Prospect,2023-11-14,2023-11-15,2023-10-28,East Chapel Hill High School,Chapel Hill–Carrboro,Word of mouth,confirmed,325.00
+SMP-R00036,SMP-P0036,Yusuf Keller,SMP-C2023-FPC,Fall Prospect Camp,Prospect,2023-11-14,2023-11-15,2023-10-30,Smith Middle School,Chapel Hill–Carrboro,Word of mouth,confirmed,325.00
+SMP-R00211,SMP-P0182,Caleb Vasquez,SMP-C2024-WHC,Winter Hitting Clinic,Clinic,2024-01-17,2024-01-18,2023-11-02,Panther Creek High School,Wake,Word of mouth,confirmed,150.00
+SMP-R00136,SMP-P0134,Caleb Abbott,SMP-C2024-WHC,Winter Hitting Clinic,Clinic,2024-01-17,2024-01-18,2023-11-03,Durham School of the Arts,Durham,Play’n Sports,confirmed,150.00
+SMP-R00164,SMP-P0152,Hudson Dawson,SMP-C2024-FPC,Fall Prospect Camp,Prospect,2024-11-14,2024-11-15,2023-11-03,Durham School of the Arts,Durham,Duke outreach,confirmed,325.00
+SMP-R00002,SMP-P0002,Eli Dawson,SMP-C2023-FPC,Fall Prospect Camp,Prospect,2023-11-14,2023-11-15,2023-11-05,Culbreth Middle School,Chapel Hill–Carrboro,Word of mouth,confirmed,325.00
+SMP-R00105,SMP-P0105,Theo Lowery,SMP-C2023-FPC,Fall Prospect Camp,Prospect,2023-11-14,2023-11-15,2023-11-05,Culbreth Middle School,Chapel Hill–Carrboro,Word of mouth,confirmed,300.00
+SMP-R00188,SMP-P0167,Yusuf Fletcher,SMP-C2024-WHC,Winter Hitting Clinic,Clinic,2024-01-17,2024-01-18,2023-11-06,Rogers-Herr Middle School,Durham,Play’n Sports,confirmed,125.00
+SMP-R00014,SMP-P0014,Amari Fletcher,SMP-C2023-FPC,Fall Prospect Camp,Prospect,2023-11-14,2023-11-15,2023-11-10,Rogers-Herr Middle School,Durham,Play’n Sports,cancelled,0.00
+SMP-R00177,SMP-P0161,Dante Fletcher,SMP-C2024-WHC,Winter Hitting Clinic,Clinic,2024-01-17,2024-01-18,2023-11-10,East Chapel Hill High School,Chapel Hill–Carrboro,Play’n Sports,confirmed,150.00
+SMP-R00202,SMP-P0177,Theo Castillo,SMP-C2024-PCC,Pitching & Catching Camp,Pitching,2024-07-27,2024-07-29,2023-11-20,Durham School of the Arts,Durham,School coach,confirmed,250.00
+SMP-R00271,SMP-P0106,Brooks Ellis,SMP-C2024-YDC,Youth Development Camp,Youth,2024-07-13,2024-07-16,2023-11-25,Orange High School,Orange,Play’n Sports,confirmed,195.00
+SMP-R00192,SMP-P0171,Dante Nash,SMP-C2024-WHC,Winter Hitting Clinic,Clinic,2024-01-17,2024-01-18,2023-11-28,Riverside High School,Durham,School coach,confirmed,150.00
+SMP-R00210,SMP-P0086,Wes Underwood,SMP-C2024-FPC,Fall Prospect Camp,Prospect,2024-11-14,2024-11-15,2023-11-28,Culbreth Middle School,Chapel Hill–Carrboro,Duke outreach,cancelled,0.00
+SMP-R00146,SMP-P0143,Landon Holloway,SMP-C2024-WHC,Winter Hitting Clinic,Clinic,2024-01-17,2024-01-18,2023-12-02,Orange High School,Orange,Duke outreach,confirmed,0.00
+SMP-R00200,SMP-P0176,Finn Castillo,SMP-C2024-YDC,Youth Development Camp,Youth,2024-07-13,2024-07-16,2023-12-02,Phillips Middle School,Chapel Hill–Carrboro,Play’n Sports,confirmed,195.00
+SMP-R00214,SMP-P0184,Gabe Fletcher,SMP-C2024-SSC,Summer Skills Camp,Skills,2024-06-15,2024-06-18,2023-12-02,East Chapel Hill High School,Chapel Hill–Carrboro,Play’n Sports,confirmed,245.00
+SMP-R00224,SMP-P0192,Amari Holloway,SMP-C2024-WHC,Winter Hitting Clinic,Clinic,2024-01-17,2024-01-18,2023-12-05,Smith Middle School,Chapel Hill–Carrboro,Play’n Sports,confirmed,125.00
+SMP-R00233,SMP-P0021,Wes Fletcher,SMP-C2024-PCC,Pitching & Catching Camp,Pitching,2024-07-27,2024-07-29,2023-12-05,Smith Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,0.00
+SMP-R00277,SMP-P0010,Yusuf Garrison,SMP-C2024-SSC,Summer Skills Camp,Skills,2024-06-15,2024-06-18,2023-12-12,Durham School of the Arts,Durham,Word of mouth,confirmed,245.00
+SMP-R00225,SMP-P0024,Hudson Tate,SMP-C2024-WHC,Winter Hitting Clinic,Clinic,2024-01-17,2024-01-18,2023-12-13,Rogers-Herr Middle School,Durham,Word of mouth,confirmed,150.00
+SMP-R00156,SMP-P0147,Eli Tate,SMP-C2024-WHC,Winter Hitting Clinic,Clinic,2024-01-17,2024-01-18,2023-12-16,Rogers-Herr Middle School,Durham,Duke outreach,confirmed,150.00
+SMP-R00182,SMP-P0109,Uriel Dawson,SMP-C2024-SSC,Summer Skills Camp,Skills,2024-06-15,2024-06-18,2023-12-16,East Chapel Hill High School,Chapel Hill–Carrboro,Duke outreach,confirmed,220.00
+SMP-R00157,SMP-P0148,Brooks Vasquez,SMP-C2024-YDC,Youth Development Camp,Youth,2024-07-13,2024-07-16,2023-12-18,Martin Middle School,Wake,Duke outreach,confirmed,170.00
+SMP-R00216,SMP-P0186,Eli Lowery,SMP-C2024-WHC,Winter Hitting Clinic,Clinic,2024-01-17,2024-01-18,2023-12-18,Gravelly Hill Middle School,Orange,Duke outreach,confirmed,150.00
+SMP-R00160,SMP-P0150,Rowan Jennings,SMP-C2024-YDC,Youth Development Camp,Youth,2024-07-13,2024-07-16,2023-12-19,Durham School of the Arts,Durham,School coach,confirmed,195.00
+SMP-R00166,SMP-P0087,Dante Ingram,SMP-C2024-SSC,Summer Skills Camp,Skills,2024-06-15,2024-06-18,2023-12-19,Lowes Grove Middle School,Durham,Unknown,confirmed,245.00
+SMP-R00185,SMP-P0165,Theo Keller,SMP-C2024-YDC,Youth Development Camp,Youth,2024-07-13,2024-07-16,2023-12-21,East Chapel Hill High School,Chapel Hill–Carrboro,Play’n Sports,confirmed,170.00
+SMP-R00155,SMP-P0146,Yusuf Quintero,SMP-C2024-YDC,Youth Development Camp,Youth,2024-07-13,2024-07-16,2023-12-22,Rogers-Herr Middle School,Durham,Duke outreach,cancelled,0.00
+SMP-R00150,SMP-P0144,Parker Abbott,SMP-C2024-WHC,Winter Hitting Clinic,Clinic,2024-01-17,2024-01-18,2023-12-23,Martin Middle School,Wake,Unknown,confirmed,150.00
+SMP-R00176,SMP-P0132,Theo Okafor,SMP-C2024-WHC,Winter Hitting Clinic,Clinic,2024-01-17,2024-01-18,2023-12-23,Durham School of the Arts,Durham,Duke outreach,confirmed,150.00
+SMP-R00219,SMP-P0189,Wes Barnes,SMP-C2024-WHC,Winter Hitting Clinic,Clinic,2024-01-17,2024-01-18,2023-12-24,Smith Middle School,Chapel Hill–Carrboro,Play’n Sports,confirmed,150.00
+SMP-R00247,SMP-P0082,Mateo Sutton,SMP-C2024-YDC,Youth Development Camp,Youth,2024-07-13,2024-07-16,2023-12-26,Rogers-Herr Middle School,Durham,Word of mouth,confirmed,195.00
+SMP-R00217,SMP-P0187,Parker Mercer,SMP-C2024-YDC,Youth Development Camp,Youth,2024-07-13,2024-07-16,2023-12-29,Durham School of the Arts,Durham,Duke outreach,confirmed,195.00
+SMP-R00193,SMP-P0063,Cruz Yates,SMP-C2024-WHC,Winter Hitting Clinic,Clinic,2024-01-17,2024-01-18,2024-01-03,Culbreth Middle School,Chapel Hill–Carrboro,Social media,confirmed,150.00
+SMP-R00268,SMP-P0220,Xavier Fletcher,SMP-C2024-PCC,Pitching & Catching Camp,Pitching,2024-07-27,2024-07-29,2024-01-04,Culbreth Middle School,Chapel Hill–Carrboro,School coach,confirmed,250.00
+SMP-R00252,SMP-P0207,Xavier Pruitt,SMP-C2024-YDC,Youth Development Camp,Youth,2024-07-13,2024-07-16,2024-01-08,East Chapel Hill High School,Chapel Hill–Carrboro,School coach,confirmed,195.00
+SMP-R00276,SMP-P0226,Zane Okafor,SMP-C2024-WHC,Winter Hitting Clinic,Clinic,2024-01-17,2024-01-18,2024-01-08,Phillips Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,150.00
+SMP-R00171,SMP-P0157,Aiden Tate,SMP-C2024-FPC,Fall Prospect Camp,Prospect,2024-11-14,2024-11-15,2024-01-09,Githens Middle School,Durham,Duke outreach,confirmed,325.00
+SMP-R00194,SMP-P0172,Wes Sutton,SMP-C2024-SSC,Summer Skills Camp,Skills,2024-06-15,2024-06-18,2024-01-09,Riverside High School,Durham,School coach,confirmed,220.00
+SMP-R00149,SMP-P0023,Zane Fletcher,SMP-C2024-PCC,Pitching & Catching Camp,Pitching,2024-07-27,2024-07-29,2024-01-10,Culbreth Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,250.00
+SMP-R00282,SMP-P0229,Uriel Quintero,SMP-C2024-SSC,Summer Skills Camp,Skills,2024-06-15,2024-06-18,2024-01-10,East Chapel Hill High School,Chapel Hill–Carrboro,Duke outreach,confirmed,245.00
+SMP-R00148,SMP-P0038,Rowan Lowery,SMP-C2024-PCC,Pitching & Catching Camp,Pitching,2024-07-27,2024-07-29,2024-01-12,Rogers-Herr Middle School,Durham,Duke outreach,confirmed,275.00
+SMP-R00178,SMP-P0017,Desmond Tate,SMP-C2024-PCC,Pitching & Catching Camp,Pitching,2024-07-27,2024-07-29,2024-01-12,Durham School of the Arts,Durham,Word of mouth,confirmed,250.00
+SMP-R00265,SMP-P0116,Eli Fletcher,SMP-C2024-FPC,Fall Prospect Camp,Prospect,2024-11-14,2024-11-15,2024-01-14,Culbreth Middle School,Chapel Hill–Carrboro,Unknown,confirmed,325.00
+SMP-R00205,SMP-P0179,Aiden Ellis,SMP-C2024-YDC,Youth Development Camp,Youth,2024-07-13,2024-07-16,2024-01-21,Cary High School,Wake,School coach,waitlisted,195.00
+SMP-R00269,SMP-P0221,Kai Nash,SMP-C2024-PCC,Pitching & Catching Camp,Pitching,2024-07-27,2024-07-29,2024-01-21,Martin Middle School,Wake,Duke outreach,confirmed,275.00
+SMP-R00241,SMP-P0201,Hudson Pruitt,SMP-C2024-SSC,Summer Skills Camp,Skills,2024-06-15,2024-06-18,2024-01-23,Rogers-Herr Middle School,Durham,Social media,confirmed,220.00
+SMP-R00161,SMP-P0151,Jalen Garrison,SMP-C2024-FPC,Fall Prospect Camp,Prospect,2024-11-14,2024-11-15,2024-01-24,East Chapel Hill High School,Chapel Hill–Carrboro,Social media,confirmed,325.00
+SMP-R00198,SMP-P0174,Mateo Mercer,SMP-C2024-SSC,Summer Skills Camp,Skills,2024-06-15,2024-06-18,2024-01-28,Martin Middle School,Wake,School coach,confirmed,245.00
+SMP-R00137,SMP-P0135,Desmond Yates,SMP-C2024-SSC,Summer Skills Camp,Skills,2024-06-15,2024-06-18,2024-02-02,Culbreth Middle School,Chapel Hill–Carrboro,Play’n Sports,confirmed,245.00
+SMP-R00180,SMP-P0163,Mateo Ramsey,SMP-C2024-YDC,Youth Development Camp,Youth,2024-07-13,2024-07-16,2024-02-06,Smith Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,170.00
+SMP-R00196,SMP-P0004,Parker Abbott,SMP-C2024-YDC,Youth Development Camp,Youth,2024-07-13,2024-07-16,2024-02-06,Rogers-Herr Middle School,Durham,Social media,confirmed,195.00
+SMP-R00181,SMP-P0164,Gabe Pruitt,SMP-C2024-SSC,Summer Skills Camp,Skills,2024-06-15,2024-06-18,2024-02-07,Cary High School,Wake,Word of mouth,confirmed,245.00
+SMP-R00218,SMP-P0188,Mateo Keller,SMP-C2024-SSC,Summer Skills Camp,Skills,2024-06-15,2024-06-18,2024-02-10,Rogers-Herr Middle School,Durham,Word of mouth,confirmed,245.00
+SMP-R00169,SMP-P0067,Yusuf Yates,SMP-C2024-YDC,Youth Development Camp,Youth,2024-07-13,2024-07-16,2024-02-16,Culbreth Middle School,Chapel Hill–Carrboro,Word of mouth,confirmed,195.00
+SMP-R00197,SMP-P0173,Brooks Garrison,SMP-C2024-SSC,Summer Skills Camp,Skills,2024-06-15,2024-06-18,2024-02-17,Durham School of the Arts,Durham,Unknown,confirmed,245.00
+SMP-R00281,SMP-P0046,Aiden Garrison,SMP-C2024-SSC,Summer Skills Camp,Skills,2024-06-15,2024-06-18,2024-02-17,Githens Middle School,Durham,Duke outreach,confirmed,245.00
+SMP-R00234,SMP-P0197,Xavier Lowery,SMP-C2024-SSC,Summer Skills Camp,Skills,2024-06-15,2024-06-18,2024-02-18,Riverside High School,Durham,Play’n Sports,confirmed,245.00
+SMP-R00243,SMP-P0202,Aiden Underwood,SMP-C2024-YDC,Youth Development Camp,Youth,2024-07-13,2024-07-16,2024-02-18,Martin Middle School,Wake,Duke outreach,confirmed,195.00
+SMP-R00209,SMP-P0181,Parker Whitaker,SMP-C2024-SSC,Summer Skills Camp,Skills,2024-06-15,2024-06-18,2024-02-19,Panther Creek High School,Wake,Unknown,confirmed,245.00
+SMP-R00263,SMP-P0216,Amari Holloway,SMP-C2024-SSC,Summer Skills Camp,Skills,2024-06-15,2024-06-18,2024-02-22,East Chapel Hill High School,Chapel Hill–Carrboro,Duke outreach,confirmed,245.00
+SMP-R00191,SMP-P0170,Hudson Yates,SMP-C2024-SSC,Summer Skills Camp,Skills,2024-06-15,2024-06-18,2024-02-24,Martin Middle School,Wake,Duke outreach,cancelled,0.00
+SMP-R00201,SMP-P0121,Jalen Garrison,SMP-C2024-SSC,Summer Skills Camp,Skills,2024-06-15,2024-06-18,2024-02-24,Culbreth Middle School,Chapel Hill–Carrboro,Play’n Sports,confirmed,245.00
+SMP-R00144,SMP-P0141,Uriel Vasquez,SMP-C2024-SSC,Summer Skills Camp,Skills,2024-06-15,2024-06-18,2024-02-26,Riverside High School,Durham,Unknown,confirmed,245.00
+SMP-R00145,SMP-P0142,Brooks Vasquez,SMP-C2024-SSC,Summer Skills Camp,Skills,2024-06-15,2024-06-18,2024-02-26,Smith Middle School,Chapel Hill–Carrboro,Unknown,confirmed,220.00
+SMP-R00213,SMP-P0126,Jalen Okafor,SMP-C2024-SSC,Summer Skills Camp,Skills,2024-06-15,2024-06-18,2024-02-26,Lowes Grove Middle School,Durham,Duke outreach,confirmed,245.00
+SMP-R00230,SMP-P0196,Owen Whitaker,SMP-C2024-YDC,Youth Development Camp,Youth,2024-07-13,2024-07-16,2024-02-27,Phillips Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,195.00
+SMP-R00221,SMP-P0040,Gabe Garrison,SMP-C2024-YDC,Youth Development Camp,Youth,2024-07-13,2024-07-16,2024-02-28,Githens Middle School,Durham,Duke outreach,confirmed,170.00
+SMP-R00162,SMP-P0043,Uriel Keller,SMP-C2024-SSC,Summer Skills Camp,Skills,2024-06-15,2024-06-18,2024-02-29,Lowes Grove Middle School,Durham,Duke outreach,confirmed,220.00
+SMP-R00199,SMP-P0175,Caleb Mercer,SMP-C2024-YDC,Youth Development Camp,Youth,2024-07-13,2024-07-16,2024-03-09,Durham School of the Arts,Durham,Duke outreach,confirmed,0.00
+SMP-R00204,SMP-P0027,Zane Garrison,SMP-C2024-YDC,Youth Development Camp,Youth,2024-07-13,2024-07-16,2024-03-11,Riverside High School,Durham,Word of mouth,confirmed,195.00
+SMP-R00240,SMP-P0014,Amari Fletcher,SMP-C2024-YDC,Youth Development Camp,Youth,2024-07-13,2024-07-16,2024-03-17,Rogers-Herr Middle School,Durham,Play’n Sports,confirmed,195.00
+SMP-R00229,SMP-P0195,Quinn Sutton,SMP-C2024-SSC,Summer Skills Camp,Skills,2024-06-15,2024-06-18,2024-03-22,Durham School of the Arts,Durham,Duke outreach,confirmed,245.00
+SMP-R00159,SMP-P0149,Eli Nash,SMP-C2024-YDC,Youth Development Camp,Youth,2024-07-13,2024-07-16,2024-03-23,Culbreth Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,195.00
+SMP-R00208,SMP-P0063,Cruz Yates,SMP-C2024-PCC,Pitching & Catching Camp,Pitching,2024-07-27,2024-07-29,2024-03-23,Culbreth Middle School,Chapel Hill–Carrboro,Social media,confirmed,275.00
+SMP-R00174,SMP-P0123,Kai Abbott,SMP-C2024-SSC,Summer Skills Camp,Skills,2024-06-15,2024-06-18,2024-03-26,Culbreth Middle School,Chapel Hill–Carrboro,School coach,confirmed,245.00
+SMP-R00256,SMP-P0211,Xavier Abbott,SMP-C2024-SSC,Summer Skills Camp,Skills,2024-06-15,2024-06-18,2024-03-26,Durham School of the Arts,Durham,Play’n Sports,confirmed,245.00
+SMP-R00141,SMP-P0139,Aiden Ramsey,SMP-C2024-SSC,Summer Skills Camp,Skills,2024-06-15,2024-06-18,2024-03-28,Durham School of the Arts,Durham,Word of mouth,confirmed,245.00
+SMP-R00190,SMP-P0169,Nolan Ellis,SMP-C2024-YDC,Youth Development Camp,Youth,2024-07-13,2024-07-16,2024-03-31,Rogers-Herr Middle School,Durham,Play’n Sports,confirmed,195.00
+SMP-R00215,SMP-P0185,Quinn Sutton,SMP-C2024-SSC,Summer Skills Camp,Skills,2024-06-15,2024-06-18,2024-03-31,Culbreth Middle School,Chapel Hill–Carrboro,Duke outreach,waitlisted,245.00
+SMP-R00244,SMP-P0203,Kai Abbott,SMP-C2024-PCC,Pitching & Catching Camp,Pitching,2024-07-27,2024-07-29,2024-04-01,Culbreth Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,275.00
+SMP-R00163,SMP-P0015,Isaac Keller,SMP-C2024-SSC,Summer Skills Camp,Skills,2024-06-15,2024-06-18,2024-04-04,Githens Middle School,Durham,School coach,confirmed,245.00
+SMP-R00236,SMP-P0198,Hudson Vasquez,SMP-C2024-YDC,Youth Development Camp,Youth,2024-07-13,2024-07-16,2024-04-04,Martin Middle School,Wake,Word of mouth,confirmed,195.00
+SMP-R00138,SMP-P0136,Xavier Castillo,SMP-C2024-SSC,Summer Skills Camp,Skills,2024-06-15,2024-06-18,2024-04-05,Orange High School,Orange,Social media,confirmed,220.00
+SMP-R00239,SMP-P0200,Yusuf Barnes,SMP-C2024-PCC,Pitching & Catching Camp,Pitching,2024-07-27,2024-07-29,2024-04-06,Culbreth Middle School,Chapel Hill–Carrboro,Word of mouth,confirmed,275.00
+SMP-R00266,SMP-P0218,Aiden Okafor,SMP-C2024-PCC,Pitching & Catching Camp,Pitching,2024-07-27,2024-07-29,2024-04-06,East Chapel Hill High School,Chapel Hill–Carrboro,Duke outreach,confirmed,275.00
+SMP-R00167,SMP-P0154,Hudson Ramsey,SMP-C2024-SSC,Summer Skills Camp,Skills,2024-06-15,2024-06-18,2024-04-10,Cary High School,Wake,School coach,confirmed,245.00
+SMP-R00250,SMP-P0205,Isaac Ellis,SMP-C2024-YDC,Youth Development Camp,Youth,2024-07-13,2024-07-16,2024-04-10,Durham School of the Arts,Durham,Duke outreach,confirmed,195.00
+SMP-R00143,SMP-P0140,Quinn Ramsey,SMP-C2024-YDC,Youth Development Camp,Youth,2024-07-13,2024-07-16,2024-04-16,Lowes Grove Middle School,Durham,Duke outreach,confirmed,195.00
+SMP-R00134,SMP-P0026,Kai Fletcher,SMP-C2024-YDC,Youth Development Camp,Youth,2024-07-13,2024-07-16,2024-04-17,Culbreth Middle School,Chapel Hill–Carrboro,Unknown,confirmed,195.00
+SMP-R00279,SMP-P0227,Xavier Whitaker,SMP-C2024-YDC,Youth Development Camp,Youth,2024-07-13,2024-07-16,2024-04-17,Culbreth Middle School,Chapel Hill–Carrboro,Unknown,confirmed,195.00
+SMP-R00140,SMP-P0138,Mateo Quintero,SMP-C2024-PCC,Pitching & Catching Camp,Pitching,2024-07-27,2024-07-29,2024-04-19,Orange High School,Orange,Social media,confirmed,275.00
+SMP-R00187,SMP-P0107,Mateo Yates,SMP-C2024-SSC,Summer Skills Camp,Skills,2024-06-15,2024-06-18,2024-04-30,Orange High School,Orange,Duke outreach,confirmed,245.00
+SMP-R00158,SMP-P0067,Yusuf Yates,SMP-C2024-YDC,Youth Development Camp,Youth,2024-07-13,2024-07-16,2024-05-01,Culbreth Middle School,Chapel Hill–Carrboro,Word of mouth,confirmed,195.00
+SMP-R00189,SMP-P0168,Aiden Nash,SMP-C2024-SSC,Summer Skills Camp,Skills,2024-06-15,2024-06-18,2024-05-03,East Chapel Hill High School,Chapel Hill–Carrboro,School coach,confirmed,245.00
+SMP-R00267,SMP-P0219,Nolan Dawson,SMP-C2024-SSC,Summer Skills Camp,Skills,2024-06-15,2024-06-18,2024-05-06,Culbreth Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,245.00
+SMP-R00270,SMP-P0222,Yusuf Dawson,SMP-C2024-FPC,Fall Prospect Camp,Prospect,2024-11-14,2024-11-15,2024-05-08,Cary High School,Wake,Word of mouth,confirmed,325.00
+SMP-R00237,SMP-P0199,Owen Pruitt,SMP-C2024-YDC,Youth Development Camp,Youth,2024-07-13,2024-07-16,2024-05-10,Rogers-Herr Middle School,Durham,Play’n Sports,confirmed,195.00
+SMP-R00154,SMP-P0032,Caleb Whitaker,SMP-C2024-YDC,Youth Development Camp,Youth,2024-07-13,2024-07-16,2024-05-11,Lowes Grove Middle School,Durham,Play’n Sports,cancelled,0.00
+SMP-R00249,SMP-P0049,Uriel Mercer,SMP-C2024-SSC,Summer Skills Camp,Skills,2024-06-15,2024-06-18,2024-05-11,Culbreth Middle School,Chapel Hill–Carrboro,Social media,confirmed,245.00
+SMP-R00257,SMP-P0212,Kai Mercer,SMP-C2024-SSC,Summer Skills Camp,Skills,2024-06-15,2024-06-18,2024-05-13,Martin Middle School,Wake,Duke outreach,confirmed,245.00
+SMP-R00151,SMP-P0145,Nolan Keller,SMP-C2024-YDC,Youth Development Camp,Youth,2024-07-13,2024-07-16,2024-05-15,Smith Middle School,Chapel Hill–Carrboro,Unknown,confirmed,195.00
+SMP-R00222,SMP-P0191,Bryce Jennings,SMP-C2024-PCC,Pitching & Catching Camp,Pitching,2024-07-27,2024-07-29,2024-05-17,Durham School of the Arts,Durham,Word of mouth,confirmed,250.00
+SMP-R00165,SMP-P0153,Parker Keller,SMP-C2024-YDC,Youth Development Camp,Youth,2024-07-13,2024-07-16,2024-05-18,Githens Middle School,Durham,Duke outreach,confirmed,195.00
+SMP-R00227,SMP-P0194,Hudson Underwood,SMP-C2024-SSC,Summer Skills Camp,Skills,2024-06-15,2024-06-18,2024-05-19,Durham School of the Arts,Durham,Word of mouth,confirmed,245.00
+SMP-R00170,SMP-P0156,Dante Okafor,SMP-C2024-SSC,Summer Skills Camp,Skills,2024-06-15,2024-06-18,2024-05-23,Panther Creek High School,Wake,Duke outreach,confirmed,245.00
+SMP-R00153,SMP-P0130,Finn Holloway,SMP-C2024-SSC,Summer Skills Camp,Skills,2024-06-15,2024-06-18,2024-05-24,Durham School of the Arts,Durham,Word of mouth,confirmed,245.00
+SMP-R00245,SMP-P0204,Jalen Dawson,SMP-C2024-PCC,Pitching & Catching Camp,Pitching,2024-07-27,2024-07-29,2024-05-24,Githens Middle School,Durham,Social media,confirmed,250.00
+SMP-R00147,SMP-P0132,Theo Okafor,SMP-C2024-SSC,Summer Skills Camp,Skills,2024-06-15,2024-06-18,2024-05-25,Durham School of the Arts,Durham,Duke outreach,confirmed,0.00
+SMP-R00228,SMP-P0053,Cruz Lowery,SMP-C2024-PCC,Pitching & Catching Camp,Pitching,2024-07-27,2024-07-29,2024-05-28,Durham School of the Arts,Durham,Word of mouth,confirmed,275.00
+SMP-R00183,SMP-P0031,Eli Dawson,SMP-C2024-FPC,Fall Prospect Camp,Prospect,2024-11-14,2024-11-15,2024-05-30,Durham School of the Arts,Durham,Word of mouth,confirmed,325.00
+SMP-R00152,SMP-P0003,Hudson Sutton,SMP-C2024-YDC,Youth Development Camp,Youth,2024-07-13,2024-07-16,2024-06-05,Panther Creek High School,Wake,Social media,confirmed,170.00
+SMP-R00206,SMP-P0124,Mateo Castillo,SMP-C2024-SSC,Summer Skills Camp,Skills,2024-06-15,2024-06-18,2024-06-07,Smith Middle School,Chapel Hill–Carrboro,Social media,confirmed,245.00
+SMP-R00212,SMP-P0183,Kai Holloway,SMP-C2024-FPC,Fall Prospect Camp,Prospect,2024-11-14,2024-11-15,2024-06-10,Githens Middle School,Durham,Duke outreach,confirmed,325.00
+SMP-R00232,SMP-P0113,Caleb Sutton,SMP-C2024-PCC,Pitching & Catching Camp,Pitching,2024-07-27,2024-07-29,2024-06-11,Rogers-Herr Middle School,Durham,Duke outreach,confirmed,275.00
+SMP-R00179,SMP-P0162,Bryce Barnes,SMP-C2024-YDC,Youth Development Camp,Youth,2024-07-13,2024-07-16,2024-06-13,Cary High School,Wake,Unknown,confirmed,195.00
+SMP-R00203,SMP-P0178,Vince Yates,SMP-C2024-YDC,Youth Development Camp,Youth,2024-07-13,2024-07-16,2024-06-13,Panther Creek High School,Wake,Duke outreach,confirmed,195.00
+SMP-R00207,SMP-P0180,Yusuf Ingram,SMP-C2024-YDC,Youth Development Camp,Youth,2024-07-13,2024-07-16,2024-06-14,Durham School of the Arts,Durham,Duke outreach,confirmed,195.00
+SMP-R00275,SMP-P0225,Zane Dawson,SMP-C2024-YDC,Youth Development Camp,Youth,2024-07-13,2024-07-16,2024-06-14,Cary High School,Wake,School coach,confirmed,195.00
+SMP-R00260,SMP-P0030,Xavier Dawson,SMP-C2024-YDC,Youth Development Camp,Youth,2024-07-13,2024-07-16,2024-06-19,Cary High School,Wake,Unknown,confirmed,170.00
+SMP-R00261,SMP-P0215,Owen Ramsey,SMP-C2024-PCC,Pitching & Catching Camp,Pitching,2024-07-27,2024-07-29,2024-06-21,Orange High School,Orange,Word of mouth,confirmed,275.00
+SMP-R00280,SMP-P0228,Brooks Keller,SMP-C2024-YDC,Youth Development Camp,Youth,2024-07-13,2024-07-16,2024-06-29,Githens Middle School,Durham,Word of mouth,confirmed,195.00
+SMP-R00264,SMP-P0217,Cruz Whitaker,SMP-C2024-PCC,Pitching & Catching Camp,Pitching,2024-07-27,2024-07-29,2024-07-01,Martin Middle School,Wake,Duke outreach,confirmed,275.00
+SMP-R00168,SMP-P0155,Nolan Tate,SMP-C2024-YDC,Youth Development Camp,Youth,2024-07-13,2024-07-16,2024-07-03,Githens Middle School,Durham,Duke outreach,confirmed,195.00
+SMP-R00186,SMP-P0166,Xavier Jennings,SMP-C2024-YDC,Youth Development Camp,Youth,2024-07-13,2024-07-16,2024-07-09,Culbreth Middle School,Chapel Hill–Carrboro,Word of mouth,confirmed,195.00
+SMP-R00238,SMP-P0012,Uriel Whitaker,SMP-C2024-PCC,Pitching & Catching Camp,Pitching,2024-07-27,2024-07-29,2024-07-12,Githens Middle School,Durham,Social media,confirmed,250.00
+SMP-R00172,SMP-P0158,Hudson Lowery,SMP-C2024-PCC,Pitching & Catching Camp,Pitching,2024-07-27,2024-07-29,2024-07-16,Smith Middle School,Chapel Hill–Carrboro,Word of mouth,confirmed,275.00
+SMP-R00272,SMP-P0223,Zane Sutton,SMP-C2024-FPC,Fall Prospect Camp,Prospect,2024-11-14,2024-11-15,2024-07-19,Martin Middle School,Wake,Play’n Sports,confirmed,325.00
+SMP-R00231,SMP-P0060,Owen Dawson,SMP-C2024-PCC,Pitching & Catching Camp,Pitching,2024-07-27,2024-07-29,2024-07-23,Rogers-Herr Middle School,Durham,School coach,confirmed,275.00
+SMP-R00175,SMP-P0160,Zane Ramsey,SMP-C2024-FPC,Fall Prospect Camp,Prospect,2024-11-14,2024-11-15,2024-07-29,Lowes Grove Middle School,Durham,School coach,confirmed,325.00
+SMP-R00259,SMP-P0214,Landon Jennings,SMP-C2024-FPC,Fall Prospect Camp,Prospect,2024-11-14,2024-11-15,2024-08-01,East Chapel Hill High School,Chapel Hill–Carrboro,Duke outreach,confirmed,325.00
+SMP-R00251,SMP-P0206,Mateo Nash,SMP-C2024-FPC,Fall Prospect Camp,Prospect,2024-11-14,2024-11-15,2024-08-09,Cary High School,Wake,School coach,confirmed,325.00
+SMP-R00142,SMP-P0038,Rowan Lowery,SMP-C2024-FPC,Fall Prospect Camp,Prospect,2024-11-14,2024-11-15,2024-08-15,Rogers-Herr Middle School,Durham,Duke outreach,confirmed,325.00
+SMP-R00135,SMP-P0099,Quinn Barnes,SMP-C2024-FPC,Fall Prospect Camp,Prospect,2024-11-14,2024-11-15,2024-08-19,Unknown,Unknown,Duke outreach,confirmed,300.00
+SMP-R00133,SMP-P0133,Isaac Yates,SMP-C2024-FPC,Fall Prospect Camp,Prospect,2024-11-14,2024-11-15,2024-08-29,Lowes Grove Middle School,Durham,Social media,confirmed,325.00
+SMP-R00262,SMP-P0066,Xavier Fletcher,SMP-C2024-FPC,Fall Prospect Camp,Prospect,2024-11-14,2024-11-15,2024-08-30,East Chapel Hill High School,Chapel Hill–Carrboro,Word of mouth,waitlisted,325.00
+SMP-R00253,SMP-P0208,Dante Quintero,SMP-C2024-FPC,Fall Prospect Camp,Prospect,2024-11-14,2024-11-15,2024-09-01,Culbreth Middle School,Chapel Hill–Carrboro,Social media,confirmed,325.00
+SMP-R00293,SMP-P0236,Quinn Ramsey,SMP-C2025-WHC,Winter Hitting Clinic,Clinic,2025-01-17,2025-01-18,2024-09-05,Culbreth Middle School,Chapel Hill–Carrboro,Play’n Sports,confirmed,150.00
+SMP-R00226,SMP-P0193,Brooks Yates,SMP-C2024-FPC,Fall Prospect Camp,Prospect,2024-11-14,2024-11-15,2024-09-12,Gravelly Hill Middle School,Orange,Duke outreach,confirmed,300.00
+SMP-R00223,SMP-P0087,Dante Ingram,SMP-C2024-FPC,Fall Prospect Camp,Prospect,2024-11-14,2024-11-15,2024-09-17,Lowes Grove Middle School,Durham,Unknown,cancelled,0.00
+SMP-R00427,SMP-P0323,Kai Quintero,SMP-C2025-YDC,Youth Development Camp,Youth,2025-07-13,2025-07-16,2024-09-22,Orange High School,Orange,Duke outreach,confirmed,195.00
+SMP-R00273,SMP-P0224,Theo Fletcher,SMP-C2024-FPC,Fall Prospect Camp,Prospect,2024-11-14,2024-11-15,2024-09-23,Orange High School,Orange,Duke outreach,confirmed,325.00
+SMP-R00242,SMP-P0087,Dante Ingram,SMP-C2024-FPC,Fall Prospect Camp,Prospect,2024-11-14,2024-11-15,2024-09-26,Lowes Grove Middle School,Durham,Unknown,confirmed,0.00
+SMP-R00248,SMP-P0042,Hudson Holloway,SMP-C2024-FPC,Fall Prospect Camp,Prospect,2024-11-14,2024-11-15,2024-09-26,Githens Middle School,Durham,School coach,confirmed,300.00
+SMP-R00332,SMP-P0258,Rowan Whitaker,SMP-C2025-SSC,Summer Skills Camp,Skills,2025-06-15,2025-06-18,2024-09-27,Martin Middle School,Wake,Social media,waitlisted,245.00
+SMP-R00345,SMP-P0266,Theo Sutton,SMP-C2025-FPC,Fall Prospect Camp,Prospect,2025-11-14,2025-11-15,2024-10-15,Smith Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,300.00
+SMP-R00369,SMP-P0282,Uriel Pruitt,SMP-C2025-SSC,Summer Skills Camp,Skills,2025-06-15,2025-06-18,2024-10-17,Orange High School,Orange,School coach,confirmed,245.00
+SMP-R00315,SMP-P0094,Silas Castillo,SMP-C2025-WHC,Winter Hitting Clinic,Clinic,2025-01-17,2025-01-18,2024-10-19,Gravelly Hill Middle School,Orange,Play’n Sports,confirmed,0.00
+SMP-R00423,SMP-P0320,Parker Dawson,SMP-C2025-WHC,Winter Hitting Clinic,Clinic,2025-01-17,2025-01-18,2024-10-26,Smith Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,150.00
+SMP-R00350,SMP-P0270,Rowan Keller,SMP-C2025-PCC,Pitching & Catching Camp,Pitching,2025-07-27,2025-07-29,2024-10-27,Smith Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,275.00
+SMP-R00195,SMP-P0010,Yusuf Garrison,SMP-C2024-FPC,Fall Prospect Camp,Prospect,2024-11-14,2024-11-15,2024-10-29,Durham School of the Arts,Durham,Word of mouth,confirmed,300.00
+SMP-R00442,SMP-P0334,Desmond Okafor,SMP-C2025-FPC,Fall Prospect Camp,Prospect,2025-11-14,2025-11-15,2024-10-29,Culbreth Middle School,Chapel Hill–Carrboro,Word of mouth,confirmed,325.00
+SMP-R00220,SMP-P0190,Cruz Pruitt,SMP-C2024-FPC,Fall Prospect Camp,Prospect,2024-11-14,2024-11-15,2024-10-31,Culbreth Middle School,Chapel Hill–Carrboro,Word of mouth,confirmed,325.00
+SMP-R00324,SMP-P0252,Vince Jennings,SMP-C2025-YDC,Youth Development Camp,Youth,2025-07-13,2025-07-16,2024-11-04,Orange High School,Orange,Social media,confirmed,195.00
+SMP-R00368,SMP-P0144,Parker Abbott,SMP-C2025-YDC,Youth Development Camp,Youth,2025-07-13,2025-07-16,2024-11-09,Martin Middle School,Wake,Unknown,confirmed,195.00
+SMP-R00379,SMP-P0291,Dante Whitaker,SMP-C2025-PCC,Pitching & Catching Camp,Pitching,2025-07-27,2025-07-29,2024-11-10,Lowes Grove Middle School,Durham,Duke outreach,confirmed,275.00
+SMP-R00373,SMP-P0285,Cruz Nash,SMP-C2025-SSC,Summer Skills Camp,Skills,2025-06-15,2025-06-18,2024-11-16,East Chapel Hill High School,Chapel Hill–Carrboro,Social media,confirmed,245.00
+SMP-R00417,SMP-P0314,Quinn Mercer,SMP-C2025-WHC,Winter Hitting Clinic,Clinic,2025-01-17,2025-01-18,2024-11-16,Culbreth Middle School,Chapel Hill–Carrboro,Word of mouth,confirmed,150.00
+SMP-R00291,SMP-P0010,Yusuf Garrison,SMP-C2025-PCC,Pitching & Catching Camp,Pitching,2025-07-27,2025-07-29,2024-11-21,Durham School of the Arts,Durham,Word of mouth,confirmed,275.00
+SMP-R00341,SMP-P0096,Nolan Pruitt,SMP-C2025-YDC,Youth Development Camp,Youth,2025-07-13,2025-07-16,2024-11-21,Smith Middle School,Chapel Hill–Carrboro,Play’n Sports,confirmed,170.00
+SMP-R00361,SMP-P0109,Uriel Dawson,SMP-C2025-WHC,Winter Hitting Clinic,Clinic,2025-01-17,2025-01-18,2024-11-21,East Chapel Hill High School,Chapel Hill–Carrboro,Duke outreach,confirmed,0.00
+SMP-R00422,SMP-P0319,Uriel Jennings,SMP-C2025-PCC,Pitching & Catching Camp,Pitching,2025-07-27,2025-07-29,2024-11-24,Unknown,Unknown,Duke outreach,confirmed,0.00
+SMP-R00421,SMP-P0318,Quinn Whitaker,SMP-C2025-PCC,Pitching & Catching Camp,Pitching,2025-07-27,2025-07-29,2024-11-25,Culbreth Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,275.00
+SMP-R00390,SMP-P0229,Uriel Quintero,SMP-C2025-PCC,Pitching & Catching Camp,Pitching,2025-07-27,2025-07-29,2024-11-26,East Chapel Hill High School,Chapel Hill–Carrboro,Duke outreach,confirmed,0.00
+SMP-R00383,SMP-P0294,Landon Okafor,SMP-C2025-FPC,Fall Prospect Camp,Prospect,2025-11-14,2025-11-15,2024-11-29,Riverside High School,Durham,Duke outreach,confirmed,300.00
+SMP-R00460,SMP-P0062,Vince Lowery,SMP-C2025-SSC,Summer Skills Camp,Skills,2025-06-15,2025-06-18,2024-11-29,Smith Middle School,Chapel Hill–Carrboro,Play’n Sports,confirmed,245.00
+SMP-R00403,SMP-P0305,Rowan Ramsey,SMP-C2025-YDC,Youth Development Camp,Youth,2025-07-13,2025-07-16,2024-11-30,Rogers-Herr Middle School,Durham,Word of mouth,confirmed,195.00
+SMP-R00376,SMP-P0288,Caleb Keller,SMP-C2025-YDC,Youth Development Camp,Youth,2025-07-13,2025-07-16,2024-12-01,Panther Creek High School,Wake,Word of mouth,confirmed,170.00
+SMP-R00419,SMP-P0316,Dante Ingram,SMP-C2025-PCC,Pitching & Catching Camp,Pitching,2025-07-27,2025-07-29,2024-12-02,Smith Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,275.00
+SMP-R00398,SMP-P0017,Desmond Tate,SMP-C2025-FPC,Fall Prospect Camp,Prospect,2025-11-14,2025-11-15,2024-12-05,Durham School of the Arts,Durham,Word of mouth,confirmed,325.00
+SMP-R00343,SMP-P0199,Owen Pruitt,SMP-C2025-WHC,Winter Hitting Clinic,Clinic,2025-01-17,2025-01-18,2024-12-06,Rogers-Herr Middle School,Durham,Play’n Sports,confirmed,150.00
+SMP-R00370,SMP-P0283,Quinn Garrison,SMP-C2025-SSC,Summer Skills Camp,Skills,2025-06-15,2025-06-18,2024-12-08,East Chapel Hill High School,Chapel Hill–Carrboro,Duke outreach,confirmed,220.00
+SMP-R00435,SMP-P0199,Owen Pruitt,SMP-C2025-WHC,Winter Hitting Clinic,Clinic,2025-01-17,2025-01-18,2024-12-09,Rogers-Herr Middle School,Durham,Play’n Sports,confirmed,125.00
+SMP-R00461,SMP-P0029,Gabe Castillo,SMP-C2025-WHC,Winter Hitting Clinic,Clinic,2025-01-17,2025-01-18,2024-12-09,Cary High School,Wake,Word of mouth,confirmed,150.00
+SMP-R00337,SMP-P0262,Kai Ingram,SMP-C2025-SSC,Summer Skills Camp,Skills,2025-06-15,2025-06-18,2024-12-12,Orange High School,Orange,Social media,confirmed,245.00
+SMP-R00302,SMP-P0085,Aiden Quintero,SMP-C2025-WHC,Winter Hitting Clinic,Clinic,2025-01-17,2025-01-18,2024-12-13,Culbreth Middle School,Chapel Hill–Carrboro,Play’n Sports,confirmed,150.00
+SMP-R00316,SMP-P0248,Owen Abbott,SMP-C2025-FPC,Fall Prospect Camp,Prospect,2025-11-14,2025-11-15,2024-12-15,Durham School of the Arts,Durham,School coach,confirmed,325.00
+SMP-R00401,SMP-P0092,Isaac Underwood,SMP-C2025-SSC,Summer Skills Camp,Skills,2025-06-15,2025-06-18,2024-12-15,Rogers-Herr Middle School,Durham,Duke outreach,confirmed,245.00
+SMP-R00438,SMP-P0330,Mateo Garrison,SMP-C2025-PCC,Pitching & Catching Camp,Pitching,2025-07-27,2025-07-29,2024-12-16,Rogers-Herr Middle School,Durham,Unknown,confirmed,275.00
+SMP-R00329,SMP-P0255,Vince Lowery,SMP-C2025-WHC,Winter Hitting Clinic,Clinic,2025-01-17,2025-01-18,2024-12-19,Orange High School,Orange,Duke outreach,confirmed,150.00
+SMP-R00377,SMP-P0289,Isaac Jennings,SMP-C2025-WHC,Winter Hitting Clinic,Clinic,2025-01-17,2025-01-18,2024-12-19,Rogers-Herr Middle School,Durham,Duke outreach,confirmed,150.00
+SMP-R00333,SMP-P0259,Hudson Garrison,SMP-C2025-WHC,Winter Hitting Clinic,Clinic,2025-01-17,2025-01-18,2024-12-20,Martin Middle School,Wake,Duke outreach,confirmed,150.00
+SMP-R00440,SMP-P0332,Amari Jennings,SMP-C2025-WHC,Winter Hitting Clinic,Clinic,2025-01-17,2025-01-18,2024-12-20,Martin Middle School,Wake,Duke outreach,confirmed,0.00
+SMP-R00454,SMP-P0200,Yusuf Barnes,SMP-C2025-SSC,Summer Skills Camp,Skills,2025-06-15,2025-06-18,2024-12-22,Culbreth Middle School,Chapel Hill–Carrboro,Word of mouth,confirmed,245.00
+SMP-R00386,SMP-P0296,Eli Vasquez,SMP-C2025-YDC,Youth Development Camp,Youth,2025-07-13,2025-07-16,2024-12-25,Culbreth Middle School,Chapel Hill–Carrboro,Play’n Sports,cancelled,0.00
+SMP-R00459,SMP-P0191,Bryce Jennings,SMP-C2025-FPC,Fall Prospect Camp,Prospect,2025-11-14,2025-11-15,2024-12-27,Durham School of the Arts,Durham,Word of mouth,confirmed,325.00
+SMP-R00352,SMP-P0027,Zane Garrison,SMP-C2025-YDC,Youth Development Camp,Youth,2025-07-13,2025-07-16,2024-12-29,Riverside High School,Durham,Word of mouth,confirmed,195.00
+SMP-R00372,SMP-P0125,Caleb Underwood,SMP-C2025-SSC,Summer Skills Camp,Skills,2025-06-15,2025-06-18,2024-12-29,Rogers-Herr Middle School,Durham,Duke outreach,confirmed,245.00
+SMP-R00374,SMP-P0286,Owen Barnes,SMP-C2025-YDC,Youth Development Camp,Youth,2025-07-13,2025-07-16,2024-12-30,Culbreth Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,195.00
+SMP-R00436,SMP-P0329,Silas Abbott,SMP-C2025-WHC,Winter Hitting Clinic,Clinic,2025-01-17,2025-01-18,2024-12-31,Durham School of the Arts,Durham,Duke outreach,confirmed,125.00
+SMP-R00457,SMP-P0343,Rowan Fletcher,SMP-C2025-PCC,Pitching & Catching Camp,Pitching,2025-07-27,2025-07-29,2024-12-31,East Chapel Hill High School,Chapel Hill–Carrboro,Duke outreach,confirmed,0.00
+SMP-R00420,SMP-P0317,Owen Castillo,SMP-C2025-WHC,Winter Hitting Clinic,Clinic,2025-01-17,2025-01-18,2025-01-01,Rogers-Herr Middle School,Durham,Duke outreach,confirmed,125.00
+SMP-R00353,SMP-P0083,Finn Fletcher,SMP-C2025-WHC,Winter Hitting Clinic,Clinic,2025-01-17,2025-01-18,2025-01-02,East Chapel Hill High School,Chapel Hill–Carrboro,Duke outreach,confirmed,150.00
+SMP-R00326,SMP-P0057,Zane Mercer,SMP-C2025-SSC,Summer Skills Camp,Skills,2025-06-15,2025-06-18,2025-01-06,Githens Middle School,Durham,Duke outreach,confirmed,220.00
+SMP-R00413,SMP-P0311,Owen Lowery,SMP-C2025-WHC,Winter Hitting Clinic,Clinic,2025-01-17,2025-01-18,2025-01-07,Panther Creek High School,Wake,School coach,cancelled,0.00
+SMP-R00321,SMP-P0124,Mateo Castillo,SMP-C2025-SSC,Summer Skills Camp,Skills,2025-06-15,2025-06-18,2025-01-08,Smith Middle School,Chapel Hill–Carrboro,Social media,confirmed,245.00
+SMP-R00397,SMP-P0303,Silas Keller,SMP-C2025-WHC,Winter Hitting Clinic,Clinic,2025-01-17,2025-01-18,2025-01-09,Githens Middle School,Durham,Duke outreach,confirmed,125.00
+SMP-R00441,SMP-P0333,Jalen Tate,SMP-C2025-WHC,Winter Hitting Clinic,Clinic,2025-01-17,2025-01-18,2025-01-09,Panther Creek High School,Wake,Play’n Sports,confirmed,150.00
+SMP-R00348,SMP-P0268,Dante Mercer,SMP-C2025-WHC,Winter Hitting Clinic,Clinic,2025-01-17,2025-01-18,2025-01-10,Cary High School,Wake,Duke outreach,confirmed,150.00
+SMP-R00371,SMP-P0284,Caleb Holloway,SMP-C2025-WHC,Winter Hitting Clinic,Clinic,2025-01-17,2025-01-18,2025-01-12,Culbreth Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,150.00
+SMP-R00285,SMP-P0232,Dante Fletcher,SMP-C2025-SSC,Summer Skills Camp,Skills,2025-06-15,2025-06-18,2025-01-15,Riverside High School,Durham,Duke outreach,confirmed,245.00
+SMP-R00425,SMP-P0322,Jalen Ingram,SMP-C2025-PCC,Pitching & Catching Camp,Pitching,2025-07-27,2025-07-29,2025-01-15,Smith Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,275.00
+SMP-R00289,SMP-P0234,Aiden Ramsey,SMP-C2025-PCC,Pitching & Catching Camp,Pitching,2025-07-27,2025-07-29,2025-01-16,Cary High School,Wake,Word of mouth,confirmed,275.00
+SMP-R00392,SMP-P0301,Quinn Quintero,SMP-C2025-SSC,Summer Skills Camp,Skills,2025-06-15,2025-06-18,2025-01-19,Cary High School,Wake,School coach,confirmed,245.00
+SMP-R00395,SMP-P0093,Nolan Vasquez,SMP-C2025-YDC,Youth Development Camp,Youth,2025-07-13,2025-07-16,2025-01-28,Martin Middle School,Wake,Unknown,confirmed,195.00
+SMP-R00444,SMP-P0335,Landon Holloway,SMP-C2025-SSC,Summer Skills Camp,Skills,2025-06-15,2025-06-18,2025-01-30,Durham School of the Arts,Durham,Play’n Sports,confirmed,220.00
+SMP-R00408,SMP-P0012,Uriel Whitaker,SMP-C2025-PCC,Pitching & Catching Camp,Pitching,2025-07-27,2025-07-29,2025-02-01,Githens Middle School,Durham,Social media,confirmed,275.00
+SMP-R00359,SMP-P0276,Aiden Jennings,SMP-C2025-PCC,Pitching & Catching Camp,Pitching,2025-07-27,2025-07-29,2025-02-04,Githens Middle School,Durham,Play’n Sports,confirmed,275.00
+SMP-R00446,SMP-P0337,Hudson Whitaker,SMP-C2025-SSC,Summer Skills Camp,Skills,2025-06-15,2025-06-18,2025-02-05,Durham School of the Arts,Durham,Social media,confirmed,245.00
+SMP-R00405,SMP-P0058,Vince Jennings,SMP-C2025-SSC,Summer Skills Camp,Skills,2025-06-15,2025-06-18,2025-02-07,Githens Middle School,Durham,Play’n Sports,confirmed,220.00
+SMP-R00286,SMP-P0233,Yusuf Abbott,SMP-C2025-FPC,Fall Prospect Camp,Prospect,2025-11-14,2025-11-15,2025-02-09,Phillips Middle School,Chapel Hill–Carrboro,Play’n Sports,confirmed,300.00
+SMP-R00298,SMP-P0079,Yusuf Lowery,SMP-C2025-PCC,Pitching & Catching Camp,Pitching,2025-07-27,2025-07-29,2025-02-10,Githens Middle School,Durham,Word of mouth,cancelled,0.00
+SMP-R00367,SMP-P0281,Finn Jennings,SMP-C2025-PCC,Pitching & Catching Camp,Pitching,2025-07-27,2025-07-29,2025-02-10,Phillips Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,250.00
+SMP-R00378,SMP-P0290,Theo Keller,SMP-C2025-SSC,Summer Skills Camp,Skills,2025-06-15,2025-06-18,2025-02-11,Culbreth Middle School,Chapel Hill–Carrboro,Play’n Sports,confirmed,245.00
+SMP-R00381,SMP-P0169,Nolan Ellis,SMP-C2025-SSC,Summer Skills Camp,Skills,2025-06-15,2025-06-18,2025-02-11,Rogers-Herr Middle School,Durham,Play’n Sports,confirmed,245.00
+SMP-R00328,SMP-P0254,Uriel Quintero,SMP-C2025-PCC,Pitching & Catching Camp,Pitching,2025-07-27,2025-07-29,2025-02-12,Rogers-Herr Middle School,Durham,Play’n Sports,confirmed,275.00
+SMP-R00301,SMP-P0129,Aiden Pruitt,SMP-C2025-YDC,Youth Development Camp,Youth,2025-07-13,2025-07-16,2025-02-14,East Chapel Hill High School,Chapel Hill–Carrboro,Duke outreach,confirmed,195.00
+SMP-R00458,SMP-P0023,Zane Fletcher,SMP-C2025-SSC,Summer Skills Camp,Skills,2025-06-15,2025-06-18,2025-02-17,Culbreth Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,245.00
+SMP-R00340,SMP-P0263,Mateo Lowery,SMP-C2025-YDC,Youth Development Camp,Youth,2025-07-13,2025-07-16,2025-02-18,Culbreth Middle School,Chapel Hill–Carrboro,Social media,confirmed,195.00
+SMP-R00406,SMP-P0227,Xavier Whitaker,SMP-C2025-SSC,Summer Skills Camp,Skills,2025-06-15,2025-06-18,2025-02-19,Culbreth Middle School,Chapel Hill–Carrboro,Unknown,confirmed,245.00
+SMP-R00323,SMP-P0121,Jalen Garrison,SMP-C2025-SSC,Summer Skills Camp,Skills,2025-06-15,2025-06-18,2025-02-20,Culbreth Middle School,Chapel Hill–Carrboro,Play’n Sports,confirmed,245.00
+SMP-R00314,SMP-P0008,Zane Ellis,SMP-C2025-YDC,Youth Development Camp,Youth,2025-07-13,2025-07-16,2025-02-22,Durham School of the Arts,Durham,Duke outreach,confirmed,195.00
+SMP-R00391,SMP-P0300,Silas Whitaker,SMP-C2025-SSC,Summer Skills Camp,Skills,2025-06-15,2025-06-18,2025-02-24,Phillips Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,220.00
+SMP-R00414,SMP-P0312,Zane Holloway,SMP-C2025-SSC,Summer Skills Camp,Skills,2025-06-15,2025-06-18,2025-02-24,Smith Middle School,Chapel Hill–Carrboro,School coach,confirmed,220.00
+SMP-R00320,SMP-P0250,Jalen Holloway,SMP-C2025-SSC,Summer Skills Camp,Skills,2025-06-15,2025-06-18,2025-02-26,Culbreth Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,245.00
+SMP-R00449,SMP-P0195,Quinn Sutton,SMP-C2025-YDC,Youth Development Camp,Youth,2025-07-13,2025-07-16,2025-02-28,Durham School of the Arts,Durham,Duke outreach,confirmed,170.00
+SMP-R00363,SMP-P0278,Bryce Barnes,SMP-C2025-YDC,Youth Development Camp,Youth,2025-07-13,2025-07-16,2025-03-01,Smith Middle School,Chapel Hill–Carrboro,Word of mouth,confirmed,170.00
+SMP-R00418,SMP-P0315,Owen Quintero,SMP-C2025-SSC,Summer Skills Camp,Skills,2025-06-15,2025-06-18,2025-03-03,Cary High School,Wake,Play’n Sports,confirmed,245.00
+SMP-R00452,SMP-P0341,Cruz Ramsey,SMP-C2025-SSC,Summer Skills Camp,Skills,2025-06-15,2025-06-18,2025-03-03,Lowes Grove Middle School,Durham,Duke outreach,confirmed,220.00
+SMP-R00407,SMP-P0307,Eli Whitaker,SMP-C2025-YDC,Youth Development Camp,Youth,2025-07-13,2025-07-16,2025-03-11,Lowes Grove Middle School,Durham,Duke outreach,confirmed,195.00
+SMP-R00322,SMP-P0251,Caleb Dawson,SMP-C2025-YDC,Youth Development Camp,Youth,2025-07-13,2025-07-16,2025-03-12,Culbreth Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,195.00
+SMP-R00327,SMP-P0221,Kai Nash,SMP-C2025-YDC,Youth Development Camp,Youth,2025-07-13,2025-07-16,2025-03-18,Martin Middle School,Wake,Duke outreach,confirmed,195.00
+SMP-R00299,SMP-P0228,Brooks Keller,SMP-C2025-SSC,Summer Skills Camp,Skills,2025-06-15,2025-06-18,2025-03-22,Githens Middle School,Durham,Word of mouth,confirmed,245.00
+SMP-R00439,SMP-P0331,Bryce Fletcher,SMP-C2025-YDC,Youth Development Camp,Youth,2025-07-13,2025-07-16,2025-03-22,East Chapel Hill High School,Chapel Hill–Carrboro,Word of mouth,confirmed,195.00
+SMP-R00412,SMP-P0044,Owen Okafor,SMP-C2025-SSC,Summer Skills Camp,Skills,2025-06-15,2025-06-18,2025-03-25,Rogers-Herr Middle School,Durham,Word of mouth,confirmed,245.00
+SMP-R00426,SMP-P0015,Isaac Keller,SMP-C2025-YDC,Youth Development Camp,Youth,2025-07-13,2025-07-16,2025-03-25,Githens Middle School,Durham,School coach,confirmed,170.00
+SMP-R00388,SMP-P0298,Mateo Fletcher,SMP-C2025-SSC,Summer Skills Camp,Skills,2025-06-15,2025-06-18,2025-03-27,Durham School of the Arts,Durham,Duke outreach,cancelled,0.00
+SMP-R00399,SMP-P0230,Rowan Quintero,SMP-C2025-SSC,Summer Skills Camp,Skills,2025-06-15,2025-06-18,2025-03-27,Durham School of the Arts,Durham,School coach,confirmed,245.00
+SMP-R00362,SMP-P0010,Yusuf Garrison,SMP-C2025-YDC,Youth Development Camp,Youth,2025-07-13,2025-07-16,2025-03-28,Durham School of the Arts,Durham,Word of mouth,confirmed,195.00
+SMP-R00445,SMP-P0336,Mateo Ramsey,SMP-C2025-SSC,Summer Skills Camp,Skills,2025-06-15,2025-06-18,2025-04-02,Orange High School,Orange,Unknown,confirmed,245.00
+SMP-R00354,SMP-P0062,Vince Lowery,SMP-C2025-FPC,Fall Prospect Camp,Prospect,2025-11-14,2025-11-15,2025-04-03,Smith Middle School,Chapel Hill–Carrboro,Play’n Sports,confirmed,325.00
+SMP-R00456,SMP-P0063,Cruz Yates,SMP-C2025-SSC,Summer Skills Camp,Skills,2025-06-15,2025-06-18,2025-04-07,Culbreth Middle School,Chapel Hill–Carrboro,Social media,confirmed,220.00
+SMP-R00295,SMP-P0238,Zane Tate,SMP-C2025-YDC,Youth Development Camp,Youth,2025-07-13,2025-07-16,2025-04-10,Phillips Middle School,Chapel Hill–Carrboro,Play’n Sports,confirmed,195.00
+SMP-R00336,SMP-P0261,Finn Whitaker,SMP-C2025-SSC,Summer Skills Camp,Skills,2025-06-15,2025-06-18,2025-04-11,Cary High School,Wake,Unknown,confirmed,220.00
+SMP-R00387,SMP-P0297,Desmond Barnes,SMP-C2025-SSC,Summer Skills Camp,Skills,2025-06-15,2025-06-18,2025-04-12,Unknown,Unknown,Play’n Sports,confirmed,245.00
+SMP-R00310,SMP-P0057,Zane Mercer,SMP-C2025-YDC,Youth Development Camp,Youth,2025-07-13,2025-07-16,2025-04-13,Githens Middle School,Durham,Duke outreach,confirmed,170.00
+SMP-R00349,SMP-P0269,Owen Keller,SMP-C2025-PCC,Pitching & Catching Camp,Pitching,2025-07-27,2025-07-29,2025-04-13,East Chapel Hill High School,Chapel Hill–Carrboro,Word of mouth,confirmed,275.00
+SMP-R00451,SMP-P0340,Dante Ramsey,SMP-C2025-PCC,Pitching & Catching Camp,Pitching,2025-07-27,2025-07-29,2025-04-14,Rogers-Herr Middle School,Durham,Word of mouth,confirmed,250.00
+SMP-R00434,SMP-P0139,Aiden Ramsey,SMP-C2025-YDC,Youth Development Camp,Youth,2025-07-13,2025-07-16,2025-04-19,Durham School of the Arts,Durham,Word of mouth,confirmed,195.00
+SMP-R00317,SMP-P0249,Eli Ingram,SMP-C2025-SSC,Summer Skills Camp,Skills,2025-06-15,2025-06-18,2025-04-20,Culbreth Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,245.00
+SMP-R00364,SMP-P0279,Zane Vasquez,SMP-C2025-YDC,Youth Development Camp,Youth,2025-07-13,2025-07-16,2025-04-20,Rogers-Herr Middle School,Durham,Word of mouth,confirmed,195.00
+SMP-R00294,SMP-P0237,Quinn Castillo,SMP-C2025-YDC,Youth Development Camp,Youth,2025-07-13,2025-07-16,2025-04-23,Riverside High School,Durham,Duke outreach,confirmed,195.00
+SMP-R00366,SMP-P0280,Jalen Okafor,SMP-C2025-YDC,Youth Development Camp,Youth,2025-07-13,2025-07-16,2025-04-25,Rogers-Herr Middle School,Durham,Duke outreach,confirmed,195.00
+SMP-R00296,SMP-P0194,Hudson Underwood,SMP-C2025-FPC,Fall Prospect Camp,Prospect,2025-11-14,2025-11-15,2025-04-26,Durham School of the Arts,Durham,Word of mouth,confirmed,325.00
+SMP-R00292,SMP-P0151,Jalen Garrison,SMP-C2025-PCC,Pitching & Catching Camp,Pitching,2025-07-27,2025-07-29,2025-04-28,East Chapel Hill High School,Chapel Hill–Carrboro,Social media,confirmed,250.00
+SMP-R00429,SMP-P0325,Mateo Ramsey,SMP-C2025-SSC,Summer Skills Camp,Skills,2025-06-15,2025-06-18,2025-04-28,Martin Middle School,Wake,Duke outreach,confirmed,245.00
+SMP-R00432,SMP-P0328,Amari Underwood,SMP-C2025-YDC,Youth Development Camp,Youth,2025-07-13,2025-07-16,2025-04-29,Smith Middle School,Chapel Hill–Carrboro,Unknown,confirmed,170.00
+SMP-R00409,SMP-P0308,Hudson Pruitt,SMP-C2025-SSC,Summer Skills Camp,Skills,2025-06-15,2025-06-18,2025-05-06,East Chapel Hill High School,Chapel Hill–Carrboro,Play’n Sports,confirmed,220.00
+SMP-R00410,SMP-P0309,Mateo Whitaker,SMP-C2025-PCC,Pitching & Catching Camp,Pitching,2025-07-27,2025-07-29,2025-05-06,East Chapel Hill High School,Chapel Hill–Carrboro,Duke outreach,confirmed,275.00
+SMP-R00356,SMP-P0273,Gabe Nash,SMP-C2025-SSC,Summer Skills Camp,Skills,2025-06-15,2025-06-18,2025-05-07,Martin Middle School,Wake,Duke outreach,confirmed,245.00
+SMP-R00393,SMP-P0072,Cruz Nash,SMP-C2025-SSC,Summer Skills Camp,Skills,2025-06-15,2025-06-18,2025-05-07,Rogers-Herr Middle School,Durham,Duke outreach,cancelled,0.00
+SMP-R00347,SMP-P0267,Dante Garrison,SMP-C2025-YDC,Youth Development Camp,Youth,2025-07-13,2025-07-16,2025-05-08,Rogers-Herr Middle School,Durham,School coach,confirmed,195.00
+SMP-R00342,SMP-P0264,Dante Castillo,SMP-C2025-SSC,Summer Skills Camp,Skills,2025-06-15,2025-06-18,2025-05-09,Lowes Grove Middle School,Durham,Duke outreach,confirmed,245.00
+SMP-R00384,SMP-P0295,Desmond Ingram,SMP-C2025-FPC,Fall Prospect Camp,Prospect,2025-11-14,2025-11-15,2025-05-10,Durham School of the Arts,Durham,School coach,confirmed,325.00
+SMP-R00284,SMP-P0231,Vince Barnes,SMP-C2025-SSC,Summer Skills Camp,Skills,2025-06-15,2025-06-18,2025-05-11,Smith Middle School,Chapel Hill–Carrboro,Unknown,confirmed,245.00
+SMP-R00306,SMP-P0243,Xavier Ingram,SMP-C2025-SSC,Summer Skills Camp,Skills,2025-06-15,2025-06-18,2025-05-12,Rogers-Herr Middle School,Durham,Duke outreach,cancelled,0.00
+SMP-R00402,SMP-P0113,Caleb Sutton,SMP-C2025-YDC,Youth Development Camp,Youth,2025-07-13,2025-07-16,2025-05-12,Rogers-Herr Middle School,Durham,Duke outreach,confirmed,195.00
+SMP-R00453,SMP-P0103,Owen Mercer,SMP-C2025-PCC,Pitching & Catching Camp,Pitching,2025-07-27,2025-07-29,2025-05-12,Rogers-Herr Middle School,Durham,School coach,confirmed,275.00
+SMP-R00339,SMP-P0094,Silas Castillo,SMP-C2025-SSC,Summer Skills Camp,Skills,2025-06-15,2025-06-18,2025-05-15,Gravelly Hill Middle School,Orange,Play’n Sports,confirmed,245.00
+SMP-R00431,SMP-P0327,Xavier Whitaker,SMP-C2025-YDC,Youth Development Camp,Youth,2025-07-13,2025-07-16,2025-05-20,Lowes Grove Middle School,Durham,Word of mouth,confirmed,195.00
+SMP-R00307,SMP-P0244,Landon Keller,SMP-C2025-PCC,Pitching & Catching Camp,Pitching,2025-07-27,2025-07-29,2025-05-21,Githens Middle School,Durham,Play’n Sports,confirmed,275.00
+SMP-R00404,SMP-P0306,Brooks Mercer,SMP-C2025-YDC,Youth Development Camp,Youth,2025-07-13,2025-07-16,2025-05-21,Unknown,Unknown,Social media,confirmed,195.00
+SMP-R00428,SMP-P0324,Brooks Garrison,SMP-C2025-YDC,Youth Development Camp,Youth,2025-07-13,2025-07-16,2025-05-21,Githens Middle School,Durham,Duke outreach,confirmed,195.00
+SMP-R00443,SMP-P0095,Theo Okafor,SMP-C2025-YDC,Youth Development Camp,Youth,2025-07-13,2025-07-16,2025-05-21,Orange High School,Orange,Duke outreach,confirmed,195.00
+SMP-R00303,SMP-P0241,Eli Ramsey,SMP-C2025-YDC,Youth Development Camp,Youth,2025-07-13,2025-07-16,2025-05-22,East Chapel Hill High School,Chapel Hill–Carrboro,Duke outreach,confirmed,195.00
+SMP-R00358,SMP-P0275,Uriel Yates,SMP-C2025-PCC,Pitching & Catching Camp,Pitching,2025-07-27,2025-07-29,2025-05-22,Martin Middle School,Wake,Duke outreach,confirmed,275.00
+SMP-R00318,SMP-P0007,Uriel Underwood,SMP-C2025-SSC,Summer Skills Camp,Skills,2025-06-15,2025-06-18,2025-05-24,Githens Middle School,Durham,Unknown,confirmed,245.00
+SMP-R00346,SMP-P0196,Owen Whitaker,SMP-C2025-FPC,Fall Prospect Camp,Prospect,2025-11-14,2025-11-15,2025-05-25,Phillips Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,325.00
+SMP-R00437,SMP-P0197,Xavier Lowery,SMP-C2025-SSC,Summer Skills Camp,Skills,2025-06-15,2025-06-18,2025-05-27,Riverside High School,Durham,Play’n Sports,confirmed,245.00
+SMP-R00331,SMP-P0257,Mateo Quintero,SMP-C2025-FPC,Fall Prospect Camp,Prospect,2025-11-14,2025-11-15,2025-05-29,Githens Middle School,Durham,Unknown,confirmed,325.00
+SMP-R00297,SMP-P0239,Dante Vasquez,SMP-C2025-YDC,Youth Development Camp,Youth,2025-07-13,2025-07-16,2025-05-30,Githens Middle School,Durham,Duke outreach,confirmed,195.00
+SMP-R00355,SMP-P0272,Hudson Keller,SMP-C2025-SSC,Summer Skills Camp,Skills,2025-06-15,2025-06-18,2025-05-30,East Chapel Hill High School,Chapel Hill–Carrboro,Play’n Sports,confirmed,245.00
+SMP-R00312,SMP-P0144,Parker Abbott,SMP-C2025-SSC,Summer Skills Camp,Skills,2025-06-15,2025-06-18,2025-05-31,Martin Middle School,Wake,Unknown,cancelled,0.00
+SMP-R00450,SMP-P0339,Kai Yates,SMP-C2025-YDC,Youth Development Camp,Youth,2025-07-13,2025-07-16,2025-05-31,Durham School of the Arts,Durham,Play’n Sports,confirmed,0.00
+SMP-R00308,SMP-P0245,Amari Garrison,SMP-C2025-FPC,Fall Prospect Camp,Prospect,2025-11-14,2025-11-15,2025-06-01,Orange High School,Orange,Social media,confirmed,325.00
+SMP-R00313,SMP-P0103,Owen Mercer,SMP-C2025-SSC,Summer Skills Camp,Skills,2025-06-15,2025-06-18,2025-06-01,Rogers-Herr Middle School,Durham,School coach,confirmed,245.00
+SMP-R00338,SMP-P0213,Vince Pruitt,SMP-C2025-SSC,Summer Skills Camp,Skills,2025-06-15,2025-06-18,2025-06-02,Phillips Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,245.00
+SMP-R00433,SMP-P0073,Landon Tate,SMP-C2025-SSC,Summer Skills Camp,Skills,2025-06-15,2025-06-18,2025-06-02,Riverside High School,Durham,Social media,confirmed,220.00
+SMP-R00334,SMP-P0076,Zane Jennings,SMP-C2025-SSC,Summer Skills Camp,Skills,2025-06-15,2025-06-18,2025-06-03,East Chapel Hill High School,Chapel Hill–Carrboro,School coach,confirmed,245.00
+SMP-R00380,SMP-P0292,Wes Keller,SMP-C2025-YDC,Youth Development Camp,Youth,2025-07-13,2025-07-16,2025-06-05,Martin Middle School,Wake,Duke outreach,confirmed,195.00
+SMP-R00290,SMP-P0235,Owen Castillo,SMP-C2025-FPC,Fall Prospect Camp,Prospect,2025-11-14,2025-11-15,2025-06-07,Githens Middle School,Durham,Play’n Sports,confirmed,325.00
+SMP-R00330,SMP-P0256,Jalen Nash,SMP-C2025-YDC,Youth Development Camp,Youth,2025-07-13,2025-07-16,2025-06-09,Rogers-Herr Middle School,Durham,Social media,confirmed,195.00
+SMP-R00400,SMP-P0304,Rowan Barnes,SMP-C2025-YDC,Youth Development Camp,Youth,2025-07-13,2025-07-16,2025-06-16,Martin Middle School,Wake,Word of mouth,confirmed,195.00
+SMP-R00365,SMP-P0114,Mateo Underwood,SMP-C2025-FPC,Fall Prospect Camp,Prospect,2025-11-14,2025-11-15,2025-06-19,Martin Middle School,Wake,Social media,confirmed,325.00
+SMP-R00375,SMP-P0287,Wes Dawson,SMP-C2025-PCC,Pitching & Catching Camp,Pitching,2025-07-27,2025-07-29,2025-06-19,Githens Middle School,Durham,Duke outreach,confirmed,250.00
+SMP-R00309,SMP-P0246,Jalen Fletcher,SMP-C2025-YDC,Youth Development Camp,Youth,2025-07-13,2025-07-16,2025-06-20,Culbreth Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,195.00
+SMP-R00300,SMP-P0240,Hudson Mercer,SMP-C2025-FPC,Fall Prospect Camp,Prospect,2025-11-14,2025-11-15,2025-06-21,Smith Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,300.00
+SMP-R00394,SMP-P0302,Brooks Ingram,SMP-C2025-YDC,Youth Development Camp,Youth,2025-07-13,2025-07-16,2025-06-22,Martin Middle School,Wake,Duke outreach,confirmed,195.00
+SMP-R00430,SMP-P0326,Caleb Yates,SMP-C2025-YDC,Youth Development Camp,Youth,2025-07-13,2025-07-16,2025-06-23,East Chapel Hill High School,Chapel Hill–Carrboro,Duke outreach,confirmed,195.00
+SMP-R00415,SMP-P0313,Hudson Pruitt,SMP-C2025-YDC,Youth Development Camp,Youth,2025-07-13,2025-07-16,2025-06-26,Smith Middle School,Chapel Hill–Carrboro,Word of mouth,confirmed,195.00
+SMP-R00385,SMP-P0178,Vince Yates,SMP-C2025-FPC,Fall Prospect Camp,Prospect,2025-11-14,2025-11-15,2025-06-28,Panther Creek High School,Wake,Duke outreach,confirmed,325.00
+SMP-R00344,SMP-P0265,Landon Fletcher,SMP-C2025-YDC,Youth Development Camp,Youth,2025-07-13,2025-07-16,2025-06-29,Cary High School,Wake,Duke outreach,confirmed,195.00
+SMP-R00304,SMP-P0242,Owen Sutton,SMP-C2025-FPC,Fall Prospect Camp,Prospect,2025-11-14,2025-11-15,2025-07-01,Rogers-Herr Middle School,Durham,Duke outreach,confirmed,325.00
+SMP-R00396,SMP-P0193,Brooks Yates,SMP-C2025-PCC,Pitching & Catching Camp,Pitching,2025-07-27,2025-07-29,2025-07-02,Gravelly Hill Middle School,Orange,Duke outreach,confirmed,275.00
+SMP-R00319,SMP-P0190,Cruz Pruitt,SMP-C2025-PCC,Pitching & Catching Camp,Pitching,2025-07-27,2025-07-29,2025-07-04,Culbreth Middle School,Chapel Hill–Carrboro,Word of mouth,confirmed,275.00
+SMP-R00325,SMP-P0253,Landon Keller,SMP-C2025-PCC,Pitching & Catching Camp,Pitching,2025-07-27,2025-07-29,2025-07-04,Culbreth Middle School,Chapel Hill–Carrboro,School coach,confirmed,250.00
+SMP-R00448,SMP-P0338,Parker Holloway,SMP-C2025-YDC,Youth Development Camp,Youth,2025-07-13,2025-07-16,2025-07-04,Martin Middle School,Wake,Social media,confirmed,195.00
+SMP-R00389,SMP-P0299,Parker Underwood,SMP-C2025-YDC,Youth Development Camp,Youth,2025-07-13,2025-07-16,2025-07-06,East Chapel Hill High School,Chapel Hill–Carrboro,Duke outreach,confirmed,195.00
+SMP-R00311,SMP-P0247,Mateo Keller,SMP-C2025-YDC,Youth Development Camp,Youth,2025-07-13,2025-07-16,2025-07-07,Culbreth Middle School,Chapel Hill–Carrboro,Play’n Sports,confirmed,195.00
+SMP-R00360,SMP-P0277,Jalen Vasquez,SMP-C2025-FPC,Fall Prospect Camp,Prospect,2025-11-14,2025-11-15,2025-07-10,Culbreth Middle School,Chapel Hill–Carrboro,Unknown,confirmed,325.00
+SMP-R00382,SMP-P0293,Landon Holloway,SMP-C2025-PCC,Pitching & Catching Camp,Pitching,2025-07-27,2025-07-29,2025-07-10,Martin Middle School,Wake,Duke outreach,confirmed,250.00
+SMP-R00288,SMP-P0002,Eli Dawson,SMP-C2025-PCC,Pitching & Catching Camp,Pitching,2025-07-27,2025-07-29,2025-07-14,Culbreth Middle School,Chapel Hill–Carrboro,Word of mouth,confirmed,275.00
+SMP-R00416,SMP-P0010,Yusuf Garrison,SMP-C2025-FPC,Fall Prospect Camp,Prospect,2025-11-14,2025-11-15,2025-07-28,Durham School of the Arts,Durham,Word of mouth,confirmed,300.00
+SMP-R00351,SMP-P0271,Kai Ingram,SMP-C2025-FPC,Fall Prospect Camp,Prospect,2025-11-14,2025-11-15,2025-08-03,Durham School of the Arts,Durham,Play’n Sports,confirmed,325.00
+SMP-R00287,SMP-P0197,Xavier Lowery,SMP-C2025-FPC,Fall Prospect Camp,Prospect,2025-11-14,2025-11-15,2025-08-08,Riverside High School,Durham,Play’n Sports,confirmed,300.00
+SMP-R00357,SMP-P0274,Landon Whitaker,SMP-C2025-FPC,Fall Prospect Camp,Prospect,2025-11-14,2025-11-15,2025-08-18,Smith Middle School,Chapel Hill–Carrboro,Word of mouth,confirmed,325.00
+SMP-R00455,SMP-P0342,Zane Underwood,SMP-C2025-FPC,Fall Prospect Camp,Prospect,2025-11-14,2025-11-15,2025-08-20,Rogers-Herr Middle School,Durham,Unknown,confirmed,325.00
+SMP-R00305,SMP-P0049,Uriel Mercer,SMP-C2025-FPC,Fall Prospect Camp,Prospect,2025-11-14,2025-11-15,2025-08-24,Culbreth Middle School,Chapel Hill–Carrboro,Social media,cancelled,0.00
+SMP-R00335,SMP-P0260,Gabe Yates,SMP-C2025-FPC,Fall Prospect Camp,Prospect,2025-11-14,2025-11-15,2025-08-26,Martin Middle School,Wake,Duke outreach,confirmed,300.00
+SMP-R00467,SMP-P0276,Aiden Jennings,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2025-09-18,Githens Middle School,Durham,Play’n Sports,confirmed,170.00
+SMP-R00519,SMP-P0375,Aiden Underwood,SMP-C2026-WHC,Winter Hitting Clinic,Clinic,2026-01-17,2026-01-18,2025-09-19,Martin Middle School,Wake,Social media,cancelled,0.00
+SMP-R00601,SMP-P0425,Vince Keller,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2025-09-19,Rogers-Herr Middle School,Durham,Social media,confirmed,245.00
+SMP-R00474,SMP-P0312,Zane Holloway,SMP-C2026-WHC,Winter Hitting Clinic,Clinic,2026-01-17,2026-01-18,2025-09-27,Smith Middle School,Chapel Hill–Carrboro,School coach,confirmed,150.00
+SMP-R00582,SMP-P0411,Wes Underwood,SMP-C2026-WHC,Winter Hitting Clinic,Clinic,2026-01-17,2026-01-18,2025-09-29,Githens Middle School,Durham,Duke outreach,confirmed,125.00
+SMP-R00411,SMP-P0310,Nolan Pruitt,SMP-C2025-FPC,Fall Prospect Camp,Prospect,2025-11-14,2025-11-15,2025-10-01,Culbreth Middle School,Chapel Hill–Carrboro,Social media,confirmed,325.00
+SMP-R00478,SMP-P0014,Amari Fletcher,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2025-10-02,Rogers-Herr Middle School,Durham,Play’n Sports,confirmed,245.00
+SMP-R00608,SMP-P0428,Rowan Ramsey,SMP-C2026-WHC,Winter Hitting Clinic,Clinic,2026-01-17,2026-01-18,2025-10-03,Durham School of the Arts,Durham,Word of mouth,confirmed,150.00
+SMP-R00555,SMP-P0393,Cruz Tate,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2025-10-07,Unknown,Unknown,Unknown,confirmed,0.00
+SMP-R00563,SMP-P0398,Desmond Nash,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2025-10-19,Rogers-Herr Middle School,Durham,Duke outreach,confirmed,195.00
+SMP-R00579,SMP-P0073,Landon Tate,SMP-C2026-WHC,Winter Hitting Clinic,Clinic,2026-01-17,2026-01-18,2025-10-20,Riverside High School,Durham,Social media,confirmed,150.00
+SMP-R00520,SMP-P0180,Yusuf Ingram,SMP-C2026-WHC,Winter Hitting Clinic,Clinic,2026-01-17,2026-01-18,2025-10-21,Durham School of the Arts,Durham,Duke outreach,confirmed,150.00
+SMP-R00532,SMP-P0382,Cruz Ingram,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2025-10-23,Culbreth Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,195.00
+SMP-R00485,SMP-P0354,Wes Sutton,SMP-C2026-WHC,Winter Hitting Clinic,Clinic,2026-01-17,2026-01-18,2025-10-24,Rogers-Herr Middle School,Durham,Word of mouth,confirmed,150.00
+SMP-R00583,SMP-P0412,Quinn Pruitt,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2025-10-24,Durham School of the Arts,Durham,Duke outreach,confirmed,0.00
+SMP-R00481,SMP-P0351,Zane Garrison,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2025-10-25,Culbreth Middle School,Chapel Hill–Carrboro,Word of mouth,confirmed,195.00
+SMP-R00642,SMP-P0456,Brooks Tate,SMP-C2026-PCC,Pitching & Catching Camp,Pitching,2026-07-27,2026-07-29,2025-10-26,Durham School of the Arts,Durham,Word of mouth,confirmed,275.00
+SMP-R00589,SMP-P0192,Amari Holloway,SMP-C2026-WHC,Winter Hitting Clinic,Clinic,2026-01-17,2026-01-18,2025-10-28,Smith Middle School,Chapel Hill–Carrboro,Play’n Sports,confirmed,125.00
+SMP-R00617,SMP-P0437,Yusuf Pruitt,SMP-C2026-PCC,Pitching & Catching Camp,Pitching,2026-07-27,2026-07-29,2025-10-28,Gravelly Hill Middle School,Orange,Duke outreach,confirmed,275.00
+SMP-R00424,SMP-P0321,Amari Castillo,SMP-C2025-FPC,Fall Prospect Camp,Prospect,2025-11-14,2025-11-15,2025-11-03,Durham School of the Arts,Durham,Unknown,confirmed,0.00
+SMP-R00482,SMP-P0352,Bryce Abbott,SMP-C2026-WHC,Winter Hitting Clinic,Clinic,2026-01-17,2026-01-18,2025-11-04,Culbreth Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,150.00
+SMP-R00639,SMP-P0299,Parker Underwood,SMP-C2026-PCC,Pitching & Catching Camp,Pitching,2026-07-27,2026-07-29,2025-11-04,East Chapel Hill High School,Chapel Hill–Carrboro,Duke outreach,confirmed,275.00
+SMP-R00524,SMP-P0378,Finn Underwood,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2025-11-06,Culbreth Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,195.00
+SMP-R00529,SMP-P0282,Uriel Pruitt,SMP-C2026-FPC,Fall Prospect Camp,Prospect,2026-11-14,2026-11-15,2025-11-06,Orange High School,Orange,School coach,confirmed,300.00
+SMP-R00544,SMP-P0080,Zane Mercer,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2025-11-06,East Chapel Hill High School,Chapel Hill–Carrboro,Word of mouth,confirmed,245.00
+SMP-R00533,SMP-P0006,Uriel Vasquez,SMP-C2026-PCC,Pitching & Catching Camp,Pitching,2026-07-27,2026-07-29,2025-11-07,Panther Creek High School,Wake,Duke outreach,confirmed,275.00
+SMP-R00447,SMP-P0205,Isaac Ellis,SMP-C2025-FPC,Fall Prospect Camp,Prospect,2025-11-14,2025-11-15,2025-11-08,Durham School of the Arts,Durham,Duke outreach,confirmed,325.00
+SMP-R00602,SMP-P0310,Nolan Pruitt,SMP-C2026-WHC,Winter Hitting Clinic,Clinic,2026-01-17,2026-01-18,2025-11-09,Culbreth Middle School,Chapel Hill–Carrboro,Social media,confirmed,150.00
+SMP-R00475,SMP-P0348,Yusuf Underwood,SMP-C2026-WHC,Winter Hitting Clinic,Clinic,2026-01-17,2026-01-18,2025-11-10,Martin Middle School,Wake,Duke outreach,confirmed,150.00
+SMP-R00506,SMP-P0210,Bryce Vasquez,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2025-11-11,Martin Middle School,Wake,Word of mouth,confirmed,170.00
+SMP-R00526,SMP-P0253,Landon Keller,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2025-11-11,Culbreth Middle School,Chapel Hill–Carrboro,School coach,confirmed,245.00
+SMP-R00571,SMP-P0118,Bryce Ellis,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2025-11-11,Smith Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,245.00
+SMP-R00573,SMP-P0114,Mateo Underwood,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2025-11-11,Martin Middle School,Wake,Social media,confirmed,245.00
+SMP-R00468,SMP-P0345,Landon Mercer,SMP-C2026-PCC,Pitching & Catching Camp,Pitching,2026-07-27,2026-07-29,2025-11-12,Smith Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,275.00
+SMP-R00515,SMP-P0373,Amari Pruitt,SMP-C2026-PCC,Pitching & Catching Camp,Pitching,2026-07-27,2026-07-29,2025-11-12,Rogers-Herr Middle School,Durham,Word of mouth,confirmed,275.00
+SMP-R00507,SMP-P0368,Zane Dawson,SMP-C2026-WHC,Winter Hitting Clinic,Clinic,2026-01-17,2026-01-18,2025-11-13,Lowes Grove Middle School,Durham,Duke outreach,confirmed,150.00
+SMP-R00586,SMP-P0415,Theo Ellis,SMP-C2026-WHC,Winter Hitting Clinic,Clinic,2026-01-17,2026-01-18,2025-11-13,Orange High School,Orange,Duke outreach,confirmed,150.00
+SMP-R00483,SMP-P0207,Xavier Pruitt,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2025-11-18,East Chapel Hill High School,Chapel Hill–Carrboro,School coach,confirmed,245.00
+SMP-R00566,SMP-P0249,Eli Ingram,SMP-C2026-WHC,Winter Hitting Clinic,Clinic,2026-01-17,2026-01-18,2025-11-18,Culbreth Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,150.00
+SMP-R00562,SMP-P0072,Cruz Nash,SMP-C2026-WHC,Winter Hitting Clinic,Clinic,2026-01-17,2026-01-18,2025-11-24,Rogers-Herr Middle School,Durham,Duke outreach,confirmed,150.00
+SMP-R00577,SMP-P0408,Kai Vasquez,SMP-C2026-FPC,Fall Prospect Camp,Prospect,2026-11-14,2026-11-15,2025-11-24,Culbreth Middle School,Chapel Hill–Carrboro,Word of mouth,confirmed,325.00
+SMP-R00545,SMP-P0021,Wes Fletcher,SMP-C2026-WHC,Winter Hitting Clinic,Clinic,2026-01-17,2026-01-18,2025-11-25,Smith Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,150.00
+SMP-R00550,SMP-P0260,Gabe Yates,SMP-C2026-WHC,Winter Hitting Clinic,Clinic,2026-01-17,2026-01-18,2025-11-26,Martin Middle School,Wake,Duke outreach,confirmed,150.00
+SMP-R00570,SMP-P0403,Eli Barnes,SMP-C2026-PCC,Pitching & Catching Camp,Pitching,2026-07-27,2026-07-29,2025-11-27,Rogers-Herr Middle School,Durham,Play’n Sports,confirmed,275.00
+SMP-R00547,SMP-P0391,Cruz Nash,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2025-11-30,Rogers-Herr Middle School,Durham,Duke outreach,confirmed,245.00
+SMP-R00540,SMP-P0389,Desmond Yates,SMP-C2026-WHC,Winter Hitting Clinic,Clinic,2026-01-17,2026-01-18,2025-12-06,Martin Middle School,Wake,Duke outreach,confirmed,150.00
+SMP-R00574,SMP-P0405,Gabe Ramsey,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2025-12-06,Cary High School,Wake,Duke outreach,confirmed,245.00
+SMP-R00616,SMP-P0436,Hudson Barnes,SMP-C2026-WHC,Winter Hitting Clinic,Clinic,2026-01-17,2026-01-18,2025-12-08,Riverside High School,Durham,Duke outreach,confirmed,150.00
+SMP-R00543,SMP-P0177,Theo Castillo,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2025-12-09,Durham School of the Arts,Durham,School coach,confirmed,245.00
+SMP-R00625,SMP-P0165,Theo Keller,SMP-C2026-WHC,Winter Hitting Clinic,Clinic,2026-01-17,2026-01-18,2025-12-09,East Chapel Hill High School,Chapel Hill–Carrboro,Play’n Sports,cancelled,0.00
+SMP-R00511,SMP-P0030,Xavier Dawson,SMP-C2026-WHC,Winter Hitting Clinic,Clinic,2026-01-17,2026-01-18,2025-12-11,Cary High School,Wake,Unknown,confirmed,125.00
+SMP-R00656,SMP-P0191,Bryce Jennings,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2025-12-14,Durham School of the Arts,Durham,Word of mouth,confirmed,245.00
+SMP-R00464,SMP-P0200,Yusuf Barnes,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2025-12-16,Culbreth Middle School,Chapel Hill–Carrboro,Word of mouth,confirmed,195.00
+SMP-R00546,SMP-P0154,Hudson Ramsey,SMP-C2026-PCC,Pitching & Catching Camp,Pitching,2026-07-27,2026-07-29,2025-12-16,Cary High School,Wake,School coach,confirmed,275.00
+SMP-R00581,SMP-P0228,Brooks Keller,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2025-12-16,Githens Middle School,Durham,Word of mouth,confirmed,0.00
+SMP-R00603,SMP-P0057,Zane Mercer,SMP-C2026-WHC,Winter Hitting Clinic,Clinic,2026-01-17,2026-01-18,2025-12-16,Githens Middle School,Durham,Duke outreach,confirmed,150.00
+SMP-R00638,SMP-P0453,Wes Sutton,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2025-12-16,Cary High School,Wake,Duke outreach,confirmed,245.00
+SMP-R00470,SMP-P0346,Uriel Ramsey,SMP-C2026-FPC,Fall Prospect Camp,Prospect,2026-11-14,2026-11-15,2025-12-18,Smith Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,325.00
+SMP-R00588,SMP-P0417,Uriel Holloway,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2025-12-19,Cary High School,Wake,Duke outreach,confirmed,245.00
+SMP-R00665,SMP-P0471,Dante Yates,SMP-C2026-WHC,Winter Hitting Clinic,Clinic,2026-01-17,2026-01-18,2025-12-19,Rogers-Herr Middle School,Durham,Play’n Sports,confirmed,150.00
+SMP-R00499,SMP-P0363,Brooks Vasquez,SMP-C2026-WHC,Winter Hitting Clinic,Clinic,2026-01-17,2026-01-18,2025-12-21,Phillips Middle School,Chapel Hill–Carrboro,Play’n Sports,confirmed,150.00
+SMP-R00649,SMP-P0462,Eli Jennings,SMP-C2026-WHC,Winter Hitting Clinic,Clinic,2026-01-17,2026-01-18,2025-12-26,Smith Middle School,Chapel Hill–Carrboro,Word of mouth,confirmed,150.00
+SMP-R00647,SMP-P0460,Isaac Dawson,SMP-C2026-PCC,Pitching & Catching Camp,Pitching,2026-07-27,2026-07-29,2025-12-27,Riverside High School,Durham,Social media,waitlisted,275.00
+SMP-R00591,SMP-P0419,Kai Mercer,SMP-C2026-WHC,Winter Hitting Clinic,Clinic,2026-01-17,2026-01-18,2025-12-29,Cary High School,Wake,Word of mouth,waitlisted,150.00
+SMP-R00558,SMP-P0395,Finn Keller,SMP-C2026-WHC,Winter Hitting Clinic,Clinic,2026-01-17,2026-01-18,2025-12-31,Culbreth Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,150.00
+SMP-R00640,SMP-P0454,Gabe Whitaker,SMP-C2026-WHC,Winter Hitting Clinic,Clinic,2026-01-17,2026-01-18,2026-01-04,Rogers-Herr Middle School,Durham,Unknown,confirmed,150.00
+SMP-R00479,SMP-P0202,Aiden Underwood,SMP-C2026-WHC,Winter Hitting Clinic,Clinic,2026-01-17,2026-01-18,2026-01-05,Martin Middle School,Wake,Duke outreach,confirmed,150.00
+SMP-R00629,SMP-P0446,Wes Ellis,SMP-C2026-WHC,Winter Hitting Clinic,Clinic,2026-01-17,2026-01-18,2026-01-08,Orange High School,Orange,Duke outreach,confirmed,150.00
+SMP-R00477,SMP-P0063,Cruz Yates,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2026-01-10,Culbreth Middle School,Chapel Hill–Carrboro,Social media,confirmed,245.00
+SMP-R00567,SMP-P0400,Rowan Nash,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2026-01-10,Rogers-Herr Middle School,Durham,Duke outreach,cancelled,0.00
+SMP-R00598,SMP-P0423,Xavier Holloway,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-01-10,Githens Middle School,Durham,Duke outreach,confirmed,195.00
+SMP-R00593,SMP-P0276,Aiden Jennings,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2026-01-11,Githens Middle School,Durham,Play’n Sports,cancelled,0.00
+SMP-R00503,SMP-P0366,Yusuf Nash,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2026-01-13,Riverside High School,Durham,Duke outreach,confirmed,220.00
+SMP-R00609,SMP-P0429,Brooks Keller,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-01-14,Culbreth Middle School,Chapel Hill–Carrboro,Unknown,confirmed,170.00
+SMP-R00518,SMP-P0196,Owen Whitaker,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2026-01-15,Phillips Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,245.00
+SMP-R00521,SMP-P0218,Aiden Okafor,SMP-C2026-PCC,Pitching & Catching Camp,Pitching,2026-07-27,2026-07-29,2026-01-18,East Chapel Hill High School,Chapel Hill–Carrboro,Duke outreach,confirmed,275.00
+SMP-R00487,SMP-P0356,Caleb Castillo,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2026-01-22,Panther Creek High School,Wake,Play’n Sports,confirmed,245.00
+SMP-R00549,SMP-P0392,Gabe Ramsey,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-01-23,Rogers-Herr Middle School,Durham,School coach,confirmed,195.00
+SMP-R00641,SMP-P0455,Eli Ellis,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2026-01-28,Durham School of the Arts,Durham,Social media,confirmed,245.00
+SMP-R00580,SMP-P0410,Quinn Underwood,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-02-02,East Chapel Hill High School,Chapel Hill–Carrboro,Word of mouth,confirmed,195.00
+SMP-R00486,SMP-P0355,Cruz Castillo,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-02-04,Culbreth Middle School,Chapel Hill–Carrboro,Word of mouth,confirmed,195.00
+SMP-R00590,SMP-P0418,Zane Castillo,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2026-02-06,Culbreth Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,245.00
+SMP-R00646,SMP-P0459,Finn Nash,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2026-02-07,Gravelly Hill Middle School,Orange,Word of mouth,confirmed,245.00
+SMP-R00661,SMP-P0467,Bryce Sutton,SMP-C2026-PCC,Pitching & Catching Camp,Pitching,2026-07-27,2026-07-29,2026-02-08,East Chapel Hill High School,Chapel Hill–Carrboro,Duke outreach,confirmed,250.00
+SMP-R00489,SMP-P0216,Amari Holloway,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2026-02-10,East Chapel Hill High School,Chapel Hill–Carrboro,Duke outreach,confirmed,220.00
+SMP-R00494,SMP-P0360,Brooks Tate,SMP-C2026-FPC,Fall Prospect Camp,Prospect,2026-11-14,2026-11-15,2026-02-13,Cary High School,Wake,Duke outreach,confirmed,325.00
+SMP-R00530,SMP-P0018,Nolan Nash,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-02-13,Culbreth Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,0.00
+SMP-R00644,SMP-P0131,Desmond Fletcher,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2026-02-13,Martin Middle School,Wake,Duke outreach,confirmed,245.00
+SMP-R00539,SMP-P0388,Aiden Jennings,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-02-16,East Chapel Hill High School,Chapel Hill–Carrboro,Social media,waitlisted,195.00
+SMP-R00569,SMP-P0402,Jalen Fletcher,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-02-16,Culbreth Middle School,Chapel Hill–Carrboro,Duke outreach,cancelled,0.00
+SMP-R00551,SMP-P0046,Aiden Garrison,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-02-17,Githens Middle School,Durham,Duke outreach,confirmed,195.00
+SMP-R00528,SMP-P0380,Amari Mercer,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2026-02-26,East Chapel Hill High School,Chapel Hill–Carrboro,Duke outreach,confirmed,245.00
+SMP-R00659,SMP-P0465,Hudson Holloway,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-02-26,East Chapel Hill High School,Chapel Hill–Carrboro,Duke outreach,confirmed,195.00
+SMP-R00622,SMP-P0441,Kai Mercer,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2026-03-01,Durham School of the Arts,Durham,School coach,confirmed,245.00
+SMP-R00561,SMP-P0397,Owen Holloway,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-03-02,Durham School of the Arts,Durham,Duke outreach,confirmed,170.00
+SMP-R00663,SMP-P0469,Brooks Underwood,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-03-02,Riverside High School,Durham,Word of mouth,confirmed,170.00
+SMP-R00465,SMP-P0344,Rowan Okafor,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-03-03,Rogers-Herr Middle School,Durham,Duke outreach,confirmed,195.00
+SMP-R00572,SMP-P0404,Eli Nash,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-03-04,Rogers-Herr Middle School,Durham,Play’n Sports,confirmed,195.00
+SMP-R00599,SMP-P0094,Silas Castillo,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-03-04,Gravelly Hill Middle School,Orange,Play’n Sports,confirmed,170.00
+SMP-R00527,SMP-P0260,Gabe Yates,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2026-03-08,Martin Middle School,Wake,Duke outreach,waitlisted,245.00
+SMP-R00538,SMP-P0387,Aiden Mercer,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-03-10,Culbreth Middle School,Chapel Hill–Carrboro,Social media,confirmed,195.00
+SMP-R00564,SMP-P0150,Rowan Jennings,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-03-12,Durham School of the Arts,Durham,School coach,confirmed,195.00
+SMP-R00651,SMP-P0025,Aiden Pruitt,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-03-12,Unknown,Unknown,Social media,confirmed,195.00
+SMP-R00462,SMP-P0119,Quinn Okafor,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2026-03-13,Panther Creek High School,Wake,Duke outreach,confirmed,245.00
+SMP-R00513,SMP-P0372,Quinn Keller,SMP-C2026-PCC,Pitching & Catching Camp,Pitching,2026-07-27,2026-07-29,2026-03-14,Cary High School,Wake,Duke outreach,confirmed,275.00
+SMP-R00636,SMP-P0260,Gabe Yates,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2026-03-14,Martin Middle School,Wake,Duke outreach,confirmed,220.00
+SMP-R00658,SMP-P0464,Desmond Mercer,SMP-C2026-PCC,Pitching & Catching Camp,Pitching,2026-07-27,2026-07-29,2026-03-18,East Chapel Hill High School,Chapel Hill–Carrboro,Duke outreach,confirmed,275.00
+SMP-R00650,SMP-P0111,Cruz Okafor,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2026-03-21,Rogers-Herr Middle School,Durham,Social media,cancelled,0.00
+SMP-R00531,SMP-P0381,Landon Dawson,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-04-03,Githens Middle School,Durham,Word of mouth,confirmed,170.00
+SMP-R00632,SMP-P0449,Bryce Tate,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2026-04-06,Martin Middle School,Wake,Word of mouth,confirmed,245.00
+SMP-R00552,SMP-P0002,Eli Dawson,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-04-07,Culbreth Middle School,Chapel Hill–Carrboro,Word of mouth,confirmed,195.00
+SMP-R00554,SMP-P0343,Rowan Fletcher,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-04-07,East Chapel Hill High School,Chapel Hill–Carrboro,Duke outreach,confirmed,195.00
+SMP-R00637,SMP-P0235,Owen Castillo,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-04-07,Githens Middle School,Durham,Play’n Sports,confirmed,195.00
+SMP-R00473,SMP-P0210,Bryce Vasquez,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2026-04-08,Martin Middle School,Wake,Word of mouth,confirmed,220.00
+SMP-R00516,SMP-P0143,Landon Holloway,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-04-10,Orange High School,Orange,Duke outreach,confirmed,195.00
+SMP-R00548,SMP-P0193,Brooks Yates,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2026-04-10,Gravelly Hill Middle School,Orange,Duke outreach,confirmed,0.00
+SMP-R00605,SMP-P0318,Quinn Whitaker,SMP-C2026-FPC,Fall Prospect Camp,Prospect,2026-11-14,2026-11-15,2026-04-12,Culbreth Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,325.00
+SMP-R00568,SMP-P0401,Uriel Ramsey,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-04-14,Culbreth Middle School,Chapel Hill–Carrboro,Play’n Sports,confirmed,170.00
+SMP-R00490,SMP-P0358,Nolan Pruitt,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-04-15,Orange High School,Orange,Duke outreach,confirmed,170.00
+SMP-R00476,SMP-P0349,Landon Garrison,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2026-04-16,Lowes Grove Middle School,Durham,Duke outreach,confirmed,245.00
+SMP-R00624,SMP-P0294,Landon Okafor,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-04-16,Riverside High School,Durham,Duke outreach,confirmed,170.00
+SMP-R00648,SMP-P0461,Finn Nash,SMP-C2026-PCC,Pitching & Catching Camp,Pitching,2026-07-27,2026-07-29,2026-04-17,Durham School of the Arts,Durham,Play’n Sports,confirmed,275.00
+SMP-R00509,SMP-P0370,Gabe Ramsey,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2026-04-19,Rogers-Herr Middle School,Durham,Duke outreach,confirmed,245.00
+SMP-R00655,SMP-P0002,Eli Dawson,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2026-04-19,Culbreth Middle School,Chapel Hill–Carrboro,Word of mouth,confirmed,245.00
+SMP-R00654,SMP-P0463,Owen Underwood,SMP-C2026-FPC,Fall Prospect Camp,Prospect,2026-11-14,2026-11-15,2026-04-21,Culbreth Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,325.00
+SMP-R00497,SMP-P0362,Isaac Ingram,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2026-04-23,Rogers-Herr Middle School,Durham,School coach,confirmed,245.00
+SMP-R00498,SMP-P0022,Isaac Nash,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2026-04-23,Orange High School,Orange,Play’n Sports,confirmed,0.00
+SMP-R00553,SMP-P0162,Bryce Barnes,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-04-23,Cary High School,Wake,Unknown,confirmed,195.00
+SMP-R00585,SMP-P0414,Xavier Yates,SMP-C2026-PCC,Pitching & Catching Camp,Pitching,2026-07-27,2026-07-29,2026-04-23,Unknown,Unknown,Unknown,cancelled,0.00
+SMP-R00597,SMP-P0422,Isaac Abbott,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2026-04-23,Rogers-Herr Middle School,Durham,Duke outreach,confirmed,245.00
+SMP-R00614,SMP-P0434,Desmond Fletcher,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-04-23,Orange High School,Orange,Play’n Sports,confirmed,195.00
+SMP-R00657,SMP-P0320,Parker Dawson,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2026-04-23,Smith Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,245.00
+SMP-R00620,SMP-P0440,Owen Quintero,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-04-26,Unknown,Unknown,Play’n Sports,confirmed,0.00
+SMP-R00534,SMP-P0383,Cruz Keller,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2026-04-28,Durham School of the Arts,Durham,Unknown,confirmed,245.00
+SMP-R00575,SMP-P0406,Kai Yates,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2026-04-29,Culbreth Middle School,Chapel Hill–Carrboro,Social media,confirmed,245.00
+SMP-R00469,SMP-P0175,Caleb Mercer,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-04-30,Durham School of the Arts,Durham,Duke outreach,waitlisted,195.00
+SMP-R00472,SMP-P0347,Mateo Pruitt,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-04-30,Githens Middle School,Durham,Duke outreach,confirmed,170.00
+SMP-R00492,SMP-P0258,Rowan Whitaker,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2026-04-30,Martin Middle School,Wake,Social media,confirmed,245.00
+SMP-R00595,SMP-P0031,Eli Dawson,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2026-05-01,Durham School of the Arts,Durham,Word of mouth,confirmed,245.00
+SMP-R00610,SMP-P0430,Bryce Yates,SMP-C2026-FPC,Fall Prospect Camp,Prospect,2026-11-14,2026-11-15,2026-05-01,Culbreth Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,0.00
+SMP-R00560,SMP-P0305,Rowan Ramsey,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2026-05-03,Rogers-Herr Middle School,Durham,Word of mouth,cancelled,0.00
+SMP-R00584,SMP-P0413,Desmond Keller,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2026-05-03,Gravelly Hill Middle School,Orange,Duke outreach,confirmed,245.00
+SMP-R00664,SMP-P0470,Vince Mercer,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2026-05-03,Lowes Grove Middle School,Durham,Duke outreach,confirmed,0.00
+SMP-R00514,SMP-P0154,Hudson Ramsey,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-05-06,Cary High School,Wake,School coach,confirmed,195.00
+SMP-R00488,SMP-P0357,Isaac Fletcher,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2026-05-08,Lowes Grove Middle School,Durham,Social media,confirmed,245.00
+SMP-R00491,SMP-P0045,Vince Pruitt,SMP-C2026-PCC,Pitching & Catching Camp,Pitching,2026-07-27,2026-07-29,2026-05-08,Culbreth Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,275.00
+SMP-R00621,SMP-P0042,Hudson Holloway,SMP-C2026-PCC,Pitching & Catching Camp,Pitching,2026-07-27,2026-07-29,2026-05-08,Githens Middle School,Durham,School coach,confirmed,275.00
+SMP-R00542,SMP-P0390,Vince Vasquez,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-05-09,Culbreth Middle School,Chapel Hill–Carrboro,Word of mouth,waitlisted,195.00
+SMP-R00594,SMP-P0421,Hudson Ellis,SMP-C2026-PCC,Pitching & Catching Camp,Pitching,2026-07-27,2026-07-29,2026-05-10,Durham School of the Arts,Durham,Social media,cancelled,0.00
+SMP-R00643,SMP-P0457,Jalen Keller,SMP-C2026-PCC,Pitching & Catching Camp,Pitching,2026-07-27,2026-07-29,2026-05-10,Unknown,Unknown,Social media,confirmed,250.00
+SMP-R00607,SMP-P0427,Zane Dawson,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-05-12,Culbreth Middle School,Chapel Hill–Carrboro,Word of mouth,confirmed,195.00
+SMP-R00536,SMP-P0385,Uriel Mercer,SMP-C2026-FPC,Fall Prospect Camp,Prospect,2026-11-14,2026-11-15,2026-05-13,Rogers-Herr Middle School,Durham,Play’n Sports,confirmed,325.00
+SMP-R00633,SMP-P0450,Vince Fletcher,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2026-05-17,Smith Middle School,Chapel Hill–Carrboro,Duke outreach,cancelled,0.00
+SMP-R00623,SMP-P0442,Parker Jennings,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-05-21,Durham School of the Arts,Durham,Play’n Sports,confirmed,195.00
+SMP-R00508,SMP-P0369,Yusuf Whitaker,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2026-05-22,Durham School of the Arts,Durham,Word of mouth,confirmed,245.00
+SMP-R00495,SMP-P0043,Uriel Keller,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-05-23,Lowes Grove Middle School,Durham,Duke outreach,confirmed,170.00
+SMP-R00630,SMP-P0447,Jalen Okafor,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-05-26,Culbreth Middle School,Chapel Hill–Carrboro,Word of mouth,confirmed,170.00
+SMP-R00517,SMP-P0374,Quinn Jennings,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2026-05-27,Durham School of the Arts,Durham,Duke outreach,confirmed,245.00
+SMP-R00606,SMP-P0426,Parker Nash,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-05-27,Unknown,Unknown,Word of mouth,confirmed,195.00
+SMP-R00645,SMP-P0458,Rowan Barnes,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2026-05-27,Githens Middle School,Durham,Duke outreach,confirmed,245.00
+SMP-R00618,SMP-P0438,Mateo Dawson,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-05-29,Panther Creek High School,Wake,Duke outreach,confirmed,195.00
+SMP-R00463,SMP-P0335,Landon Holloway,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-05-31,Durham School of the Arts,Durham,Play’n Sports,confirmed,195.00
+SMP-R00525,SMP-P0379,Kai Quintero,SMP-C2026-PCC,Pitching & Catching Camp,Pitching,2026-07-27,2026-07-29,2026-05-31,Culbreth Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,275.00
+SMP-R00635,SMP-P0452,Theo Ellis,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2026-06-01,Riverside High School,Durham,Duke outreach,confirmed,245.00
+SMP-R00471,SMP-P0078,Finn Tate,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2026-06-03,Rogers-Herr Middle School,Durham,Social media,confirmed,245.00
+SMP-R00466,SMP-P0188,Mateo Keller,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2026-06-05,Rogers-Herr Middle School,Durham,Word of mouth,waitlisted,245.00
+SMP-R00557,SMP-P0394,Yusuf Ingram,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-06-05,Cary High School,Wake,Word of mouth,confirmed,195.00
+SMP-R00578,SMP-P0409,Quinn Castillo,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2026-06-05,Githens Middle School,Durham,Duke outreach,confirmed,245.00
+SMP-R00626,SMP-P0443,Brooks Vasquez,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2026-06-05,Rogers-Herr Middle School,Durham,Duke outreach,waitlisted,245.00
+SMP-R00627,SMP-P0444,Brooks Fletcher,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2026-06-06,Rogers-Herr Middle School,Durham,Duke outreach,confirmed,245.00
+SMP-R00522,SMP-P0376,Theo Abbott,SMP-C2026-FPC,Fall Prospect Camp,Prospect,2026-11-14,2026-11-15,2026-06-07,Panther Creek High School,Wake,Social media,waitlisted,325.00
+SMP-R00662,SMP-P0468,Cruz Ingram,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2026-06-09,Rogers-Herr Middle School,Durham,Duke outreach,confirmed,245.00
+SMP-R00541,SMP-P0103,Owen Mercer,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-06-10,Rogers-Herr Middle School,Durham,School coach,confirmed,195.00
+SMP-R00615,SMP-P0435,Brooks Castillo,SMP-C2026-PCC,Pitching & Catching Camp,Pitching,2026-07-27,2026-07-29,2026-06-10,Martin Middle School,Wake,Duke outreach,confirmed,275.00
+SMP-R00613,SMP-P0433,Amari Nash,SMP-C2026-SSC,Summer Skills Camp,Skills,2026-06-15,2026-06-18,2026-06-11,Martin Middle School,Wake,Duke outreach,confirmed,245.00
+SMP-R00653,SMP-P0167,Yusuf Fletcher,SMP-C2026-PCC,Pitching & Catching Camp,Pitching,2026-07-27,2026-07-29,2026-06-11,Rogers-Herr Middle School,Durham,Play’n Sports,confirmed,275.00
+SMP-R00604,SMP-P0060,Owen Dawson,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-06-12,Rogers-Herr Middle School,Durham,School coach,confirmed,195.00
+SMP-R00600,SMP-P0424,Parker Keller,SMP-C2026-FPC,Fall Prospect Camp,Prospect,2026-11-14,2026-11-15,2026-06-16,Rogers-Herr Middle School,Durham,Duke outreach,confirmed,325.00
+SMP-R00523,SMP-P0377,Xavier Underwood,SMP-C2026-PCC,Pitching & Catching Camp,Pitching,2026-07-27,2026-07-29,2026-06-18,Durham School of the Arts,Durham,Duke outreach,confirmed,275.00
+SMP-R00612,SMP-P0432,Parker Abbott,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-06-18,Rogers-Herr Middle School,Durham,Word of mouth,confirmed,195.00
+SMP-R00501,SMP-P0364,Vince Mercer,SMP-C2026-PCC,Pitching & Catching Camp,Pitching,2026-07-27,2026-07-29,2026-06-20,Smith Middle School,Chapel Hill–Carrboro,Social media,confirmed,275.00
+SMP-R00504,SMP-P0367,Kai Ingram,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-06-21,Lowes Grove Middle School,Durham,Social media,confirmed,195.00
+SMP-R00484,SMP-P0353,Jalen Pruitt,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-06-23,East Chapel Hill High School,Chapel Hill–Carrboro,Word of mouth,confirmed,0.00
+SMP-R00556,SMP-P0128,Parker Vasquez,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-06-29,Unknown,Unknown,Duke outreach,confirmed,195.00
+SMP-R00576,SMP-P0407,Brooks Jennings,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-06-29,East Chapel Hill High School,Chapel Hill–Carrboro,Duke outreach,confirmed,195.00
+SMP-R00596,SMP-P0341,Cruz Ramsey,SMP-C2026-PCC,Pitching & Catching Camp,Pitching,2026-07-27,2026-07-29,2026-06-30,Lowes Grove Middle School,Durham,Duke outreach,confirmed,275.00
+SMP-R00502,SMP-P0365,Brooks Barnes,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-07-01,Martin Middle School,Wake,Social media,waitlisted,195.00
+SMP-R00559,SMP-P0396,Bryce Jennings,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-07-04,Rogers-Herr Middle School,Durham,Duke outreach,confirmed,195.00
+SMP-R00587,SMP-P0416,Parker Keller,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-07-05,Gravelly Hill Middle School,Orange,Duke outreach,confirmed,195.00
+SMP-R00619,SMP-P0439,Isaac Mercer,SMP-C2026-YDC,Youth Development Camp,Youth,2026-07-13,2026-07-16,2026-07-05,Durham School of the Arts,Durham,Social media,confirmed,195.00
+SMP-R00512,SMP-P0371,Wes Underwood,SMP-C2026-PCC,Pitching & Catching Camp,Pitching,2026-07-27,2026-07-29,2026-07-06,Durham School of the Arts,Durham,Duke outreach,confirmed,0.00
+SMP-R00660,SMP-P0466,Quinn Sutton,SMP-C2026-FPC,Fall Prospect Camp,Prospect,2026-11-14,2026-11-15,2026-07-29,Unknown,Unknown,Duke outreach,confirmed,325.00
+SMP-R00500,SMP-P0013,Desmond Mercer,SMP-C2026-FPC,Fall Prospect Camp,Prospect,2026-11-14,2026-11-15,2026-08-08,East Chapel Hill High School,Chapel Hill–Carrboro,Duke outreach,confirmed,325.00
+SMP-R00493,SMP-P0359,Caleb Lowery,SMP-C2026-FPC,Fall Prospect Camp,Prospect,2026-11-14,2026-11-15,2026-08-09,Riverside High School,Durham,Word of mouth,confirmed,325.00
+SMP-R00628,SMP-P0445,Rowan Ingram,SMP-C2026-FPC,Fall Prospect Camp,Prospect,2026-11-14,2026-11-15,2026-08-17,Panther Creek High School,Wake,Word of mouth,confirmed,325.00
+SMP-R00535,SMP-P0384,Cruz Jennings,SMP-C2026-FPC,Fall Prospect Camp,Prospect,2026-11-14,2026-11-15,2026-08-18,Rogers-Herr Middle School,Durham,School coach,confirmed,325.00
+SMP-R00480,SMP-P0350,Landon Castillo,SMP-C2026-FPC,Fall Prospect Camp,Prospect,2026-11-14,2026-11-15,2026-08-21,Culbreth Middle School,Chapel Hill–Carrboro,Word of mouth,confirmed,325.00
+SMP-R00631,SMP-P0448,Cruz Abbott,SMP-C2026-FPC,Fall Prospect Camp,Prospect,2026-11-14,2026-11-15,2026-09-04,Culbreth Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,325.00
+SMP-R00611,SMP-P0431,Kai Nash,SMP-C2026-FPC,Fall Prospect Camp,Prospect,2026-11-14,2026-11-15,2026-09-06,Culbreth Middle School,Chapel Hill–Carrboro,School coach,confirmed,325.00
+SMP-R00496,SMP-P0361,Xavier Vasquez,SMP-C2026-FPC,Fall Prospect Camp,Prospect,2026-11-14,2026-11-15,2026-09-08,Smith Middle School,Chapel Hill–Carrboro,Word of mouth,confirmed,325.00
+SMP-R00673,SMP-P0477,Dante Dawson,SMP-C2027-SSC,Summer Skills Camp,Skills,2027-06-15,2027-06-18,2026-09-08,Culbreth Middle School,Chapel Hill–Carrboro,Play’n Sports,confirmed,220.00
+SMP-R00565,SMP-P0399,Desmond Nash,SMP-C2026-FPC,Fall Prospect Camp,Prospect,2026-11-14,2026-11-15,2026-09-09,Culbreth Middle School,Chapel Hill–Carrboro,Word of mouth,confirmed,325.00
+SMP-R00510,SMP-P0309,Mateo Whitaker,SMP-C2026-FPC,Fall Prospect Camp,Prospect,2026-11-14,2026-11-15,2026-09-14,East Chapel Hill High School,Chapel Hill–Carrboro,Duke outreach,confirmed,325.00
+SMP-R00672,SMP-P0476,Gabe Dawson,SMP-C2027-YDC,Youth Development Camp,Youth,2027-07-13,2027-07-16,2026-09-20,Smith Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,195.00
+SMP-R00693,SMP-P0204,Jalen Dawson,SMP-C2027-WHC,Winter Hitting Clinic,Clinic,2027-01-17,2027-01-18,2026-09-20,Githens Middle School,Durham,Social media,confirmed,150.00
+SMP-R00592,SMP-P0420,Yusuf Okafor,SMP-C2026-FPC,Fall Prospect Camp,Prospect,2026-11-14,2026-11-15,2026-09-21,Culbreth Middle School,Chapel Hill–Carrboro,Play’n Sports,confirmed,300.00
+SMP-R00691,SMP-P0491,Kai Barnes,SMP-C2027-WHC,Winter Hitting Clinic,Clinic,2027-01-17,2027-01-18,2026-09-27,Rogers-Herr Middle School,Durham,Unknown,confirmed,150.00
+SMP-R00679,SMP-P0482,Zane Pruitt,SMP-C2027-SSC,Summer Skills Camp,Skills,2027-06-15,2027-06-18,2026-09-30,Martin Middle School,Wake,Unknown,confirmed,245.00
+SMP-R00652,SMP-P0116,Eli Fletcher,SMP-C2026-FPC,Fall Prospect Camp,Prospect,2026-11-14,2026-11-15,2026-10-03,Culbreth Middle School,Chapel Hill–Carrboro,Unknown,confirmed,325.00
+SMP-R00537,SMP-P0386,Owen Sutton,SMP-C2026-FPC,Fall Prospect Camp,Prospect,2026-11-14,2026-11-15,2026-10-05,Phillips Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,325.00
+SMP-R00681,SMP-P0484,Nolan Yates,SMP-C2027-FPC,Fall Prospect Camp,Prospect,2027-11-14,2027-11-15,2026-10-08,Durham School of the Arts,Durham,Word of mouth,confirmed,0.00
+SMP-R00689,SMP-P0489,Mateo Quintero,SMP-C2027-SSC,Summer Skills Camp,Skills,2027-06-15,2027-06-18,2026-10-09,East Chapel Hill High School,Chapel Hill–Carrboro,Duke outreach,confirmed,245.00
+SMP-R00669,SMP-P0086,Wes Underwood,SMP-C2027-YDC,Youth Development Camp,Youth,2027-07-13,2027-07-16,2026-10-10,Culbreth Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,195.00
+SMP-R00667,SMP-P0473,Eli Garrison,SMP-C2027-FPC,Fall Prospect Camp,Prospect,2027-11-14,2027-11-15,2026-10-13,Lowes Grove Middle School,Durham,School coach,confirmed,325.00
+SMP-R00674,SMP-P0478,Quinn Whitaker,SMP-C2027-WHC,Winter Hitting Clinic,Clinic,2027-01-17,2027-01-18,2026-10-19,Smith Middle School,Chapel Hill–Carrboro,Duke outreach,cancelled,0.00
+SMP-R00677,SMP-P0480,Yusuf Underwood,SMP-C2027-YDC,Youth Development Camp,Youth,2027-07-13,2027-07-16,2026-10-20,Smith Middle School,Chapel Hill–Carrboro,Duke outreach,confirmed,0.00
+SMP-R00505,SMP-P0324,Brooks Garrison,SMP-C2026-FPC,Fall Prospect Camp,Prospect,2026-11-14,2026-11-15,2026-10-21,Githens Middle School,Durham,Duke outreach,confirmed,325.00
+SMP-R00675,SMP-P0190,Cruz Pruitt,SMP-C2027-SSC,Summer Skills Camp,Skills,2027-06-15,2027-06-18,2026-10-22,Culbreth Middle School,Chapel Hill–Carrboro,Word of mouth,confirmed,245.00
+SMP-R00696,SMP-P0494,Jalen Abbott,SMP-C2027-YDC,Youth Development Camp,Youth,2027-07-13,2027-07-16,2026-10-22,East Chapel Hill High School,Chapel Hill–Carrboro,Play’n Sports,confirmed,195.00
+SMP-R00634,SMP-P0451,Mateo Nash,SMP-C2026-FPC,Fall Prospect Camp,Prospect,2026-11-14,2026-11-15,2026-10-25,Rogers-Herr Middle School,Durham,Social media,confirmed,300.00
+SMP-R00685,SMP-P0446,Wes Ellis,SMP-C2027-SSC,Summer Skills Camp,Skills,2027-06-15,2027-06-18,2026-10-30,Orange High School,Orange,Duke outreach,confirmed,245.00
+SMP-R00690,SMP-P0490,Silas Jennings,SMP-C2027-YDC,Youth Development Camp,Youth,2027-07-13,2027-07-16,2026-11-03,Cary High School,Wake,Word of mouth,confirmed,195.00
+SMP-R00692,SMP-P0048,Amari Castillo,SMP-C2027-SSC,Summer Skills Camp,Skills,2027-06-15,2027-06-18,2026-11-04,Rogers-Herr Middle School,Durham,Duke outreach,confirmed,245.00
+SMP-R00666,SMP-P0472,Rowan Vasquez,SMP-C2027-WHC,Winter Hitting Clinic,Clinic,2027-01-17,2027-01-18,2026-11-09,Lowes Grove Middle School,Durham,Word of mouth,confirmed,150.00
+SMP-R00668,SMP-P0474,Gabe Abbott,SMP-C2027-WHC,Winter Hitting Clinic,Clinic,2027-01-17,2027-01-18,2026-11-09,East Chapel Hill High School,Chapel Hill–Carrboro,Duke outreach,confirmed,150.00
+SMP-R00688,SMP-P0020,Amari Dawson,SMP-C2027-SSC,Summer Skills Camp,Skills,2027-06-15,2027-06-18,2026-11-10,Culbreth Middle School,Chapel Hill–Carrboro,Social media,confirmed,245.00
+SMP-R00686,SMP-P0487,Uriel Mercer,SMP-C2027-PCC,Pitching & Catching Camp,Pitching,2027-07-27,2027-07-29,2026-11-11,East Chapel Hill High School,Chapel Hill–Carrboro,Duke outreach,confirmed,250.00
+SMP-R00682,SMP-P0043,Uriel Keller,SMP-C2027-WHC,Winter Hitting Clinic,Clinic,2027-01-17,2027-01-18,2026-11-17,Lowes Grove Middle School,Durham,Duke outreach,confirmed,150.00
+SMP-R00678,SMP-P0481,Quinn Nash,SMP-C2027-WHC,Winter Hitting Clinic,Clinic,2027-01-17,2027-01-18,2026-11-19,Martin Middle School,Wake,Word of mouth,confirmed,150.00
+SMP-R00684,SMP-P0486,Dante Castillo,SMP-C2027-YDC,Youth Development Camp,Youth,2027-07-13,2027-07-16,2026-11-21,Rogers-Herr Middle School,Durham,Duke outreach,confirmed,195.00
+SMP-R00683,SMP-P0485,Cruz Ingram,SMP-C2027-SSC,Summer Skills Camp,Skills,2027-06-15,2027-06-18,2026-11-22,Culbreth Middle School,Chapel Hill–Carrboro,School coach,confirmed,245.00
+SMP-R00671,SMP-P0301,Quinn Quintero,SMP-C2027-WHC,Winter Hitting Clinic,Clinic,2027-01-17,2027-01-18,2026-11-23,Cary High School,Wake,School coach,confirmed,125.00
+SMP-R00676,SMP-P0479,Quinn Underwood,SMP-C2027-SSC,Summer Skills Camp,Skills,2027-06-15,2027-06-18,2026-11-24,Githens Middle School,Durham,Duke outreach,confirmed,245.00
+SMP-R00687,SMP-P0488,Owen Ellis,SMP-C2027-SSC,Summer Skills Camp,Skills,2027-06-15,2027-06-18,2026-11-25,East Chapel Hill High School,Chapel Hill–Carrboro,Word of mouth,confirmed,245.00
+SMP-R00695,SMP-P0493,Aiden Tate,SMP-C2027-WHC,Winter Hitting Clinic,Clinic,2027-01-17,2027-01-18,2026-11-29,Rogers-Herr Middle School,Durham,Social media,cancelled,0.00
+SMP-R00670,SMP-P0475,Nolan Ramsey,SMP-C2027-WHC,Winter Hitting Clinic,Clinic,2027-01-17,2027-01-18,2026-11-30,Martin Middle School,Wake,Duke outreach,cancelled,0.00
+SMP-R00680,SMP-P0483,Owen Sutton,SMP-C2027-WHC,Winter Hitting Clinic,Clinic,2027-01-17,2027-01-18,2026-11-30,Durham School of the Arts,Durham,Word of mouth,confirmed,125.00
+SMP-R00694,SMP-P0492,Amari Tate,SMP-C2027-SSC,Summer Skills Camp,Skills,2027-06-15,2027-06-18,2026-11-30,Durham School of the Arts,Durham,Duke outreach,confirmed,245.00
