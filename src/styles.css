@@ -168,3 +168,39 @@
 .v4-calendar .v4-segments button{font-size:16px}
 .v4-day{width:36px;height:36px;font-size:14px}
 .v4-day img{width:34px;height:32px}}
+
+/* Onboarding tour (Figma Main Mockup / Onboarding 0–6, coach mark 204:147) */
+.tour{position:fixed;inset:0;z-index:100}
+.tour-scrim{position:absolute;inset:0;background:rgba(18,18,18,.42)}
+.tour-scrim.clear{background:transparent}
+.tour-spotlight{position:fixed;border-radius:43px;box-shadow:0 0 0 9999px rgba(18,18,18,.42);outline:4px solid #f5f2ec;outline-offset:0;pointer-events:none}
+.tour-spotlight::after{content:'';position:absolute;inset:-9px;border:2px dashed rgba(245,242,236,.8);border-radius:52px}
+.tour-welcome,.tour-coach{position:fixed;background:#f3f0e9;color:var(--ink);box-shadow:0 18px 40px rgba(18,18,18,.28)}
+.tour-welcome{left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,calc(100vw - 32px));border-radius:32px;padding:30px 32px 32px;text-align:center}
+.tour-welcome img{width:64px;height:64px;display:block;margin:0 auto 14px}
+.tour-kicker{font:11px 'Geist Mono',monospace;text-transform:uppercase;color:var(--chart-red);letter-spacing:.3px}
+.tour-welcome h2{font-size:26px;font-weight:500;letter-spacing:-.6px;margin-top:8px}
+.tour-welcome p#tour-body{font-size:14px;color:var(--muted);margin-top:10px}
+.tour-actions{display:flex;align-items:center;gap:10px;margin-top:24px}
+.tour-welcome .tour-actions{justify-content:center}
+.tour-coach .tour-actions{justify-content:space-between;margin-top:22px}
+.tour-primary{background:var(--ink);color:#fff;padding:9px 18px;font-size:14px}
+.tour-primary:hover{background:#333}
+.tour-secondary{background:none;border:1px solid #b8b0a4;padding:9px 22px;font-size:14px}
+.tour-secondary:hover{background:#e6e1d8}
+.tour-skip{background:none;padding:6px 0;font-size:13px;color:#4a4640}
+.tour-skip:hover{background:none;text-decoration:underline;text-underline-offset:3px}
+.tour-coach{width:min(320px,calc(100vw - 32px));border-radius:22px;padding:20px 22px 18px}
+.tour-coach h2{font-size:18px;font-weight:500;letter-spacing:-.3px;margin-top:8px}
+.tour-coach p#tour-body{font-size:13px;line-height:1.45;color:#4a4640;margin-top:8px}
+.tour-coach::before{content:'';position:absolute;width:14px;height:14px;background:#f3f0e9;transform:rotate(45deg)}
+.tour-coach.side-right::before{left:-6px;top:calc(var(--arrow,40px) - 7px)}
+.tour-coach.side-left::before{right:-6px;top:calc(var(--arrow,40px) - 7px)}
+.tour-coach.side-bottom::before{top:-6px;left:calc(var(--arrow,40px) - 7px)}
+.tour-coach.side-top::before{bottom:-6px;left:calc(var(--arrow,40px) - 7px)}
+/* Interactive distribution legend */
+.v4-legend-button{background:none;border-radius:8px;padding:2px 4px;margin:-2px -4px;font:inherit;text-align:left;width:calc(100% + 8px);transition:opacity .15s}
+.v4-legend-button:hover{background:rgba(255,255,255,.35)}
+.v4-legend-button.faded{opacity:.4}
+.v4-legend-button[aria-pressed=true] span{font-weight:500}
+.v4-slice{transition:stroke .2s}

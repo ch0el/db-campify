@@ -3,11 +3,12 @@ import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } 
 import type { User } from '@supabase/supabase-js';
 import { Calendar, todayISO } from './components/Calendar';
 import { CohortChart, Donut, YearChart } from './components/Charts';
-import { DashboardV4 } from './components/DashboardV4';
+import { DashboardV4, teamworksSurveyUrl } from './components/DashboardV4';
+import { Tour, tourStops } from './components/Tour';
 import { Upload } from './components/Upload';
 import { confirmed, distribution, enrollmentYear, yearStats } from './lib/analytics';
 import { DEMO_TODAY, demoDataset, isSampleEnrollment } from './lib/demo';
-import { clearSampleData, importRows, loadDataset, loadProfile, loadProgram, reportIssue, saveGoal, saveProfile, supabase } from './lib/supabase';
+import { clearSampleData, importRows, loadDataset, loadProfile, loadProgram, reportIssue, saveGoal, saveProfile, saveTourCompleted, supabase } from './lib/supabase';
 import { featureKeys, type Dataset, type Enrollment, type Feature, type Profile } from './lib/types';
 
 const labels: Record<string, string> = { overview: 'Overview', goals: 'Goals', players: 'New players', demographics: 'Demographics', calendar: 'Calendar', enrollment: 'Enrollment', upload: 'Upload CSV', features: 'Choose features', profile: 'Your profile' };
@@ -37,9 +38,9 @@ function SignIn({ onDemo, onReset, onCreate }: { onDemo: () => void; onReset: ()
   return <main className="signin"><section className="signin-story"><a className="wordmark" href="#overview">Campify<span>·</span></a><div><h1>A clearer view <br />of camp.</h1><p>Your players. Your progress. <br />Your next great season.</p></div><span>Duke Baseball Camps</span></section><section className="signin-form"><img className="signin-ball" src="/figma/38-2-imgMascotCenter.svg" alt="Campify baseball" /><h2>Welcome back.</h2><p>Sign in to your camp dashboard.</p><form onSubmit={signIn}><label>Email / staff ID<input type="email" autoComplete="username" value={email} onChange={e => setEmail(e.target.value)} placeholder="you@duke.edu" required disabled={!supabase} /></label><label>Password<input type="password" autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Enter your password" required disabled={!supabase} /></label>{error && <p role="alert" className="error">{error}</p>}<button className="primary" type="submit" disabled={!supabase || busy}>{busy ? 'Signing in…' : 'Sign in'}</button></form><button disabled={!supabase} onClick={onReset}>Forgot your password?</button><button disabled={!supabase} onClick={onCreate}>Create account</button><p className="muted">New accounts require administrator approval for camp access.</p>{!supabase && <p className="inline-notice">Live sign-in will be available after a Supabase project is connected. You can explore the working demo now.</p>}<button className="secondary" onClick={onDemo}>Explore with demo data</button><small>Synthetic players only. Demo changes reset on reload.</small></section></main>;
 }
 
-function ProfilePage({ profile, email, onSave, onSignOut }: { profile: Profile; email: string; onSave: (p: Profile) => Promise<void>; onSignOut: () => void }) {
+function ProfilePage({ profile, email, onSave, onSignOut, onTour }: { profile: Profile; email: string; onSave: (p: Profile) => Promise<void>; onSignOut: () => void; onTour: () => void }) {
   const [name, setName] = useState(profile.display_name); const [busy, setBusy] = useState(false); const [message, setMessage] = useState('');
-  return <section className="panel narrow"><h2>Profile details</h2><form onSubmit={async e => { e.preventDefault(); setBusy(true); setMessage(''); try { await onSave({ ...profile, display_name: name.trim() }); setMessage('Profile saved.'); } catch (e) { setMessage(errorText(e)); } finally { setBusy(false); } }}><label>Display name<input required maxLength={100} value={name} onChange={e => setName(e.target.value)} /></label><label>Sign-in email<input value={email} readOnly /></label><p className="muted">Your administrator manages program access and your sign-in email.</p><button className="primary" disabled={busy}>{busy ? 'Saving…' : 'Save profile'}</button><p role="status">{message}</p></form><button onClick={() => go('features')}>Choose dashboard features</button><button className="text-button signout" onClick={onSignOut}>Sign out</button></section>;
+  return <section className="panel narrow"><h2>Profile details</h2><form onSubmit={async e => { e.preventDefault(); setBusy(true); setMessage(''); try { await onSave({ ...profile, display_name: name.trim() }); setMessage('Profile saved.'); } catch (e) { setMessage(errorText(e)); } finally { setBusy(false); } }}><label>Display name<input required maxLength={100} value={name} onChange={e => setName(e.target.value)} /></label><label>Sign-in email<input value={email} readOnly /></label><p className="muted">Your administrator manages program access and your sign-in email.</p><button className="primary" disabled={busy}>{busy ? 'Saving…' : 'Save profile'}</button><p role="status">{message}</p></form><button onClick={() => go('features')}>Choose dashboard features</button><button onClick={onTour}>Take the dashboard tour</button><button className="text-button signout" onClick={onSignOut}>Sign out</button></section>;
 }
 function FeaturesPage({ profile, onSave }: { profile: Profile; onSave: (p: Profile) => Promise<void> }) {
   const [chosen, setChosen] = useState(profile.features); const [busy, setBusy] = useState(false); const [error, setError] = useState('');
@@ -77,6 +78,7 @@ export default function App() {
   const today = demo ? DEMO_TODAY : todayISO();
   const [page, setPage] = useState(getPage); const [year, setYear] = useState(currentYear); const [loading, setLoading] = useState(false); const [error, setError] = useState(''); const [updated, setUpdated] = useState('');
   const demoReports = useRef<{ description: string; page: string }[]>([]);
+  const [tourOpen, setTourOpen] = useState(false);
   const [issueOpen, setIssueOpen] = useState(false); const [issue, setIssue] = useState(''); const [issueBusy, setIssueBusy] = useState(false); const [issueMessage, setIssueMessage] = useState('');
   useEffect(() => { const onHash = () => setPage(getPage()); window.addEventListener('hashchange', onHash); return () => window.removeEventListener('hashchange', onHash); }, []);
   useEffect(() => {
@@ -95,7 +97,16 @@ export default function App() {
   }
   useEffect(() => { if (user && !demo) void refresh(); else if (!demo) { setData(emptyData); setProgram(''); } }, [user?.id, demo]);
   const years = useMemo(() => [...new Set([currentYear, currentYear + 1, ...data.enrollments.map(enrollmentYear), ...data.goals.map(g => g.year)])].sort((a, b) => b - a), [data, currentYear]);
-  async function persistProfile(p: Profile) { if (!demo && user) await saveProfile(user.id, p); setProfile(p); }
+  // Onboarding: open the tour the first time a staff member reaches the dashboard (and on every demo visit).
+  const stops = useMemo(() => tourStops(!!teamworksSurveyUrl), []);
+  const dashboardReady = page === 'overview' && !error && (demo || (!!user && !!updated && !loading));
+  useEffect(() => { if (dashboardReady && !profile.tour_completed_at) setTourOpen(true); }, [dashboardReady, profile.tour_completed_at]);
+  function closeTour() {
+    const at = new Date().toISOString();
+    setTourOpen(false); setProfile(p => ({ ...p, tour_completed_at: at }));
+    if (!demo && user) saveTourCompleted(user.id, profile, at).catch(e => console.error('Could not save tour completion', e));
+  }
+  async function persistProfile(p: Profile) { if (!demo && user) await saveProfile(user.id, p); setProfile(prev => ({ ...p, tour_completed_at: p.tour_completed_at ?? prev.tour_completed_at })); }
   async function persistGoal(goalYear: number, target: number, capacity: number | null) { if (!Number.isInteger(target) || target < 1 || target > 1000000 || (capacity !== null && (!Number.isInteger(capacity) || capacity < 1 || capacity > 1000000))) throw new Error('Enter whole numbers from 1 to 1,000,000.'); if (!demo) await saveGoal(program, { year: goalYear, target, capacity }); setData(prev => ({ ...prev, goals: [...prev.goals.filter(g => g.year !== goalYear), { year: goalYear, target, capacity }] })); }
   async function importFile(name: string, hash: string, rows: Enrollment[]) {
     if (demo) {
@@ -154,9 +165,10 @@ export default function App() {
         {page === 'profile' && canInvite && !demo && <InviteStaff programId={program} />}
         {page === 'upload' && <Upload imports={data.imports} onImport={importFile} demo={demo} sampleCount={data.enrollments.filter(isSampleEnrollment).length} onClearSamples={clearSamples} />}
         {page === 'features' && <FeaturesPage profile={profile} onSave={persistProfile} />}
-        {page === 'profile' && <ProfilePage profile={profile} email={demo ? 'mickey@example.test (demo)' : user?.email ?? ''} onSave={persistProfile} onSignOut={signOut} />}
+        {page === 'profile' && <ProfilePage profile={profile} email={demo ? 'mickey@example.test (demo)' : user?.email ?? ''} onSave={persistProfile} onSignOut={signOut} onTour={() => { go('overview'); setTourOpen(true); }} />}
       </>}
     </main><footer><span>Campify · {updated ? `Updated ${new Date(updated).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' })} ET` : 'Awaiting data'}</span><button className="text-button" onClick={() => { setIssueOpen(true); setIssueMessage(''); }}>Report an issue</button></footer>
+    {tourOpen && dashboardReady && <Tour name={profile.display_name.split(' ')[0] || 'Coach'} stops={stops} onClose={closeTour} />}
     {issueOpen && <Modal title="Report an issue" onClose={() => { if (!issueBusy) setIssueOpen(false); }}><p>Tell us what happened on the {labels[page].toLowerCase()} page.</p><form onSubmit={async e => { e.preventDefault(); setIssueBusy(true); setIssueMessage(''); try { if (!demo) await reportIssue(program, issue.trim(), page); else demoReports.current.push({ description: issue.trim(), page }); setIssueMessage(demo ? 'Demo report recorded for this session only. It has not been sent to a support team.' : 'Issue saved. Your program administrator can review it.'); setIssue(''); } catch (e) { setIssueMessage(errorText(e)); } finally { setIssueBusy(false); } }}><label>Description<textarea required minLength={10} maxLength={5000} rows={5} value={issue} onChange={e => setIssue(e.target.value)} placeholder="Describe the issue and what you expected to happen…" /></label><button className="primary" disabled={issueBusy || issue.trim().length < 10}>{issueBusy ? 'Saving…' : 'Save issue report'}</button><p role="status">{issueMessage}</p></form></Modal>}
   </div>;
 }

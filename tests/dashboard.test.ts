@@ -13,7 +13,7 @@ let db: PGlite;
 beforeAll(async () => {
   db = new PGlite();
   await db.exec(`create role authenticated; create role anon; create role service_role bypassrls; create schema auth; create table auth.users(id uuid primary key); create function auth.uid() returns uuid language sql as $$select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid$$; grant usage on schema auth to authenticated; grant execute on function auth.uid() to authenticated;`);
-  for (const file of ['202611190001_campify', '202611190002_clear_sample_data', '202611190003_staff_invitations', '202611240001_invitation_service_permissions', '202611300001_dashboard_v4'])
+  for (const file of ['202611190001_campify', '202611190002_clear_sample_data', '202611190003_staff_invitations', '202611240001_invitation_service_permissions', '202611300001_dashboard_v4', '202612020001_onboarding'])
     await db.exec(readFileSync(new URL(`../supabase/migrations/${file}.sql`, import.meta.url), 'utf8'));
   await db.exec(`insert into auth.users values ('${USER}'), ('${OTHER}'); insert into public.programs values ('${PROGRAM}', 'Test'); insert into public.program_members values ('${PROGRAM}', '${USER}'); set role authenticated; set request.jwt.claim.sub = '${USER}';`);
   for (let i = 0; i < data.enrollments.length; i += 400)
@@ -70,6 +70,19 @@ describe('dashboard_metrics', () => {
 
   it('keeps the highlight cache unreachable from browsers', async () => {
     await expect(db.query('select * from public.assistant_highlights')).rejects.toThrow();
+  });
+});
+
+describe('onboarding tour flag', () => {
+  it('lets staff record their own tour completion but not anyone else’s', async () => {
+    await db.query('insert into public.profiles(user_id, display_name, tour_completed_at) values ($1, $2, now())', [USER, 'Mickey']);
+    expect((await db.query<{ t: string | null }>('select tour_completed_at as t from public.profiles where user_id = $1', [USER])).rows[0].t).not.toBeNull();
+    await expect(db.query('insert into public.profiles(user_id, display_name, tour_completed_at) values ($1, $2, now())', [OTHER, 'Someone'])).rejects.toThrow();
+    await db.exec(`set request.jwt.claim.sub = '${OTHER}'`);
+    expect((await db.query('select * from public.profiles')).rows).toHaveLength(0);
+    await db.query('update public.profiles set tour_completed_at = null');
+    await db.exec(`set request.jwt.claim.sub = '${USER}'`);
+    expect((await db.query<{ t: string | null }>('select tour_completed_at as t from public.profiles where user_id = $1', [USER])).rows[0].t).not.toBeNull();
   });
 });
 

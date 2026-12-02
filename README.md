@@ -62,6 +62,10 @@ supabase functions deploy campify-assistant
 
 The assistant uses the OpenAI-compatible chat completions API with the model's reasoning turned off, for short, fast answers. It receives only aggregated dashboard numbers (counts, schools, referral sources), never player names or IDs. Weekly highlights are cached per program, model and exact metrics, so a summary is generated at most once per change in the data. Questions are limited to 12 turns of 1,000 characters. Without a deployed function or key, the panel shows calculated highlights and explains why the assistant is unavailable. In the demo, questions are not sent anywhere.
 
+### Onboarding tour
+
+The first time a staff member reaches the overview, a short tour opens: a welcome card, then six coach marks that spotlight each widget (Figma Main Mockup / Onboarding 0–6). Finishing or skipping it records `profiles.tour_completed_at`, so it does not open again. **Take the dashboard tour** on the profile page replays it. Run `supabase/migrations/202612020001_onboarding.sql` once in SQL Editor; until then, the browser remembers completion instead. The demo shows the tour on every visit.
+
 Optional: set `VITE_TEAMWORKS_SURVEY_URL` to show the **Edit in Teamworks** link beside the survey question.
 
 ## CSV contract (placeholder Teamworks mapping)

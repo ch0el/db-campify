@@ -32,14 +32,29 @@ export async function loadDataset(programId: string): Promise<Dataset> {
   if (goalRows.error) throw goalRows.error;
   return { enrollments, imports: imports.data as ImportRecord[], goals: goalRows.data as Goal[] };
 }
+// Before the onboarding migration, profiles have no tour_completed_at column; the browser remembers instead.
+const tourKey = (userId: string) => `campify:tour-completed:${userId}`;
+const localTour = (userId: string) => { try { return localStorage.getItem(tourKey(userId)); } catch { return null; } };
 export async function loadProfile(userId: string): Promise<Profile | null> {
-  const { data, error } = await supabase!.from('profiles').select('display_name,features').eq('user_id', userId).maybeSingle();
+  const { data, error } = await supabase!.from('profiles').select('display_name,features,tour_completed_at').eq('user_id', userId).maybeSingle();
+  if (error?.code === '42703') {
+    const legacy = await supabase!.from('profiles').select('display_name,features').eq('user_id', userId).maybeSingle();
+    if (legacy.error) throw legacy.error;
+    return legacy.data && { ...legacy.data, tour_completed_at: localTour(userId) };
+  }
   if (error) throw error;
-  return data;
+  return data && { ...data, tour_completed_at: data.tour_completed_at ?? localTour(userId) };
 }
 export async function saveProfile(userId: string, profile: Profile) {
-  const { error } = await supabase!.from('profiles').upsert({ user_id: userId, ...profile });
+  // Only the editable fields; the tour flag is saved separately so this works on any schema version.
+  const { error } = await supabase!.from('profiles').upsert({ user_id: userId, display_name: profile.display_name, features: profile.features });
   if (error) throw error;
+}
+/** Records that the onboarding tour was finished or skipped, so it does not open again. */
+export async function saveTourCompleted(userId: string, profile: Profile, at: string) {
+  try { localStorage.setItem(tourKey(userId), at); } catch { /* storage unavailable: the database copy is enough */ }
+  const { error } = await supabase!.from('profiles').upsert({ user_id: userId, display_name: profile.display_name, features: profile.features, tour_completed_at: at });
+  if (error && error.code !== 'PGRST204' && error.code !== '42703') throw error;
 }
 export async function importRows(programId: string, fileName: string, hash: string, rows: Enrollment[]) {
   const { data, error } = await supabase!.rpc('import_enrollments', { p_program_id: programId, p_file_name: fileName, p_file_hash: hash, p_rows: rows });

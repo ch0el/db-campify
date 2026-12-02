@@ -13,7 +13,7 @@ function rangeLabel(m: Pick<DashboardMetrics, 'granularity' | 'period'>) {
   return start.slice(5, 7) === end.slice(5, 7) ? `${shortDate(start)}–${fmt(end, { day: 'numeric' })}` : `${shortDate(start)}–${shortDate(end)}`;
 }
 const pct = (n: number, d: number) => d ? Math.round(n / d * 100) : 0;
-const teamworksSurveyUrl = import.meta.env.VITE_TEAMWORKS_SURVEY_URL as string | undefined;
+export const teamworksSurveyUrl = import.meta.env.VITE_TEAMWORKS_SURVEY_URL as string | undefined;
 
 interface Props {
   data: Dataset; profile: Profile; season: number; seasons: number[]; onSeason: (season: number) => void;
@@ -84,7 +84,7 @@ function EnrollmentCard({ m }: { m: DashboardMetrics }) {
   const before = series.map((p, i) => pt(i, value(p.last_year))).join(' ');
   const endY = H - value(filled) / max * H;
   const unit = m.granularity === 'week' ? 'this week' : 'today';
-  return <section className="panel v4-red v4-enrollment" aria-label="Enrollment compared with this time last year">
+  return <section data-tour="enrollment" className="panel v4-red v4-enrollment" aria-label="Enrollment compared with this time last year">
     <div className="v4-heading"><h2>Enrollment</h2><span className="v4-chip-dark" title={`Confirmed enrollments registered ${unit === 'today' ? 'on the selected day' : 'in the selected week'}`}>{added >= 0 ? '+' : ''}{added} {seats ? 'seats' : 'enrolled'}</span></div>
     <div className="v4-big">{change !== null && change !== 0 && <Arrow up={change > 0} />}<strong>{change === null ? filled : `${Math.abs(change)}%`}</strong></div>
     <p className="v4-sub">{change === null ? 'enrolled so far · no data last year' : `${change > 0 ? 'ahead of' : change < 0 ? 'behind' : 'level with'} this time last year`}</p>
@@ -119,7 +119,7 @@ function NewPlayers({ m, onGranularity, onDate }: { m: DashboardMetrics; onGranu
   const diff = selected - previous;
   const isWeek = m.granularity === 'week';
   const labelled = periods.map((_, i) => i).filter(i => (i % 2 === 0 || i === periods.length - 1) && Math.abs(i - sel) > 1);
-  return <section className="panel v4-players" aria-label="New players">
+  return <section data-tour="new-players" className="panel v4-players" aria-label="New players">
     <div className="v4-heading"><h2>New players</h2><Segments value={m.granularity} onChange={onGranularity} labels={['Day', 'Week']} /></div>
     <div className="v4-readout"><strong>{selected}</strong><div><span>new player{selected === 1 ? '' : 's'}</span><small>{isWeek ? `Week of ${shortDate(m.period.start)}` : shortDate(m.period.start)} · {diff === 0 ? '–' : diff > 0 ? '▲' : '▼'} {Math.abs(diff)} vs {isWeek ? 'last week' : 'previous day'}</small></div></div>
     <div className="v4-timeline">
@@ -143,7 +143,7 @@ function StatsCalendar({ m, today, onGranularity, onDate }: { m: DashboardMetric
   const weekStart = addDays(m.period.start, -new Date(`${m.period.start}T00:00:00Z`).getUTCDay());
   const days = Array.from({ length: 7 }, (_, i) => addDays(weekStart, i));
   const isWeek = m.granularity === 'week';
-  return <section className="panel v4-red v4-calendar" aria-label="Choose the period for dashboard stats">
+  return <section data-tour="stats-by" className="panel v4-red v4-calendar" aria-label="Choose the period for dashboard stats">
     <div className="v4-heading"><h2>View stats by</h2><div className="v4-range"><button aria-label={`Previous ${isWeek ? 'week' : 'day'}`} onClick={() => onDate(addDays(m.period.start, isWeek ? -7 : -1))}>‹</button><span>{isWeek ? 'Week' : 'Day'} · {rangeLabel(m)}</span><button aria-label={`Next ${isWeek ? 'week' : 'day'}`} disabled={m.period.end >= today} onClick={() => onDate(addDays(m.period.start, isWeek ? 7 : 1))}>›</button></div></div>
     <Segments value={m.granularity} onChange={onGranularity} labels={['Daily', 'Weekly']} />
     <div className="v4-weekdays" aria-hidden="true">{['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(d => <span key={d}>{d}</span>)}</div>
@@ -167,7 +167,12 @@ function Distribution({ m, seasons, onSeason, onOpen }: { m: DashboardMetrics; s
   let offset = 0;
   const goalAngle = target && seats ? Math.min(1, target / seats) * 2 * Math.PI - Math.PI / 2 : null;
   const goalLabel = capacity && target ? `Goal (${pct(target, capacity)}%)` : 'Goal';
-  return <section className="panel v4-distribution" aria-label="Enrollment distribution">
+  // Clicking a legend row highlights its slice and shows it in the centre; clicking again resets.
+  const [chosen, setChosen] = useState<string | null>(null);
+  const picked = slices.find(s => s.name === chosen) ?? null;
+  useEffect(() => setChosen(null), [m.season, m.period.start, m.granularity]);
+  const isOpen = picked?.name === 'Open seats';
+  return <section data-tour="distribution" className="panel v4-distribution" aria-label="Enrollment distribution">
     <div className="v4-heading"><h2>Enrollment distribution</h2><label className="v4-season"><span className="sr-only">Camp year</span><select value={m.season} onChange={e => onSeason(Number(e.target.value))}>{seasons.map(s => <option key={s} value={s}>{s} camps</option>)}</select></label></div>
     <div className="v4-survey"><span className="v4-tag">Survey Q</span><span className="v4-question">“How did you hear about us?”</span>{teamworksSurveyUrl && <a className="v4-teamworks" href={teamworksSurveyUrl} target="_blank" rel="noreferrer">Edit in Teamworks ↗</a>}</div>
     <div className="v4-donut-layout">
@@ -175,15 +180,20 @@ function Distribution({ m, seasons, onSeason, onOpen }: { m: DashboardMetrics; s
         <svg viewBox="0 0 229 229" role="img" aria-label={`${filled} of ${seats} seats filled. ${slices.map(s => `${s.name}: ${s.count}`).join(', ')}${target ? `. Goal ${target}.` : ''}`}>
           <g transform="rotate(-90 114.5 114.5)">{filled + open === 0 ? <circle cx="114.5" cy="114.5" r={R} fill="none" stroke="#bdb6aa" strokeWidth="30" /> : slices.map(s => {
             const len = Math.max(0, s.count / (filled + open) * C - gap);
-            const el = <circle key={s.name} cx="114.5" cy="114.5" r={R} fill="none" stroke={s.color} strokeWidth="30" strokeDasharray={`${len} ${C - len}`} strokeDashoffset={-offset}><title>{`${s.name}: ${s.count}`}</title></circle>;
+            const faded = picked && picked !== s;
+            const round = picked === s && len > 12; // rounded ends need room inside the slice
+            const shown = round ? len - 30 : len;
+            const el = <circle key={s.name} className="v4-slice" cx="114.5" cy="114.5" r={R} fill="none" stroke={faded ? '#e2dcd2' : s.color} strokeWidth="30" strokeLinecap={round ? 'round' : 'butt'} strokeDasharray={`${shown} ${C - shown}`} strokeDashoffset={-(offset + (round ? 15 : 0))}><title>{`${s.name}: ${s.count}`}</title></circle>;
             offset += s.count / (filled + open) * C; return el;
           })}</g>
           {goalAngle !== null && <circle cx={114.5 + R * Math.cos(goalAngle)} cy={114.5 + R * Math.sin(goalAngle)} r="8" fill="#121212" stroke="#d1cbc0" strokeWidth="3"><title>{`Goal: ${target}`}</title></circle>}
         </svg>
-        <div className="v4-donut-center"><span>Seats filled</span><div><strong>{filled}</strong>{seats > filled || capacity ? <em>/{seats}</em> : null}</div><small>{capacity || target ? `${pct(filled, seats)}% full` : 'set seats on Goals'}</small></div>
+        {picked
+          ? <div className="v4-donut-center" aria-live="polite"><span>{picked.name}</span><div><strong>{picked.count}</strong><em>/{isOpen ? seats : filled}</em></div><small>{isOpen ? `${pct(picked.count, seats)}% still open` : `${pct(picked.count, filled)}% of sign-ups`}</small></div>
+          : <div className="v4-donut-center"><span>Seats filled</span><div><strong>{filled}</strong>{seats > filled || capacity ? <em>/{seats}</em> : null}</div><small>{capacity || target ? `${pct(filled, seats)}% full` : 'set seats on Goals'}</small></div>}
       </div>
       <div className="v4-legend">
-        {slices.map(s => <div key={s.name} className="v4-legend-row"><i style={{ background: s.color }} /><span>{s.name}</span><b>{s.count}</b></div>)}
+        {slices.map(s => <button key={s.name} className={`v4-legend-row v4-legend-button ${picked && picked !== s ? 'faded' : ''}`} aria-pressed={picked === s} onClick={() => setChosen(picked === s ? null : s.name)}><i style={{ background: s.color }} /><span>{s.name}</span><b>{s.count}</b></button>)}
         {!slices.length && <p className="v4-empty">No enrollments yet for this camp year.</p>}
         {target ? <><hr /><div className="v4-legend-row goal"><i /><span>{goalLabel}</span><b>{target}</b></div><small>{filled >= target ? 'Goal reached' : `${target - filled} more to reach the goal`}</small></> : <button className="v4-link" onClick={() => onOpen('goals')}>Set a goal and seat count</button>}
       </div>
@@ -200,7 +210,7 @@ function FeederSchools({ m, onOpen }: { m: DashboardMetrics; onOpen: (page: stri
   const top = m.schools.slice(0, 5);
   const others = m.school_count - top.length;
   const otherShare = pct(filled - top.reduce((s, r) => s + r.count, 0), filled);
-  return <section className="panel v4-red v4-schools" aria-label="Feeder schools">
+  return <section data-tour="feeder-schools" className="panel v4-red v4-schools" aria-label="Feeder schools">
     <div className="v4-schools-head"><h2><button className="v4-heading-link" onClick={() => onOpen('demographics')}>Feeder schools</button></h2><p>% of total enrollment</p></div>
     <ol>{top.map(s => {
       const share = pct(s.count, filled); const before = last ? s.last_year_count / last * 100 : 0; const nowShare = filled ? s.count / filled * 100 : 0;
@@ -267,7 +277,7 @@ function Highlights({ m, demo, ready, request }: { m: DashboardMetrics; demo: bo
     finally { setAsking(false); }
   }
 
-  return <section className="panel v4-highlights" aria-label={`${unit === 'week' ? 'Weekly' : 'Daily'} highlights and assistant`}>
+  return <section data-tour="highlights" className="panel v4-highlights" aria-label={`${unit === 'week' ? 'Weekly' : 'Daily'} highlights and assistant`}>
     <div className="v4-heading"><h2><span className="v4-sparkle" aria-hidden="true">✦</span>{unit === 'week' ? 'Weekly' : 'Daily'} highlights</h2><span className="v4-chip-dark">{rangeLabel(m)}</span></div>
     <p className="v4-caption">{demo ? `Summary of what changed this ${unit} · demo data` : status === 'error' ? `AI summary unavailable${aiError ? ` (${aiError})` : ''} · showing calculated highlights` : `AI summary of what changed this ${unit}`}</p>
     <div className="v4-thread" ref={scroller} aria-live="polite">
